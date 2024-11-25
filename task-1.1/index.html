@@ -4,54 +4,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Biography</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@200;300;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css"
+        integrity="sha512-q6WgHqiHlKyOqslT/lgBgodhd03Wp4BEqKeW6nNtlOY4quzyG3VoQKFrieaCeSnuVseNKRGpGeDU3qPmabCANg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./css/styles.css">
 </head>
 
 <body>
-    <header>
-        <h1>A FOX</h1>
+    <header class="header">
+        <div class="container">
+            <h1 class="title">A FOX</h1>
+            <div class="image-container">
+                <img src="./img/main_character.jpg" alt="picture of fox" class="main-picture">
+            </div>
+            <img src="./img/logo.svg" alt="svg of fox">
 
-        <img src="./img/main_character.jpg" alt="picture of fox">
-        <img src="./img/logo.svg" alt="svg of fox" width="340.13" height="243.33">
-        <ul>
-            <li>Foxes are small to medium-sized,
-                omnivorous mammals belonging to
-                several genera of the family Canidae.</li>
-            <li>4.1 / 8.7 kg
-                weigh on average between</li>
-        </ul>
-
-        <h2>foxminded</h2>
+            <ul class="header-data">
+                <li class="header-item">Foxes are small to medium-sized,
+                    omnivorous mammals belonging to
+                    several genera of the family Canidae.</li>
+                <li class="header-item-weight">4.1 / 8.7 kg
+                    weigh on average between</li>
+            </ul>
+            <h2 class="name-author">foxminded</h2>
+        </div>
     </header>
     <main>
-        <section>
-            <p>"Foxes" and "Vixen" redirect here.
+        <section class="hero">
+            <p class="hero-text">"Foxes" and "Vixen" redirect here.
                 For other uses, see Foxes (disambiguation) and Vixen (disambiguation).</p>
         </section>
-        <section>
-            <p>Future title</p>
-            
-            <h2 hidden>Main text</h2>
-            <p>Foxes are small to medium-sized, omnivorous mammals belonging to several genera of the family Canidae.
-                They have a
-                flattened skull, upright, triangular ears, a pointed, slightly upturned snout, and a long bushy tail
-                ("brush").
+        <section class="section-main">
+            <div class="main-container">
+                <!-- <p>Future title</p> -->
+                <h2 hidden>Main text</h2>
+                <p class="about-text">Foxes are small to medium-sized, omnivorous mammals belonging to several genera
+                    of the family Canidae.
+                    They have a
+                    flattened skull, upright, triangular ears, a pointed, slightly upturned snout, and a long bushy tail
+                    ("brush").
 
-                Twelve species belong to the monophyletic "true fox" group of genus Vulpes. Approximately another 25
-                current or extinct
-                species are always or sometimes called foxes; these foxes are either part of the paraphyletic group of
-                the South
-                American foxes, or of the outlying group, which consists of the bat-eared fox, gray fox, and island fox.
-            </p>
+                    Twelve species belong to the monophyletic "true fox" group of genus Vulpes. Approximately another 25
+                    current or extinct
+                    species are always or sometimes called foxes; these foxes are either part of the paraphyletic group
+                    of
+                    the South
+                    American foxes, or of the outlying group, which consists of the bat-eared fox, gray fox, and island
+                    fox.
+                </p>
+            </div>
         </section>
-        <section>
-            <p>Future title</p>
-            <h2 hidden>Gallery</h2>
-            <ul>
-                <li><img src="./img/all-species.jpg" alt="vulpes" width="289" height="335"></li>
-                <li><img src="./img/some-species.jpg" alt="primitive" width="438" height="335"></li>
-                <li><img src="./img/some-canin.jpg" alt="canini species" width="289" height="335"></li>
-            </ul>
+        <section class="gallery-item">
+            <div class="screen-container">
+                <!-- <p>Future title</p> -->
+                <h2 hidden>Gallery</h2>
+                <ul class="gallery-item-pictures">
+                    <li class="picture-item"><img src="./img/all-species.jpg" alt="vulpes" width="289" height="335">
+                    </li>
+                    <li class="picture-item"><img src="./img/some-species.jpg" alt="primitive" width="438" height="335">
+                    </li>
+                    <li class="picture-item"><img src="./img/some-canin.jpg" alt="canini species" width="289"
+                            height="335">
+                    </li>
+                </ul>
+            </div>
         </section>
     </main>
     <footer></footer>
