@@ -7,7 +7,7 @@
     <title>Biography</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@200;300;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@200;300;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css"
         integrity="sha512-q6WgHqiHlKyOqslT/lgBgodhd03Wp4BEqKeW6nNtlOY4quzyG3VoQKFrieaCeSnuVseNKRGpGeDU3qPmabCANg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -21,7 +21,6 @@
             <div class="image-container">
                 <img src="./img/main_character.jpg" alt="picture of fox" class="main-picture">
             </div>
-            <img src="./img/logo.svg" alt="svg of fox">
 
             <ul class="header-data">
                 <li class="header-item">Foxes are small to medium-sized,
@@ -30,16 +29,19 @@
                 <li class="header-item-weight">4.1 / 8.7 kg
                     weigh on average between</li>
             </ul>
-            <h2 class="name-author">foxminded</h2>
+            <div class="box-name">
+                <h2 class="name-author">foxminded</h2>
+                <img src="./img/logo.svg" alt="svg of fox" class="logo-picture">
+            </div>
         </div>
     </header>
     <main>
-        <section class="hero">
-            <p class="hero-text">"Foxes" and "Vixen" redirect here.
-                For other uses, see Foxes (disambiguation) and Vixen (disambiguation).</p>
-        </section>
-        <section class="section-main">
-            <div class="main-container">
+        <div class="container">
+            <section class="hero">
+                <p class="hero-text">"Foxes" and "Vixen" redirect here.
+                    For other uses, see Foxes (disambiguation) and Vixen (disambiguation).</p>
+            </section>
+            <section class="section-main">
                 <!-- <p>Future title</p> -->
                 <h2 hidden>Main text</h2>
                 <p class="about-text">Foxes are small to medium-sized, omnivorous mammals belonging to several genera
@@ -56,25 +58,34 @@
                     American foxes, or of the outlying group, which consists of the bat-eared fox, gray fox, and island
                     fox.
                 </p>
-            </div>
-        </section>
-        <section class="gallery-item">
-            <div class="screen-container">
-                <!-- <p>Future title</p> -->
-                <h2 hidden>Gallery</h2>
-                <ul class="gallery-item-pictures">
-                    <li class="picture-item"><img src="./img/all-species.jpg" alt="vulpes" width="289" height="335">
-                    </li>
-                    <li class="picture-item"><img src="./img/some-species.jpg" alt="primitive" width="438" height="335">
-                    </li>
-                    <li class="picture-item"><img src="./img/some-canin.jpg" alt="canini species" width="289"
-                            height="335">
-                    </li>
-                </ul>
-            </div>
-        </section>
+            </section>
+            <ul class="item">
+                <h2>All Vulpini species</h2>
+                <li>Vulpes</li>
+                <li>Vulpes lagopus</li>
+                <li>Vulpes vulpes</li>
+                <li>velox</li>
+                <li>Vulpes macrotis</li>
+                <li>Vulpes corsac</li>
+            </ul>
+            <ul class="item">
+                <h2>Some primitive Canidae species</h2>
+                <li>Urocyon</li>
+                <li>Urocyon cinereoargenteus</li>
+                <li>Urocyon littoralis</li>
+                <li>Urocyon sp.</li>
+                <li>Otocyon</li>
+                <li>Otocyon megalotis</li>
+            </ul>
+            <ul class="item">
+                <h2>Some Canini species</h2>
+                <li>Cerdocyon thous</li>
+                <li>Lycalopex</li>
+                <li>Lycalopex fulvipes</li>
+                <li>Lycalopex griseus</li>
+                <li>Lycalopex vetulus</li>
+            </ul>
     </main>
-    <footer></footer>
+    </div>
 </body>
-
 </html>

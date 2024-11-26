@@ -2,6 +2,16 @@ html {
   box-sizing: border-box;
 }
 
+.body {
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
 p,
 h1,
 h2,
@@ -26,53 +36,60 @@ address {
 }
 
 .container {
-  width: 1600px;
-  height: 500px;
-  padding: 0;
-  margin: 0 auto;
-  /* display: flex;
-  justify-content: flex-start; */
+  margin-left: auto;
+  margin-right: auto;
+  width: 1200px;
+  padding-left: 41px;
+  padding-right: 41px;
 }
 
 /* -----------HEADER------------------------- */
 .header {
-  margin-bottom: 1600px;
+  outline: 2px solid black;
   background-color: #a72800;
 }
 
 .title {
   font-family: "Roboto", sans-serif;
-  width: 1600px;
-  height: 201px;
   font-weight: 700;
   line-height: 1.8;
-  color: #ffffff;
+  outline: 2px solid black;
   display: flex;
   justify-content: center;
+  color: #ffffff;
+}
+
+.logo-picture {
+  width: 170px;
+  outline: 2px solid black;
 }
 
 .header-item {
-  font-size: 20px;
+  outline: 2px solid black;
+  width: 380px;
+  margin-left: 198px;
+
+  /* font-size: 20px;
   font-weight: 200;
   line-height: 1.46px;
   letter-spacing: 0.02em;
   text-align: left;
   text-underline-position: from-font;
   text-decoration-skip-ink: none;
-  color: #ffffff;
+  color: #ffffff; */
 }
 
+.box-name {
+  margin-right: auto;
+  margin-left: auto;
+}
 .name-author {
-  width: 205.2px;
-  height: 35.83px;
-  top: 227px;
-  left: 1177px;
-  gap: 0px;
-  opacity: 0px;
   color: #ffffff;
+  outline: 2px solid yellow;
 }
 
 .hero-text {
+  outline: 2px solid black;
   background-color: #d9d9d9;
   display: inline;
   margin-top: 10px;
@@ -80,32 +97,37 @@ address {
   padding: 5px;
 }
 .header-item-weight {
-  font-size: 56px;
+  outline: 2px solid black;
+  margin-left: 197px;
+  /* font-size: 56px;
   font-weight: 800;
   line-height: 1.82px;
   letter-spacing: 0.02em;
-  /* text-align: center; */
+  text-align: center;
   text-underline-position: from-font;
   text-decoration-skip-ink: none;
-  color: #ffffff;
+  color: #ffffff; */
 }
 
 /* -------------ABOUT------------- */
 
 .about-text {
-  font-size: 24px;
+  outline: 2px solid black;
+  /* font-size: 24px;
   font-weight: 300;
-  /* line-height: 1.46px; */
+  line-height: 1.46px;
   letter-spacing: 0.02em;
   text-align: left;
   text-underline-position: from-font;
   text-decoration-skip-ink: none;
-  color: #000000;
+  color: #000000; */
 }
 .image-container {
-  width: 238px;
-  height: 238px;
+  width: 300px;
+  height: 300px;
   overflow: hidden;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .main-picture {
