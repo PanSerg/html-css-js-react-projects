@@ -128,21 +128,6 @@ address {
   text-align: left;
 }
 
-.name-author {
-  color: #ffffff;
-  display: block;
-  margin-bottom: 54px;
-  text-align: center;
-}
-
-.hero-text {
-  /* outline: 2px solid black;
-  background-color: #d9d9d9;
-  display: inline;
-  text-align: center;
-  margin-left: 200px;
-  margin-bottom: 20px; */
-}
 .header-item-weight {
   font-family: Roboto;
   font-size: 56px;
@@ -162,58 +147,80 @@ address {
   text-transform: capitalize;
 }
 
+.name-author {
+  color: #ffffff;
+  display: block;
+  margin-bottom: 54px;
+  text-align: center;
+}
+
+.hero-text {
+  font-family: Roboto Mono;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.46;
+  letter-spacing: 0.02em;
+  text-align: center;
+  margin-bottom: 24px;
+  background-color: #d9d9d9;
+  height: 67px;
+  align-content: center;
+}
+
 /* -------------ABOUT------------- */
 
 .about-text {
-  /* outline: 2px solid black;
-  padding: 20px;
-  margin-top: 24px;
-  margin-bottom: 31px; */
+  font-family: Roboto;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.46;
+  letter-spacing: 0.02em;
+  text-align: left;
+  margin-bottom: 31px;
 }
 
-.gallery-item-pictures {
-  /* display: flex;
-  justify-content: space-around; */
-}
-
-.item {
-  /* background-color: #d9d9d9;
-  display: inline-block;
-  flex-direction: row;
+.item-box {
+  display: flex;
   justify-content: space-between;
-  flex-direction: column;
-  outline: 2px solid tomato;
-  padding-left: 30px;
-  margin-right: 133px; */
+  align-items: flex-end;
 }
 
-.item:last-child {
-  /* margin-right: 0px; */
+.item-column {
+  width: 438px;
+  height: 335px;
+  background-color: #d9d9d9;
+  padding-left: 34px;
 }
 
-.item:nth-child(2n + 1) {
-  /* width: 289px; */
+/* .item-column:last-child {
+  margin-right: 0px;
+} */
+
+.item-column:nth-child(2n + 1) {
+  width: 289px;
+  height: 335px;
 }
 
 .item-title {
-  /* margin-top: 0;
-  margin-bottom: 0;
+  font-family: Roboto;
   font-size: 24px;
   font-weight: 700;
-  line-height: 34.99px;
+  line-height: 1.46;
   letter-spacing: 0.02em;
   text-align: left;
-  text-underline-position: from-font;
-  text-decoration-skip-ink: none;
-  margin-bottom: 10px; */
+  padding-top: 30px;
+  text-align: center;
+}
+
+.item-scroll {
+  list-style-type: disc;
 }
 
 .item-text {
-  /* font-size: 24px;
+  font-family: Roboto;
+  font-size: 24px;
   font-weight: 400;
+  line-height: 1.46;
   letter-spacing: 0.02em;
-  line-height: 34.99px;
   text-align: left;
-  text-underline-position: from-font;
-  text-decoration-skip-ink: none; */
 }
