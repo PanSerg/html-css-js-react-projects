@@ -92,6 +92,10 @@ address {
   bottom: -100px;
 }
 
+.box-name img:first-of-type {
+  padding-bottom: 54px;
+}
+
 .section-main {
   padding-top: 33px;
 }
