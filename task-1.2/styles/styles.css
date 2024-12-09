@@ -12,7 +12,7 @@ body {
 }
 
 .header-container {
-  min-width: 375px;
+  min-width: 480px;
   margin-left: auto;
   margin-right: auto;
   background-color: #ea5e32;
@@ -25,12 +25,12 @@ body {
   justify-content: center;
   align-items: center;
 
-  @media screen and (min-width: 375px) {
-    width: 375px;
+  @media screen and (min-width: 768px) {
+    width: 100%;
   }
 
-  @media screen and (min-width: 768px) {
-    width: 768px;
+  @media screen and (min-width: 1600px) {
+    min-width: 1600px;
   }
 }
 
@@ -45,7 +45,7 @@ body {
 }
 
 .navigation-container {
-  min-width: 375px;
+  min-width: 331px;
   height: 109px;
   top: -483px;
   left: 724px;
@@ -55,13 +55,23 @@ body {
   background: #ffb40a;
   margin-left: auto;
   margin-right: auto;
-
-  @media screen and (min-width: 375px) {
-    width: 375px;
-  }
+  margin: 0;
 
   @media screen and (min-width: 768px) {
-    width: 768px;
+    width: 100%;
+  }
+
+  @media screen and (min-width: 1600px) {
+    width: 331px;
+    height: 923px;
+    top: 236px;
+    gap: 0px;
+    border-radius: 0px 28px 28px 0px;
+    opacity: 0px;
+    display: flex;
+    align-items: center;
+    margin-top: 22px;
+    margin-bottom: 22px;
   }
 }
 
@@ -72,16 +82,22 @@ body {
   line-height: 1.81;
   letter-spacing: 0.02em;
   text-align: left;
+  padding-top: 20px;
   padding-left: 33px;
 }
 
-.main-block {
-  @media screen and (min-width: 375px) {
-    width: 375px;
+.hero {
+  @media screen and (min-width: 768px) {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
-  @media screen and (min-width: 768px) {
-    width: 768px;
+  @media screen and (min-width: 1600px) {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
   }
 }
 
@@ -91,7 +107,6 @@ body {
   font-weight: 700;
   line-height: 1.81;
   letter-spacing: 0.02em;
-  text-align: left;
   padding-left: 33px;
   padding-right: 18px;
   padding-top: 24px;
@@ -104,15 +119,23 @@ body {
   font-weight: 400;
   line-height: 1.46;
   letter-spacing: 0.02em;
-  text-align: left;
   padding-left: 33px;
   padding-right: 18px;
   padding-top: 6px;
   padding-bottom: 29px;
+
+  @media screen and (min-width: 1600px) {
+    width: 789px;
+    height: 303px;
+    top: 334px;
+    left: 397px;
+    gap: 0px;
+    opacity: 0px;
+  }
 }
 
 .links-container {
-  min-width: 375px;
+  min-width: 331px;
   height: 109px;
   top: 122px;
   left: 724px;
@@ -122,13 +145,25 @@ body {
   background: #ffd36f;
   margin-left: auto;
   margin-right: auto;
-
-  @media screen and (min-width: 375px) {
-    width: 375px;
-  }
+  margin: 0;
 
   @media screen and (min-width: 768px) {
-    width: 768px;
+    width: 100%;
+  }
+
+  @media screen and (min-width: 1600px) {
+    width: 331px;
+    height: 923px;
+    top: 1159px;
+    left: 1600px;
+    gap: 0px;
+    border-radius: 28px 0px 0px 28px;
+    opacity: 0px;
+    angle: 180 deg;
+    display: flex;
+    align-items: center;
+    margin-top: 22px;
+    margin-bottom: 22px;
   }
 }
 
@@ -139,11 +174,12 @@ body {
   line-height: 1.81;
   letter-spacing: 0.02em;
   text-align: left;
+  padding-top: 20px;
   padding-left: 33px;
 }
 
 .footer-container {
-  min-width: 375px;
+  min-width: 480px;
   height: 214px;
   top: 231px;
   left: 724px;
@@ -156,12 +192,12 @@ body {
   margin-left: auto;
   margin-right: auto;
 
-  @media screen and (min-width: 375px) {
-    width: 375px;
+  @media screen and (min-width: 768px) {
+    width: 100%;
   }
 
-  @media screen and (min-width: 768px) {
-    width: 768px;
+  @media screen and (min-width: 1600px) {
+    min-width: 1600px;
   }
 }
 
@@ -173,16 +209,4 @@ body {
   letter-spacing: 0.02em;
   text-align: center;
   color: #ffffff;
-}
-
-@media screen and (min-width: 375px) {
-  .header-container .navigation-container .links-container .footer-container {
-    /* width: 375px; */
-  }
-}
-
-@media screen and (min-width: 768px) {
-  .hero {
-    display: flex;
-  }
 }
