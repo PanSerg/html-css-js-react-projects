@@ -30,6 +30,95 @@
         <img src="./img/logo.svg" alt="svg of fox" class="logo-picture" />
       </div>
     </header>
-    <section class="hero"></section>
+
+    <form class="signup_form" autocomplete="on" novalidate>
+      <label for="firstName">First name*</label>
+      <input
+        type="text"
+        name="firstName"
+        placeholder="Enter your first name"
+        id="firstName"
+        autofocus
+      />
+
+      <label>
+        Last name*
+        <input type="text" name="lastName" placeholder="Enter your last name" />
+      </label>
+      <label>
+        Email*
+        <input type="email" name="email" placeholder="Enter your email" />
+      </label>
+      <label>
+        Password*
+        <input
+          type="password"
+          name="password"
+          minlength="5"
+          maxlength="10"
+          placeholder="Enter your password"
+        />
+      </label>
+      <label>
+        Confirm password*
+        <input
+          type="password"
+          name="confirmPassword"
+          minlength="5"
+          maxlength="10"
+          placeholder="Enter your confirm password"
+        />
+      </label>
+
+      <p>Gender</p>
+      <label>
+        <input type="radio" name="gender" value="male" />
+        Male
+      </label>
+      <label>
+        <input type="radio" name="gender" value="female" />
+        Female
+      </label>
+
+      <p>Hobbies</p>
+      <label>
+        <input type="checkbox" name="hobbies" value="music" />
+        Music
+      </label>
+      <label>
+        <input type="checkbox" name="hobbies" value="sports" />
+        Sports
+      </label>
+      <label>
+        <input type="checkbox" name="hobbies" value="travel" />
+        Travel
+      </label>
+      <label>
+        <input type="checkbox" name="hobbies" value="movies" />
+        Movies
+      </label>
+
+      <label for="source_of_income">Source of income</label>
+      <select id="source_of_income" name="source_of_income">
+        <option value="employed">Employed</option>
+        <option value="employer">Employer</option>
+      </select>
+
+      <div class="slider-container">
+        <p id="slider-value">Income</p>
+        <input type="range" id="slider" min="0" max="100" value="50" />
+        <button id="slider-button">20K</button>
+      </div>
+
+      <p>Upload Profile Picture</p>
+      <button class="button">Choose file</button>
+      <button class="button">No file chosen</button>
+      <label>
+        Age
+        <input type="number" name="age" value="0" min="18" />
+      </label>
+      <label> Bio <textarea name="bio" rows="5"></textarea></label>
+      <button type="button">Submit</button>
+    </form>
   </body>
 </html>
