@@ -1,3 +1,13 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
 p,
 h1,
 h2,
@@ -5,9 +15,6 @@ h3,
 h4,
 h5,
 h6 {
-  margin: 0;
-}
-body {
   margin: 0;
 }
 
@@ -20,10 +27,7 @@ img {
 .header-container {
   width: 100%;
   height: 214px;
-  top: -909px;
-  left: 571px;
-  gap: 0px;
-  opacity: 0px;
+  box-sizing: border-box;
   background: #d64200;
 
   @media screen and (min-width: 768px) {
@@ -54,6 +58,147 @@ img {
   padding-right: 25px;
 }
 
-.signup_form {
+.form {
+  width: 100%;
   margin: 0 auto;
+  padding: 22px;
+}
+
+.form-field {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field input {
+  margin: 0;
+  padding: 0;
+  width: 331px;
+  height: 44px;
+  border-radius: 10px;
+  padding-left: 36px;
+}
+
+.form-field input::placeholder {
+  font-family: Arial;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.82;
+  letter-spacing: -0.4099999964237213px;
+  text-align: left;
+  color: #b8b6bf;
+}
+
+.item {
+  margin-bottom: 11px;
+  margin-left: 36px;
+  font-family: Arial;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.29;
+  letter-spacing: -0.4099999964237213px;
+  text-align: left;
+  color: #d64200;
+}
+
+.radio-gender {
+  padding: 0;
+  margin: 0;
+  margin-top: 14px;
+  margin-bottom: 28px;
+  list-style: none;
+}
+
+.checkbox-hobbies {
+  margin-bottom: 35px;
+}
+
+.select-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.select-item select {
+  margin: 0;
+  padding: 0;
+  width: 331px;
+  height: 44px;
+  border-radius: 10px;
+  padding-left: 36px;
+}
+
+.slider-container {
+  margin-top: 39px;
+  margin-bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* .slider-item:nth-child(1) {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.slider-item:nth-child(2) {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.select-item:nth-child(3) {
+  position: absolute;
+  top: 0;
+  right: 0;
+} */
+
+.button-income {
+  margin: 0;
+  padding: 0;
+  width: 94px;
+  height: 44px;
+  background-color: #d64200;
+  border: 1px;
+  border-radius: 10px;
+}
+
+.upload-pdf {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 27px;
+}
+
+.age-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.age-container input {
+  margin: 0;
+  padding: 0;
+  width: 331px;
+  height: 44px;
+  border-radius: 10px;
+  padding-left: 36px;
+}
+
+.bio-container {
+  margin-top: 18px;
+  margin-bottom: 27px;
+  display: flex;
+  flex-direction: column;
+}
+
+.textarea-field {
+  width: 331px;
+  height: 157px;
+}
+
+.create-button {
+  width: 336px;
+  height: 60px;
+  border-radius: 10px;
+  border-color: #d64200;
 }

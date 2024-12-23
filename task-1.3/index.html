@@ -31,94 +31,140 @@
       </div>
     </header>
 
-    <form class="signup_form" autocomplete="on" novalidate>
-      <label for="firstName">First name*</label>
-      <input
-        type="text"
-        name="firstName"
-        placeholder="Enter your first name"
-        id="firstName"
-        autofocus
-      />
-
-      <label>
-        Last name*
-        <input type="text" name="lastName" placeholder="Enter your last name" />
-      </label>
-      <label>
-        Email*
-        <input type="email" name="email" placeholder="Enter your email" />
-      </label>
-      <label>
-        Password*
+    <form class="form" autocomplete="off" novalidate>
+      <div class="form-field">
+        <label for="firstName" class="item">First name*</label>
+        <input
+          type="text"
+          name="firstName"
+          placeholder="Enter your first name"
+          id="firstName"
+          autocomplete="on"
+          autofocus
+        />
+      </div>
+      <div class="form-field">
+        <label for="lastName" class="item">Last name*</label>
+        <input
+          type="text"
+          name="lastName"
+          id="lastName"
+          placeholder="Enter your last name"
+          autocomplete="on"
+        />
+      </div>
+      <div class="form-field">
+        <label for="email" class="item">Email*</label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          placeholder="Enter your email"
+          autocomplete="on"
+        />
+      </div>
+      <div class="form-field">
+        <label for="password" class="item">Password*</label>
         <input
           type="password"
           name="password"
+          id="password"
           minlength="5"
           maxlength="10"
           placeholder="Enter your password"
         />
-      </label>
-      <label>
-        Confirm password*
+      </div>
+      <div class="form-field">
+        <label for="confirmPassword" class="item">Confirm password*</label>
         <input
           type="password"
           name="confirmPassword"
+          id="confirmPassword"
           minlength="5"
           maxlength="10"
           placeholder="Enter your confirm password"
         />
-      </label>
-
-      <p>Gender</p>
-      <label>
-        <input type="radio" name="gender" value="male" />
-        Male
-      </label>
-      <label>
-        <input type="radio" name="gender" value="female" />
-        Female
-      </label>
-
-      <p>Hobbies</p>
-      <label>
-        <input type="checkbox" name="hobbies" value="music" />
-        Music
-      </label>
-      <label>
-        <input type="checkbox" name="hobbies" value="sports" />
-        Sports
-      </label>
-      <label>
-        <input type="checkbox" name="hobbies" value="travel" />
-        Travel
-      </label>
-      <label>
-        <input type="checkbox" name="hobbies" value="movies" />
-        Movies
-      </label>
-
-      <label for="source_of_income">Source of income</label>
-      <select id="source_of_income" name="source_of_income">
-        <option value="employed">Employed</option>
-        <option value="employer">Employer</option>
-      </select>
-
-      <div class="slider-container">
-        <p id="slider-value">Income</p>
-        <input type="range" id="slider" min="0" max="100" value="50" />
-        <button id="slider-button">20K</button>
       </div>
 
-      <p>Upload Profile Picture</p>
-      <button class="button">Choose file</button>
-      <button class="button">No file chosen</button>
-      <label>
-        Age
-        <input type="number" name="age" value="0" min="18" />
-      </label>
-      <label> Bio <textarea name="bio" rows="5"></textarea></label>
-      <button type="button">Submit</button>
+      <ul class="radio-gender">
+        <li>
+          <p class="item">Gender</p>
+          <label>
+            <input type="radio" name="gender" value="male" />
+            Male
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="radio" name="gender" value="female" />
+            Female
+          </label>
+        </li>
+      </ul>
+
+      <div class="checkbox-hobbies">
+        <p class="item">Hobbies</p>
+        <label>
+          <input type="checkbox" name="hobbies" value="music" />
+          Music
+        </label>
+        <label>
+          <input type="checkbox" name="hobbies" value="sports" />
+          Sports
+        </label>
+        <label>
+          <input type="checkbox" name="hobbies" value="travel" />
+          Travel
+        </label>
+        <label>
+          <input type="checkbox" name="hobbies" value="movies" />
+          Movies
+        </label>
+      </div>
+
+      <div class="select-item">
+        <label for="source_of_income" class="item">Source of income</label>
+        <select id="source_of_income" name="source_of_income">
+          <option value="employed">Employed</option>
+          <option value="employer">Employer</option>
+        </select>
+      </div>
+
+      <div class="slider-container">
+        <p id="slider-value" class="item slider-item">Income</p>
+        <input
+          type="range"
+          id="slider"
+          min="0"
+          max="100"
+          value="50"
+          class="color-number slider-item"
+        />
+        <button id="slider-button" class="button-income slider-item">0</button>
+      </div>
+
+      <div class="upload-pdf">
+        <label for="pdf" class="item">Upload Profile Picture</label>
+        <input type="file" name="pdf" id="pdf" />
+      </div>
+
+      <div class="age-container">
+        <label for="age" class="item">Age</label>
+        <input type="number" name="age" value="0" min="18" id="age" />
+      </div>
+
+      <div class="bio-container">
+        <label for="bio" class="item">Bio</label>
+        <textarea
+          name="bio"
+          rows="5"
+          id="bio"
+          class="textarea-field"
+        ></textarea>
+      </div>
+
+      <button type="submit" class="create-button">Create</button>
     </form>
+    <script src="./index.js"></script>
   </body>
 </html>

@@ -1,11 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
   const slider = document.getElementById("slider");
-  const sliderValue = document.getElementById("slider-value");
   const sliderButton = document.getElementById("slider-button");
 
-  // Update the displayed value when the slider changes
+  // Update button text dynamically when slider value changes
   slider.addEventListener("input", () => {
-    sliderValue.textContent = `Value: ${slider.value}`;
+    sliderButton.textContent = `(${slider.value}К)`;
   });
 
   // Handle button click
