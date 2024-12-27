@@ -25,146 +25,204 @@
   </head>
   <body>
     <header class="header-container">
-      <h2 class="header-text">Create Account</h2>
-      <div class="logo-section">
-        <img src="./img/logo.svg" alt="svg of fox" class="logo-picture" />
+      <div class="container">
+        <h2 class="header-text">Create Account</h2>
+        <div class="logo-section">
+          <img src="./img/logo.svg" alt="svg of fox" class="logo-picture" />
+        </div>
       </div>
     </header>
 
-    <form class="form" autocomplete="off" novalidate>
-      <div class="form-field">
-        <label for="firstName" class="item">First name*</label>
-        <input
-          type="text"
-          name="firstName"
-          placeholder="Enter your first name"
-          id="firstName"
-          autocomplete="on"
-          autofocus
-        />
-      </div>
-      <div class="form-field">
-        <label for="lastName" class="item">Last name*</label>
-        <input
-          type="text"
-          name="lastName"
-          id="lastName"
-          placeholder="Enter your last name"
-          autocomplete="on"
-        />
-      </div>
-      <div class="form-field">
-        <label for="email" class="item">Email*</label>
-        <input
-          type="email"
-          name="email"
-          id="email"
-          placeholder="Enter your email"
-          autocomplete="on"
-        />
-      </div>
-      <div class="form-field">
-        <label for="password" class="item">Password*</label>
-        <input
-          type="password"
-          name="password"
-          id="password"
-          minlength="5"
-          maxlength="10"
-          placeholder="Enter your password"
-        />
-      </div>
-      <div class="form-field">
-        <label for="confirmPassword" class="item">Confirm password*</label>
-        <input
-          type="password"
-          name="confirmPassword"
-          id="confirmPassword"
-          minlength="5"
-          maxlength="10"
-          placeholder="Enter your confirm password"
-        />
-      </div>
+    <section class="feedback">
+      <div class="container">
+        <form class="form" autocomplete="off" novalidate>
+          <div class="form-field">
+            <label for="firstName" class="item">First name*</label>
+            <input
+              type="text"
+              name="firstName"
+              placeholder="Enter your first name"
+              id="firstName"
+              autocomplete="on"
+              autofocus
+              class="input-color"
+            />
+          </div>
+          <div class="form-field">
+            <label for="lastName" class="item">Last name*</label>
+            <input
+              type="text"
+              name="lastName"
+              id="lastName"
+              placeholder="Enter your last name"
+              autocomplete="on"
+              class="input-color"
+            />
+          </div>
+          <div class="form-field">
+            <label for="email" class="item">Email*</label>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              placeholder="Enter your email"
+              autocomplete="on"
+              class="input-color"
+            />
+          </div>
+          <div class="form-field">
+            <label for="password" class="item">Password*</label>
+            <input
+              type="password"
+              name="password"
+              id="password"
+              minlength="5"
+              maxlength="10"
+              placeholder="Enter your password"
+              class="input-color"
+            />
+          </div>
+          <div class="form-field">
+            <label for="confirmPassword" class="item">Confirm password*</label>
+            <input
+              type="password"
+              name="confirmPassword"
+              id="confirmPassword"
+              minlength="5"
+              maxlength="10"
+              placeholder="Enter your confirm password"
+              class="input-color"
+            />
+          </div>
 
-      <ul class="radio-gender">
-        <li>
           <p class="item">Gender</p>
-          <label>
-            <input type="radio" name="gender" value="male" />
-            Male
-          </label>
-        </li>
-        <li>
-          <label>
-            <input type="radio" name="gender" value="female" />
-            Female
-          </label>
-        </li>
-      </ul>
+          <ul class="radio-gender">
+            <li class="radio-item">
+              <label class="label">
+                <input class="radio" type="radio" name="gender" value="male" />
+                <span class="icon"></span>
+                Male
+              </label>
+            </li>
+            <li>
+              <label class="label">
+                <input
+                  class="radio"
+                  type="radio"
+                  name="gender"
+                  value="female"
+                />
+                <span class="icon"></span>
+                Female
+              </label>
+            </li>
+          </ul>
 
-      <div class="checkbox-hobbies">
-        <p class="item">Hobbies</p>
-        <label>
-          <input type="checkbox" name="hobbies" value="music" />
-          Music
-        </label>
-        <label>
-          <input type="checkbox" name="hobbies" value="sports" />
-          Sports
-        </label>
-        <label>
-          <input type="checkbox" name="hobbies" value="travel" />
-          Travel
-        </label>
-        <label>
-          <input type="checkbox" name="hobbies" value="movies" />
-          Movies
-        </label>
+          <p class="item">Hobbies</p>
+          <ul class="checkbox-hobbies">
+            <li>
+              <label class="label">
+                <input
+                  class="checkbox"
+                  type="checkbox"
+                  name="hobbies"
+                  value="music"
+                />
+                <span class="icon"></span>
+                Music
+              </label>
+            </li>
+            <li>
+              <label class="label">
+                <input
+                  class="checkbox"
+                  type="checkbox"
+                  name="hobbies"
+                  value="sports"
+                />
+                <span class="icon"></span>
+                Sports
+              </label>
+            </li>
+            <li>
+              <label class="label">
+                <input
+                  class="checkbox"
+                  type="checkbox"
+                  name="hobbies"
+                  value="travel"
+                />
+                <span class="icon"></span>
+                Travel
+              </label>
+            </li>
+            <li>
+              <label class="label">
+                <input
+                  class="checkbox"
+                  type="checkbox"
+                  name="hobbies"
+                  value="movies"
+                />
+                <span class="icon"></span>
+                Movies
+              </label>
+            </li>
+          </ul>
+
+          <div class="select-item">
+            <label for="source_of_income" class="item">Source of income</label>
+            <select
+              class="input-color"
+              id="source_of_income"
+              name="source_of_income"
+            >
+              <option value="employed">Employed</option>
+              <option value="employer">Employer</option>
+            </select>
+          </div>
+
+          <div class="slider-container">
+            <p id="slider-value" class="item">Income</p>
+            <button id="slider-button" class="button-income">50</button>
+            <input
+              type="range"
+              id="slider"
+              min="0"
+              max="100"
+              value="50"
+              class="color-number slider-item"
+            />
+          </div>
+
+          <div class="upload-pdf">
+            <p class="item">Upload Profile Picture</p>
+            <label for="pdf"
+              ><input class="checkbox" type="file" name="pdf" id="pdf" />
+              <span>Choose file</span>
+              <span>No file chosen</span>
+            </label>
+          </div>
+
+          <div class="age-container">
+            <label for="age" class="item">Age</label>
+            <input type="number" name="age" value="0" min="18" id="age" />
+          </div>
+
+          <div class="bio-container">
+            <label for="bio" class="item">Bio</label>
+            <textarea
+              name="bio"
+              rows="5"
+              id="bio"
+              class="textarea-field"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="create-button">Create</button>
+        </form>
       </div>
-
-      <div class="select-item">
-        <label for="source_of_income" class="item">Source of income</label>
-        <select id="source_of_income" name="source_of_income">
-          <option value="employed">Employed</option>
-          <option value="employer">Employer</option>
-        </select>
-      </div>
-
-      <div class="slider-container">
-        <p id="slider-value" class="item slider-item">Income</p>
-        <input
-          type="range"
-          id="slider"
-          min="0"
-          max="100"
-          value="50"
-          class="color-number slider-item"
-        />
-        <button id="slider-button" class="button-income slider-item">0</button>
-      </div>
-
-      <div class="upload-pdf">
-        <label for="pdf" class="item">Upload Profile Picture</label>
-        <input type="file" name="pdf" id="pdf" />
-      </div>
-
-      <div class="age-container">
-        <label for="age" class="item">Age</label>
-        <input type="number" name="age" value="0" min="18" id="age" />
-      </div>
-
-      <div class="bio-container">
-        <label for="bio" class="item">Bio</label>
-        <textarea
-          name="bio"
-          rows="5"
-          id="bio"
-          class="textarea-field"
-        ></textarea>
-      </div>
-
-      <button type="submit" class="create-button">Create</button>
-    </form>
+    </section>
     <script src="./index.js"></script>
   </body>
 </html>

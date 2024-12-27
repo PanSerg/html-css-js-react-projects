@@ -4,11 +4,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Update button text dynamically when slider value changes
   slider.addEventListener("input", () => {
-    sliderButton.textContent = `(${slider.value}К)`;
-  });
+    const value = slider.value; // Current slider value
+    const max = slider.max; // Maximum slider value
+    const percentage = (value / max) * 100; // Percentage filled
 
-  // Handle button click
-  sliderButton.addEventListener("click", () => {
-    alert(`Selected Value: ${slider.value}`);
+    // Update button text without brackets
+    sliderButton.textContent = value;
+
+    // Update gradient for slider
+    slider.style.background = `linear-gradient(to right, #D64200 ${percentage}%, #ccc ${percentage}%)`;
   });
 });
