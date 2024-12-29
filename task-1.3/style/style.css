@@ -211,8 +211,13 @@ img {
   padding-left: 36px;
 }
 
+.select-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
 .slider-container {
-  margin-top: 39px;
+  margin-top: 38px;
   margin-bottom: 26px;
   display: flex;
   flex-wrap: wrap;
@@ -253,6 +258,13 @@ img {
   cursor: pointer;
 }
 
+.input-color option {
+  background-color: #fff;
+  color: #000000;
+  font-size: 17px;
+  font-weight: normal;
+}
+
 .button-income {
   margin: 0;
   padding: 0;
@@ -273,12 +285,55 @@ img {
 .upload-pdf {
   display: flex;
   flex-direction: column;
+  gap: 10px;
+  margin-top: 35px;
   margin-bottom: 27px;
+}
+
+.upload-pdf p {
+  font-size: 16px;
+}
+
+.upload-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.file-text {
+  margin: 0;
+  font-family: Arial;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.4099999964237213px;
+  text-align: left;
+  color: #000000;
+}
+
+.button-choose {
+  width: 197px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: #77767e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-family: Arial;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.4099999964237213px;
+  text-align: center;
+  color: #ffffff;
 }
 
 .age-container {
   display: flex;
   flex-direction: column;
+  margin-top: 47px;
+  margin-bottom: 40px;
 }
 
 .age-container input {
@@ -288,6 +343,13 @@ img {
   height: 44px;
   border-radius: 10px;
   padding-left: 36px;
+
+  font-family: Arial;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.4099999964237213px;
+  text-align: left;
 }
 
 .bio-container {
@@ -300,6 +362,13 @@ img {
 .textarea-field {
   width: 331px;
   height: 157px;
+  border-radius: 10px;
+  border-color: #b8b6bf;
+}
+
+.textarea-field:focus {
+  border-color: #009745;
+  outline: none;
 }
 
 .create-button {
@@ -307,11 +376,58 @@ img {
   height: 60px;
   border-radius: 10px;
   border-color: #d64200;
+  cursor: pointer;
+  border: 2px solid #d64200;
+  background-color: #ffffff;
+  color: #d64200;
+  font-family: Arial;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: 0.3799999952316284px;
+  text-align: center;
 }
 
 .input-color {
   outline: none;
   border: 1px solid #b8b6bf;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 331px;
+  height: 44px;
+  padding-right: 47px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  font-size: 16px;
+}
+
+.arrow-controls {
+  position: absolute;
+  right: 10px;
+  top: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: 5px;
+}
+
+.arrow {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.arrow.up {
+  color: #000;
+}
+
+.arrow.down {
+  color: #000;
 }
 
 .input-color:focus {

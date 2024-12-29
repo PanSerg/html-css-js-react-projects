@@ -172,14 +172,21 @@
 
           <div class="select-item">
             <label for="source_of_income" class="item">Source of income</label>
-            <select
-              class="input-color"
-              id="source_of_income"
-              name="source_of_income"
-            >
-              <option value="employed">Employed</option>
-              <option value="employer">Employer</option>
-            </select>
+            <div class="select-wrapper">
+              <select
+                class="input-color"
+                id="source_of_income"
+                name="source_of_income"
+              >
+                <option value="employed">Employed</option>
+                <option value="employer">Employer</option>
+                <option value="employer">Unemployed</option>
+              </select>
+              <div class="arrow-controls">
+                <button type="button" class="arrow up">&#8743;</button>
+                <button type="button" class="arrow down">&#8744;</button>
+              </div>
+            </div>
           </div>
 
           <div class="slider-container">
@@ -197,16 +204,23 @@
 
           <div class="upload-pdf">
             <p class="item">Upload Profile Picture</p>
-            <label for="pdf"
+            <label for="pdf" class="upload-label"
               ><input class="checkbox" type="file" name="pdf" id="pdf" />
-              <span>Choose file</span>
-              <span>No file chosen</span>
+              <span type="button" class="button-choose">Choose file</span>
+              <p class="file-text">No file chosen</p>
             </label>
           </div>
 
           <div class="age-container">
             <label for="age" class="item">Age</label>
-            <input type="number" name="age" value="0" min="18" id="age" />
+            <input
+              type="number"
+              class="input-color"
+              name="age"
+              value="0"
+              min="18"
+              id="age"
+            />
           </div>
 
           <div class="bio-container">
