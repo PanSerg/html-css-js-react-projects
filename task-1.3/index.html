@@ -27,7 +27,7 @@
     <header class="header-container">
       <div class="container">
         <h2 class="header-text">Create Account</h2>
-        <div class="logo-section">
+        <div class="logo-container">
           <img src="./img/logo.svg" alt="svg of fox" class="logo-picture" />
         </div>
       </div>
@@ -36,28 +36,30 @@
     <section class="feedback">
       <div class="container">
         <form class="form" autocomplete="off" novalidate>
-          <div class="form-field">
-            <label for="firstName" class="item">First name*</label>
-            <input
-              type="text"
-              name="firstName"
-              placeholder="Enter your first name"
-              id="firstName"
-              autocomplete="on"
-              autofocus
-              class="input-color"
-            />
-          </div>
-          <div class="form-field">
-            <label for="lastName" class="item">Last name*</label>
-            <input
-              type="text"
-              name="lastName"
-              id="lastName"
-              placeholder="Enter your last name"
-              autocomplete="on"
-              class="input-color"
-            />
+          <div class="form-field-laptop">
+            <div class="form-field">
+              <label for="firstName" class="item">First name*</label>
+              <input
+                type="text"
+                name="firstName"
+                placeholder="Enter your first name"
+                id="firstName"
+                autocomplete="on"
+                autofocus
+                class="input-color"
+              />
+            </div>
+            <div class="form-field">
+              <label for="lastName" class="item">Last name*</label>
+              <input
+                type="text"
+                name="lastName"
+                id="lastName"
+                placeholder="Enter your last name"
+                autocomplete="on"
+                class="input-color"
+              />
+            </div>
           </div>
           <div class="form-field">
             <label for="email" class="item">Email*</label>
@@ -70,157 +72,182 @@
               class="input-color"
             />
           </div>
-          <div class="form-field">
-            <label for="password" class="item">Password*</label>
-            <input
-              type="password"
-              name="password"
-              id="password"
-              minlength="5"
-              maxlength="10"
-              placeholder="Enter your password"
-              class="input-color"
-            />
-          </div>
-          <div class="form-field">
-            <label for="confirmPassword" class="item">Confirm password*</label>
-            <input
-              type="password"
-              name="confirmPassword"
-              id="confirmPassword"
-              minlength="5"
-              maxlength="10"
-              placeholder="Enter your confirm password"
-              class="input-color"
-            />
-          </div>
-
-          <p class="item">Gender</p>
-          <ul class="radio-gender">
-            <li class="radio-item">
-              <label class="label">
-                <input class="radio" type="radio" name="gender" value="male" />
-                <span class="icon"></span>
-                Male
-              </label>
-            </li>
-            <li>
-              <label class="label">
-                <input
-                  class="radio"
-                  type="radio"
-                  name="gender"
-                  value="female"
-                />
-                <span class="icon"></span>
-                Female
-              </label>
-            </li>
-          </ul>
-
-          <p class="item">Hobbies</p>
-          <ul class="checkbox-hobbies">
-            <li>
-              <label class="label">
-                <input
-                  class="checkbox"
-                  type="checkbox"
-                  name="hobbies"
-                  value="music"
-                />
-                <span class="icon"></span>
-                Music
-              </label>
-            </li>
-            <li>
-              <label class="label">
-                <input
-                  class="checkbox"
-                  type="checkbox"
-                  name="hobbies"
-                  value="sports"
-                />
-                <span class="icon"></span>
-                Sports
-              </label>
-            </li>
-            <li>
-              <label class="label">
-                <input
-                  class="checkbox"
-                  type="checkbox"
-                  name="hobbies"
-                  value="travel"
-                />
-                <span class="icon"></span>
-                Travel
-              </label>
-            </li>
-            <li>
-              <label class="label">
-                <input
-                  class="checkbox"
-                  type="checkbox"
-                  name="hobbies"
-                  value="movies"
-                />
-                <span class="icon"></span>
-                Movies
-              </label>
-            </li>
-          </ul>
-
-          <div class="select-item">
-            <label for="source_of_income" class="item">Source of income</label>
-            <div class="select-wrapper">
-              <select
+          <div class="password-laptop">
+            <div class="form-field">
+              <label for="password" class="item">Password*</label>
+              <input
+                type="password"
+                name="password"
+                id="password"
+                minlength="5"
+                maxlength="10"
+                placeholder="Enter your password"
                 class="input-color"
-                id="source_of_income"
-                name="source_of_income"
+              />
+            </div>
+            <div class="form-field">
+              <label for="confirmPassword" class="item"
+                >Confirm password*</label
               >
-                <option value="employed">Employed</option>
-                <option value="employer">Employer</option>
-                <option value="employer">Unemployed</option>
-              </select>
-              <div class="arrow-controls">
-                <button type="button" class="arrow up">&#8743;</button>
-                <button type="button" class="arrow down">&#8744;</button>
+              <input
+                type="password"
+                name="confirmPassword"
+                id="confirmPassword"
+                minlength="5"
+                maxlength="10"
+                placeholder="Enter correct your confirm password"
+                class="input-color"
+              />
+            </div>
+          </div>
+
+          <div class="radio-laptop">
+            <div class="column">
+              <p class="item">Gender</p>
+              <ul class="radio-gender">
+                <li class="radio-item">
+                  <label class="label">
+                    <input
+                      class="radio"
+                      type="radio"
+                      name="gender"
+                      value="male"
+                    />
+                    <span class="icon"></span>
+                    Male
+                  </label>
+                </li>
+                <li>
+                  <label class="label">
+                    <input
+                      class="radio"
+                      type="radio"
+                      name="gender"
+                      value="female"
+                    />
+                    <span class="icon"></span>
+                    Female
+                  </label>
+                </li>
+              </ul>
+            </div>
+
+            <div class="column">
+              <p class="item">Hobbies</p>
+              <ul class="checkbox-hobbies">
+                <li>
+                  <label class="label">
+                    <input
+                      class="checkbox"
+                      type="checkbox"
+                      name="hobbies"
+                      value="music"
+                    />
+                    <span class="icon"></span>
+                    Music
+                  </label>
+                </li>
+                <li>
+                  <label class="label">
+                    <input
+                      class="checkbox"
+                      type="checkbox"
+                      name="hobbies"
+                      value="sports"
+                    />
+                    <span class="icon"></span>
+                    Sports
+                  </label>
+                </li>
+                <li>
+                  <label class="label">
+                    <input
+                      class="checkbox"
+                      type="checkbox"
+                      name="hobbies"
+                      value="travel"
+                    />
+                    <span class="icon"></span>
+                    Travel
+                  </label>
+                </li>
+                <li>
+                  <label class="label">
+                    <input
+                      class="checkbox"
+                      type="checkbox"
+                      name="hobbies"
+                      value="movies"
+                    />
+                    <span class="icon"></span>
+                    Movies
+                  </label>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="income-laptop">
+            <div class="column">
+              <div class="select-item">
+                <label for="source_of_income" class="item"
+                  >Source of income</label
+                >
+                <div class="select-wrapper">
+                  <select
+                    class="input-color"
+                    id="source_of_income"
+                    name="source_of_income"
+                  >
+                    <option value="employed">Employed</option>
+                    <option value="employer">Employer</option>
+                    <option value="employer">Unemployed</option>
+                  </select>
+                  <div class="arrow-controls">
+                    <button type="button" class="arrow up">&#8743;</button>
+                    <button type="button" class="arrow down">&#8744;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="column">
+              <div class="slider-container">
+                <p id="slider-value" class="item">Income</p>
+                <button id="slider-button" class="button-income">50</button>
+                <input
+                  type="range"
+                  id="slider"
+                  min="0"
+                  max="100"
+                  value="50"
+                  class="color-number slider-item"
+                />
               </div>
             </div>
           </div>
 
-          <div class="slider-container">
-            <p id="slider-value" class="item">Income</p>
-            <button id="slider-button" class="button-income">50</button>
-            <input
-              type="range"
-              id="slider"
-              min="0"
-              max="100"
-              value="50"
-              class="color-number slider-item"
-            />
-          </div>
+          <div class="data-laptop">
+            <div class="upload-pdf">
+              <p class="item">Upload Profile Picture</p>
+              <label for="pdf" class="upload-label"
+                ><input class="checkbox" type="file" name="pdf" id="pdf" />
+                <span class="button-choose">Choose file</span>
+                <p class="file-text">No file chosen</p>
+              </label>
+            </div>
 
-          <div class="upload-pdf">
-            <p class="item">Upload Profile Picture</p>
-            <label for="pdf" class="upload-label"
-              ><input class="checkbox" type="file" name="pdf" id="pdf" />
-              <span type="button" class="button-choose">Choose file</span>
-              <p class="file-text">No file chosen</p>
-            </label>
-          </div>
-
-          <div class="age-container">
-            <label for="age" class="item">Age</label>
-            <input
-              type="number"
-              class="input-color"
-              name="age"
-              value="0"
-              min="18"
-              id="age"
-            />
+            <div class="age-container">
+              <label for="age" class="item">Age</label>
+              <input
+                type="number"
+                class="input-color"
+                name="age"
+                value="0"
+                min="18"
+                id="age"
+              />
+            </div>
           </div>
 
           <div class="bio-container">
@@ -230,10 +257,13 @@
               rows="5"
               id="bio"
               class="textarea-field"
+              placeholder="Tell about yourself"
             ></textarea>
           </div>
 
-          <button type="submit" class="create-button">Create</button>
+          <div class="button-laptop">
+            <button type="submit" class="create-button">Create</button>
+          </div>
         </form>
       </div>
     </section>
