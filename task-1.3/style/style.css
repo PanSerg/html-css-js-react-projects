@@ -18,6 +18,10 @@ h6 {
   margin: 0;
 }
 
+:root {
+  --primaryColor: #d64200;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -203,7 +207,7 @@ img {
   border-radius: 10px;
   padding-left: 36px;
 
-  @media screen and (min-width: 1375px) {
+  @media screen and (min-width: 1376px) {
     width: 645px;
   }
 }
@@ -235,7 +239,7 @@ img {
   line-height: 1.29;
   letter-spacing: -0.4099999964237213px;
   text-align: left;
-  color: #d64200;
+  color: var(--primaryColor);
 }
 
 .radio-gender {
@@ -323,7 +327,7 @@ img {
   border-radius: 10px;
   padding-left: 36px;
 
-  @media screen and (min-width: 1375px) {
+  @media screen and (min-width: 1376px) {
     width: 645px;
   }
 }
@@ -351,7 +355,7 @@ select.input-color {
   justify-content: space-between;
   align-items: center;
 
-  @media screen and (min-width: 1375px) {
+  @media screen and (min-width: 1376px) {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -373,7 +377,7 @@ select.input-color {
   margin-top: 10px;
   transition: background 0.3s ease;
 
-  @media screen and (min-width: 1375px) {
+  @media screen and (min-width: 1376px) {
     width: 478px;
   }
 }
@@ -467,6 +471,7 @@ select.input-color {
   letter-spacing: -0.4099999964237213px;
   text-align: center;
   color: #ffffff;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 .age-container {
@@ -503,7 +508,7 @@ select.input-color {
   border-radius: 10px;
   border-color: #b8b6bf;
 
-  @media screen and (min-width: 1375px) {
+  @media screen and (min-width: 1376px) {
     width: 1332px;
   }
 }
@@ -535,7 +540,7 @@ textarea::placeholder {
   letter-spacing: 0.3799999952316284px;
   text-align: center;
 
-  @media screen and (min-width: 1375px) {
+  @media screen and (min-width: 1376px) {
     width: 327px;
     font-family: Arial;
     font-size: 17px;
@@ -563,7 +568,7 @@ textarea::placeholder {
   font-size: 16px;
 }
 
-@media screen and (min-width: 1375px) {
+@media screen and (min-width: 1376px) {
   #email {
     width: 1332px;
   }
@@ -579,7 +584,7 @@ textarea::placeholder {
   padding-top: 5px;
 }
 
-@media screen and (min-width: 1375px) {
+@media screen and (min-width: 1376px) {
   .select-wrapper {
     max-width: 640px;
   }
@@ -612,7 +617,7 @@ textarea::placeholder {
 .button-laptop {
   display: flex;
 
-  @media screen and (min-width: 1375px) {
+  @media screen and (min-width: 1376px) {
     justify-content: flex-end;
   }
 }
