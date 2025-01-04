@@ -34,11 +34,11 @@ img {
   width: 375px;
   /* outline: 1px solid red; */
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: 48em) {
     max-width: 768px;
   }
 
-  @media screen and (min-width: 1376px) {
+  @media screen and (min-width: 86em) {
     min-width: 1376px;
     .form-field-laptop {
       display: flex;
@@ -121,7 +121,7 @@ img {
       justify-content: space-between;
     }
 
-    .age-container input {
+    .age-input {
       width: 645px;
     }
   }
@@ -135,7 +135,7 @@ img {
   position: relative;
   overflow: visible;
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: 48em) {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -146,7 +146,7 @@ img {
   padding-top: 21px;
   padding-bottom: 66px;
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: 48em) {
     padding-top: 46px;
     padding-bottom: 125px;
   }
@@ -163,7 +163,7 @@ img {
   text-decoration-skip-ink: none;
   color: #ffffff;
 
-  @media screen and(min-width: 768px) {
+  @media screen and (min-width: 48em) {
     font-family: Roboto;
     font-size: 40px;
     font-weight: 700;
@@ -181,7 +181,7 @@ img {
   padding-right: 25px;
   bottom: -30px;
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: 48em) {
     width: 340px;
     height: 243px;
     bottom: -60px;
@@ -199,7 +199,28 @@ img {
   flex-direction: column;
 }
 
-.form-field input {
+.input-color {
+  outline: none;
+  border: 1px solid #b8b6bf;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 331px;
+  height: 44px;
+  padding-right: 47px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  font-size: 16px;
+}
+
+@media screen and (min-width: 86em) {
+  #email {
+    width: 1332px;
+  }
+}
+
+.name-input {
   margin: 0;
   padding: 0;
   width: 331px;
@@ -207,12 +228,12 @@ img {
   border-radius: 10px;
   padding-left: 36px;
 
-  @media screen and (min-width: 1376px) {
+  @media screen and (min-width: 86em) {
     width: 645px;
   }
 }
 
-.form-field input::placeholder {
+.name-input::placeholder {
   font-family: Arial;
   font-size: 17px;
   font-weight: 400;
@@ -319,7 +340,7 @@ img {
   flex-direction: column;
 }
 
-.select-item select {
+.input-select {
   margin: 0;
   padding: 0;
   width: 331px;
@@ -327,7 +348,7 @@ img {
   border-radius: 10px;
   padding-left: 36px;
 
-  @media screen and (min-width: 1376px) {
+  @media screen and (min-width: 86em) {
     width: 645px;
   }
 }
@@ -355,7 +376,7 @@ select.input-color {
   justify-content: space-between;
   align-items: center;
 
-  @media screen and (min-width: 1376px) {
+  @media screen and (min-width: 86em) {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -377,7 +398,7 @@ select.input-color {
   margin-top: 10px;
   transition: background 0.3s ease;
 
-  @media screen and (min-width: 1376px) {
+  @media screen and (min-width: 86em) {
     width: 478px;
   }
 }
@@ -400,13 +421,6 @@ select.input-color {
   border: 2px solid #b8b6bf;
   border-radius: 50%;
   cursor: pointer;
-}
-
-.input-color option {
-  background-color: #fff;
-  color: #000000;
-  font-size: 17px;
-  font-weight: normal;
 }
 
 .button-income {
@@ -434,7 +448,7 @@ select.input-color {
   margin-bottom: 27px;
 }
 
-.upload-pdf p {
+.upload-pdf-text {
   font-size: 16px;
 }
 
@@ -481,7 +495,7 @@ select.input-color {
   margin-bottom: 40px;
 }
 
-.age-container input {
+.age-input {
   margin: 0;
   padding: 0;
   width: 331px;
@@ -508,7 +522,7 @@ select.input-color {
   border-radius: 10px;
   border-color: #b8b6bf;
 
-  @media screen and (min-width: 1376px) {
+  @media screen and (min-width: 86em) {
     width: 1332px;
   }
 }
@@ -540,7 +554,7 @@ textarea::placeholder {
   letter-spacing: 0.3799999952316284px;
   text-align: center;
 
-  @media screen and (min-width: 1376px) {
+  @media screen and (min-width: 86em) {
     width: 327px;
     font-family: Arial;
     font-size: 17px;
@@ -550,27 +564,6 @@ textarea::placeholder {
     text-align: center;
     color: #ffffff;
     background-color: #d64200;
-  }
-}
-
-.input-color {
-  outline: none;
-  border: 1px solid #b8b6bf;
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  width: 331px;
-  height: 44px;
-  padding-right: 47px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background-color: #fff;
-  font-size: 16px;
-}
-
-@media screen and (min-width: 1376px) {
-  #email {
-    width: 1332px;
   }
 }
 
@@ -584,7 +577,7 @@ textarea::placeholder {
   padding-top: 5px;
 }
 
-@media screen and (min-width: 1376px) {
+@media screen and (min-width: 86em) {
   .select-wrapper {
     max-width: 640px;
   }
@@ -617,7 +610,7 @@ textarea::placeholder {
 .button-laptop {
   display: flex;
 
-  @media screen and (min-width: 1376px) {
+  @media screen and (min-width: 86em) {
     justify-content: flex-end;
   }
 }
