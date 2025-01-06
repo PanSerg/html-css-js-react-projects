@@ -238,7 +238,7 @@ img {
   font-size: 17px;
   font-weight: 400;
   line-height: 1.82;
-  letter-spacing: -0.4099999964237213px;
+  letter-spacing: -0.02em;
   text-align: left;
   color: #b8b6bf;
 }
@@ -258,7 +258,7 @@ img {
   font-size: 17px;
   font-weight: 700;
   line-height: 1.29;
-  letter-spacing: -0.4099999964237213px;
+  letter-spacing: -0.02em;
   text-align: left;
   color: var(--primaryColor);
 }
@@ -298,7 +298,7 @@ img {
   font-size: 17px;
   font-weight: 400;
   line-height: 1.47;
-  letter-spacing: 0.3799999952316284px;
+  letter-spacing: 0.02em;
   text-align: left;
 }
 
@@ -358,7 +358,7 @@ select.input-color {
   font-size: 17px;
   font-weight: 400;
   line-height: 1.29;
-  letter-spacing: -0.4099999964237213px;
+  letter-spacing: -0.02em;
   text-align: left;
   color: #000000;
 }
@@ -436,7 +436,7 @@ select.input-color {
   font-size: 17px;
   font-weight: 400;
   line-height: 1.47;
-  letter-spacing: 0.3799999952316284px;
+  letter-spacing: 0.02em;
   text-align: center;
 }
 
@@ -464,7 +464,7 @@ select.input-color {
   font-size: 17px;
   font-weight: 400;
   line-height: 1.29;
-  letter-spacing: -0.4099999964237213px;
+  letter-spacing: -0.02em;
   text-align: left;
   color: #000000;
 }
@@ -482,7 +482,7 @@ select.input-color {
   font-size: 17px;
   font-weight: 400;
   line-height: 1.29;
-  letter-spacing: -0.4099999964237213px;
+  letter-spacing: -0.02em;
   text-align: center;
   color: #ffffff;
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
@@ -506,7 +506,7 @@ select.input-color {
   font-size: 17px;
   font-weight: 400;
   line-height: 1.29;
-  letter-spacing: -0.4099999964237213px;
+  letter-spacing: -0.02em;
   text-align: left;
 }
 
@@ -551,7 +551,7 @@ textarea::placeholder {
   font-size: 17px;
   font-weight: 400;
   line-height: 1.47;
-  letter-spacing: 0.3799999952316284px;
+  letter-spacing: 0.02em;
   text-align: center;
 
   @media screen and (min-width: 86em) {
@@ -560,7 +560,7 @@ textarea::placeholder {
     font-size: 17px;
     font-weight: 400;
     line-height: 1.47;
-    letter-spacing: 0.3799999952316284px;
+    letter-spacing: 0.02em;
     text-align: center;
     color: #ffffff;
     background-color: #d64200;
