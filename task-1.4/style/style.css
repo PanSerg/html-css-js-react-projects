@@ -14,7 +14,7 @@ body {
   height: 100vh;
   background-color: black;
   display: inline-flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
   padding: 300px;
 }
@@ -30,7 +30,6 @@ body {
 .fox-svg {
   position: relative;
   z-index: 2;
-  opacity: 1;
 }
 
 .fox-svg2,
@@ -41,31 +40,32 @@ body {
   left: 0;
   opacity: 0;
   z-index: 1;
-  animation: foxEat 1500ms infinite;
+  animation: foxEat 1500ms linear infinite;
 }
 
+/* Анимация открытия и закрытия рта лисы */
 @keyframes foxEat {
-  0% {
-    opacity: 1;
-  }
-  20% {
-    opacity: 1;
-  }
-  50% {
+  0%,
+  40% {
     opacity: 0;
-    visibility: visible;
   }
-  100% {
+  41%,
+  60% {
     opacity: 1;
-    visibility: hidden;
+  }
+  61%,
+  100% {
+    opacity: 0;
   }
 }
 
-.ellipse-svg,
 .ellipse-svg1,
 .ellipse-svg2,
 .ellipse-svg3,
-.ellipse-svg4 {
+.ellipse-svg4,
+.ellipse-svg5,
+.ellipse-svg6,
+.ellipse-svg7 {
   width: 43px;
   height: 43px;
   position: relative;
@@ -86,6 +86,18 @@ body {
 
 .ellipse-svg4 {
   animation-delay: 2s;
+}
+
+.ellipse-svg5 {
+  animation-delay: 2.5s;
+}
+
+.ellipse-svg6 {
+  animation-delay: 3s;
+}
+
+.ellipse-svg7 {
+  animation-delay: 3.5s;
 }
 
 /* Анимация движения кружков влево с их появлением справа */
