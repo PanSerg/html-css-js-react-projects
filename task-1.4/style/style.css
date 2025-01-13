@@ -1,0 +1,122 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  margin: 0 auto;
+  width: 100%;
+  height: 100vh;
+  background-color: black;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 300px;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 100px;
+  overflow: hidden;
+}
+
+.fox-svg {
+  position: relative;
+  z-index: 2;
+}
+
+.fox-svg2,
+.fox-svg3,
+.fox-svg4 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  z-index: 1;
+  animation: foxEat 1500ms linear infinite;
+}
+
+/* Анимация открытия и закрытия рта лисы */
+@keyframes foxEat {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  41%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.ellipse-svg1,
+.ellipse-svg2,
+.ellipse-svg3,
+.ellipse-svg4,
+.ellipse-svg5,
+.ellipse-svg6,
+.ellipse-svg7 {
+  width: 43px;
+  height: 43px;
+  position: relative;
+  animation: moveLeft 3500ms linear infinite;
+}
+
+.ellipse-svg1 {
+  animation-delay: 0.5s;
+}
+
+.ellipse-svg2 {
+  animation-delay: 1s;
+}
+
+.ellipse-svg3 {
+  animation-delay: 1.5s;
+}
+
+.ellipse-svg4 {
+  animation-delay: 2s;
+}
+
+.ellipse-svg5 {
+  animation-delay: 2.5s;
+}
+
+.ellipse-svg6 {
+  animation-delay: 3s;
+}
+
+.ellipse-svg7 {
+  animation-delay: 3.5s;
+}
+
+/* Анимация движения кружков влево с их появлением справа */
+@keyframes moveLeft {
+  0% {
+    transform: translateX(200px);
+  }
+
+  100% {
+    transform: translateX(-200px);
+  }
+}
+
+/* 
+.fox-svg::after {
+  content: "";
+  display: inline-block;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background-color: #ffffff;
+} */
