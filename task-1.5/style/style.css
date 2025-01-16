@@ -10,11 +10,12 @@
 body {
   margin: 0;
   height: 100%;
-  line-height: 1;
   font-size: 16px;
   color: white;
   background-color: black;
-  font-family: "Roboto";
+  font-family: "Roboto", sans-serif;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
 }
 
 a {
@@ -42,45 +43,47 @@ h6 {
 }
 
 .wrapper {
-  min-height: 100%;
+  min-height: 100vh;
 }
 
 ._container {
   max-width: 1000px;
-  margin: o auto;
+  margin: 0 auto;
   padding: 50px 20px;
 }
 
-/* parallax "viewport" */
+/* parallax-viewport */
 .parallax {
-  min-height: 100vh;
   position: relative;
-  perspective: 1px;
   overflow-x: hidden;
   overflow-y: auto;
-
-  font-size: 2rem;
-  padding: 2rem;
-  top: 10rem;
-  width: 100%;
-  height: 50rem;
-  transform-style: preserve-3d;
-
-  background-color: green;
 }
 
-.parallax-body {
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-}
-
+/* Контейнер для лис и картинок */
 .parallax__container {
-  text-transform: uppercase;
+  width: 100%;
+}
+
+/* Основные изображения с параллакс-эффектом */
+.parallax__body {
   position: relative;
-  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+  transform-style: preserve-3d;
+}
+
+/* Настройка отдельных блоков */
+.img-parallax {
+  width: 1600px;
+  height: 1004px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  scroll-snap-align: start;
+  position: relative;
 }
 
 .parallax__title {
@@ -91,14 +94,51 @@ h6 {
   letter-spacing: 0.02em;
   display: flex;
   text-align: center;
-  margin: 0px 0px 30px 0px;
 }
 
-.parallax_images {
-  position: absolute;
-  width: 120%;
-  height: 120%;
-  top: -10%;
-  left: -10%;
-  z-index: 1;
+/* Разные цвета фонов */
+.images-parallax__summer {
+  background-color: #f19f00;
+}
+
+.images-parallax__winter {
+  background-color: #0057ff;
+}
+
+.images-parallax__spring {
+  background-color: #00cc39;
+}
+
+.images-parallax__autumn {
+  background-color: #d64200;
+}
+
+/* Анимация движения лис */
+.parallax_fox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 400px;
+  height: auto;
+  animation: foxJump 3s ease-in-out infinite alternate;
+}
+
+/* Медленный эффект движения логотипа */
+@keyframes slowMove {
+  0% {
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    transform: translateX(-50%) translateY(20px);
+  }
+}
+
+/* Анимация движения лис */
+@keyframes foxJump {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-20px);
+  }
 }
