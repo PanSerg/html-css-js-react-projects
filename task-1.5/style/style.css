@@ -4,143 +4,55 @@
   box-sizing: border-box;
   padding: 0;
   margin: 0;
-  border: 0;
 }
 
-body {
-  margin: 0;
-  height: 100%;
-  font-size: 16px;
-  color: white;
-  background-color: black;
-  font-family: "Roboto", sans-serif;
-  overflow-x: hidden;
-  scroll-snap-type: y mandatory;
-}
-
-a {
-  text-decoration: none;
-}
-
-ul,
-ol,
-li {
-  list-style: none;
-}
-
-img {
-  vertical-align: top;
-}
-
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: 0;
-}
-
-.wrapper {
-  min-height: 100vh;
-  margin: 0;
-  padding: 0 20px;
-}
-
-._container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 50px 20px;
-}
-
-/* parallax "viewport" */
-.parallax {
-  position: relative;
-  overflow-x: hidden;
-  overflow-y: auto;
-
-  perspective: 2px;
-}
-
-/* Container for foxes and pictures */
-.parallax__container {
-  width: 100%;
+section {
   display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-
-  /*  this is where the magic happens:  */
-  background-attachment: fixed;
-
-  background-image: url(https://images.unsplash.com/photo-1519120944692-1a8d8cfc107f?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=872&q=80);
+  align-items: center;
+  font-size: 16vw;
+  color: #ffffff;
   background-position: center;
+  background-repeat: no-repeat;
   background-size: cover;
-  color: var(--color);
-  row-gap: 4rem;
-
-  text-align: center;
+  background-attachment: fixed;
 }
 
-/* Key images with parallax effect */
-.parallax__body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 50px;
-  transform-style: preserve-3d;
+.summer {
+  background-image: url("../img/summer.jpg");
+  width: 100%;
+  height: 100vh;
 }
 
-/* Setting up individual blocks */
-.img-parallax {
-  width: 1600px;
-  height: 1004px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  scroll-snap-align: start;
-  position: relative;
+.winter {
+  background-image: url("../img/winter.jpg");
+  width: 100%;
+  height: 100vh;
 }
 
-/* Colors of season  */
-.images-parallax__summer {
-  background-color: #f19f00;
+.spring {
+  background-image: url("../img/spring.jpg");
+  width: 100%;
+  height: 100vh;
 }
 
-.images-parallax__winter {
-  background-color: #0057ff;
+.autumn {
+  background-image: url("../img/autumn.jpg");
+  width: 100%;
+  height: 100vh;
 }
 
-.images-parallax__spring {
-  background-color: #00cc39;
-}
-
-.images-parallax__autumn {
-  background-color: #d64200;
-}
-
-.parallax__title {
+.title {
   font-family: Roboto;
   font-size: 322px;
   font-weight: 900;
   line-height: 1.82;
   letter-spacing: 0.02em;
-  display: flex;
-  justify-content: center;
-  text-align: center;
-  position: absolute;
-  bottom: 0;
-  z-index: 1;
-  opacity: 0.5;
-
-  transform: translateZ(-1px);
+  opacity: 0.4;
+  margin-bottom: -20%;
 }
 
-.parallax_fox {
+.label-fox {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -148,13 +60,75 @@ h6 {
   height: auto;
   position: absolute;
   z-index: 2;
-
-  transform: translateZ(-2px);
+  margin-bottom: 10%;
 }
 
-/* Disable parallax scrolling for all tablets and phones*/
+/* Disable parallax scrolling for all tablets and phones */
 @media only screen and (max-device-width: 1366px) {
   .parallax-container {
     background-attachment: scroll;
   }
 }
+
+/* transform-style: preserve-3d; */
+
+/* html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  perspective: 1px;
+  transform-style: preserve-3d;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  font-family: "Roboto", sans-serif;
+  color: #ffffff;
+}
+
+.parallax-container {
+  box-sizing: border-box;
+  min-height: 100vh;
+  text-align: center;
+  padding-top: 10%;
+  transform-style: inherit;
+  width: 100%;
+}
+
+.parallax-container::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  z-index: -1;
+  transform-origin: center;
+  min-height: 100vh;
+  background-image: url("https://images.unsplash.com/photo-1531114181037-5e61a592cf2a?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=23dbfaafedbf9400522ef9c47334f99a&auto=format&fit=crop&w=1350&q=80");
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: 1s;
+
+  parallax
+  transform: translateZ(-1px) scale(2);
+}
+
+.title {
+  margin-top: 40%;
+  opacity: 0.4;
+}
+
+.parallax_fox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 150px;
+  height: auto;
+  position: absolute;
+  z-index: 2;
+} */
