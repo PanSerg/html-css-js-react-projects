@@ -4,14 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Anchor navigation</title>
-       <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
       rel="stylesheet"
     />
-<link rel="stylesheet" href="./style/style.css" />
+    <link rel="stylesheet" href="./style/style.css" />
   </head>
+  <script src="index.js"></script>
   <body>
     <div class="wrapper">
       <header class="header">
@@ -20,113 +21,140 @@
             <a href="#" class="header__logo">
               <img src="./img/Group 1187.svg" alt="fox-label" />
             </a>
-            <div class="header__burger">
-              <span></span>
+            <div class="header__top">
+              <h1 class="header__title">CSS Documentation</h1>
+              <div class="header__burger">
+                <span></span>
+              </div>
             </div>
             <nav class="header__menu">
               <ul class="header__list">
-                 <li class="header__link">
-                  <a href="" class="header__text"> CSS Documentation</a>
+                <li class="header__link">
+                  <a href="#section1" class="header__text">Introduction</a>
                 </li>
                 <li class="header__link">
-                  <a href="" class="header__text">Introduction</a>
+                  <a href="#section2" class="header__text">Prerequisites</a>
                 </li>
                 <li class="header__link">
-                  <a href="" class="header__text">Prerequisites</a>
+                  <a href="#section3" class="header__text">Modules</a>
                 </li>
                 <li class="header__link">
-                  <a href="" class="header__text">Modules</a>
+                  <a href="#section4" class="header__text"
+                    >Solving common CSS problems
+                  </a>
                 </li>
                 <li class="header__link">
-                  <a href="" class="header__text"
-                    >Solving common CSS problems</a
-                  >
+                  <a href="#section5" class="header__text">Working with CSS</a>
                 </li>
                 <li class="header__link">
-                  <a href="" class="header__text">Working with CSS</a>
+                  <a href="#section6" class="header__text">Adding CSS</a>
                 </li>
                 <li class="header__link">
-                  <a href="" class="header__text">Adding CSS</a>
-                </li>
-                <li class="header__link">
-                  <a href="" class="header__text">See also</a>
+                  <a href="#section7" class="header__text">See also</a>
                 </li>
               </ul>
             </nav>
           </div>
         </div>
       </header>
-      <div class="content">
-        <div class="container">
-          <div class="content__text">
-            <h2 class="content__title">Introduction</h2>
-            <p class="text">
-              It uses a dictionary of over 200 Latin words, combined with a
-              handful of model sentence structures, to generate Lorem Ipsum
-              which looks reasonable. The generated Lorem Ipsum is therefore
-              always free from repetition, injected humour, or
-              non-characteristic words etc.
-            </p>
-            <h2 class="content__title">Styling text</h2>
-            <p class="text">
-              There are many variations of passages of Lorem Ipsum available,
-              but the majority have suffered alteration in some form, by
-              injected humour, or randomised words which don't look even
-              slightly believable. If you are going to use a passage of Lorem
-              Ipsum, you need to be sure there isn't anything embarrassing
-              hidden in the middle of text. All the Lorem Ipsum generators on
-              the Internet tend to repeat predefined
-            </p>
-            <h2 class="content__title">Prerequisites</h2>
-            <p class="text">
-              There are many variations of passages of Lorem Ipsum available,
-              but the majority have suffered alteration in some form, by
-              injected humour, or randomised words which don't look even
-              slightly believable. If you are going to use a passage of Lorem
-              Ipsum, you need to be sure there isn't anything embarrassing
-              hidden in the middle of text. All the Lorem Ipsum generators on
-              the Internet tend to repeat predefined
-            </p>
-            <h2 class="content__title">Modules</h2>
-            <p class="text">
-              There are many variations of passages of Lorem Ipsum available,
-              but the majority have suffered alteration in some form, by
-              injected humour, or randomised words.
-            </p>
-            <h2 class="content__title">Solving common CSS problems</h2>
-            <p class="text">
-              There are many variations of passages of Lorem Ipsum available,
-              but the majority have suffered alteration in some form, by
-              injected humour, or randomised words.
-            </p>
-            <h2 class="content__title">Working with CSS</h2>
-            <p class="text">
-              It uses a dictionary of over 200 Latin words, combined with a
-              handful of model sentence structures, to generate Lorem Ipsum
-              which looks reasonable. The generated Lorem Ipsum is therefore
-              always free from repetition, injected humour, etc.
-              <li>
-                <p class="text">font-family</p>
-                <p class="text">color</p>
-                <p class="text">border-bottom</p>
-                <p class="text">font-weight</p>
-                <p class="text">font-size</p>
-                <p class="text">text-decoration</p>
-              </li>
-            </p>
-            <h2 class="content__title">Adding CSS</h2>
-            <p class="text">
-              There are many variations of passages of Lorem Ipsum available,
-              but the majority have suffered alteration in some form, by
-              injected humour, or randomised words.
-              <div class="content__block"><link rel=”stylesheet” href=”styles.css”></div>
-              This <link> element tell thw browser that we have a stylesheet, using the rel attribute? and the location of that stylesheet as the value of the href attribute.
-            </p>
-            <h2 class="content__title">See also</h2>
-            <p class="text">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined </p>
+      <main>
+        <div class="content">
+          <div class="container">
+            <div class="content__text">
+              <h2 id="section1" class="content__title">Introduction</h2>
+              <p class="text">
+                It uses a dictionary of over 200 Latin words, combined with a
+                handful of model sentence structures, to generate Lorem Ipsum
+                which looks reasonable. The generated Lorem Ipsum is therefore
+                always free from repetition, injected humour, or
+                non-characteristic words etc.
+              </p>
+              <h2 class="content__title">Styling text</h2>
+              <p class="text">
+                There are many variations of passages of Lorem Ipsum available,
+                but the majority have suffered alteration in some form, by
+                injected humour, or randomised words which don't look even
+                slightly believable. If you are going to use a passage of Lorem
+                Ipsum, you need to be sure there isn't anything embarrassing
+                hidden in the middle of text. All the Lorem Ipsum generators on
+                the Internet tend to repeat predefined
+              </p>
+              <h2 class="content__title">CSS layout</h2>
+              <p class="text">
+                There are many variations of passages of Lorem Ipsum available,
+                but the majority have suffered alteration in some form, by
+                injected humour, or randomised words which don't look even
+                slightly believable. If you are going to use a passage of Lorem
+                Ipsum, you need to be
+              </p>
+              <h2 id="section2" class="content__title">Prerequisites</h2>
+              <p class="text">
+                There are many variations of passages of Lorem Ipsum available,
+                but the majority have suffered alteration in some form, by
+                injected humour, or randomised words which don't look even
+                slightly believable. If you are going to use a passage of Lorem
+                Ipsum, you need to be sure there isn't anything embarrassing
+                hidden in the middle of text. All the Lorem Ipsum generators on
+                the Internet tend to repeat predefined
+              </p>
+              <h2 id="section3" class="content__title">Modules</h2>
+              <p class="text">
+                There are many variations of passages of Lorem Ipsum available,
+                but the majority have suffered alteration in some form, by
+                injected humour, or randomised words.
+              </p>
+              <h2 id="section4" class="content__title">
+                Solving common CSS problems
+              </h2>
+              <p class="text">
+                There are many variations of passages of Lorem Ipsum available,
+                but the majority have suffered alteration in some form, by
+                injected humour, or randomised words.
+              </p>
+              <h2 id="section5" class="content__title">Working with CSS</h2>
+              <p class="text">
+                It uses a dictionary of over 200 Latin words, combined with a
+                handful of model sentence structures, to generate Lorem Ipsum
+                which looks reasonable. The generated Lorem Ipsum is therefore
+                always free from repetition, injected humour, etc.
+                <li>
+                  <p class="text">font-family</p>
+                  <p class="text">color</p>
+                  <p class="text">border-bottom</p>
+                  <p class="text">font-weight</p>
+                  <p class="text">font-size</p>
+                  <p class="text">text-decoration</p>
+                </li>
+              </p>
+              <h2 id="section6" class="content__title">Adding CSS</h2>
+              <p class="text">
+                There are many variations of passages of Lorem Ipsum available,
+                but the majority have suffered alteration in some form, by
+                injected humour, or randomised words.
+              </p>
+
+              <div class="content__block">
+                <link rel="”stylesheet”" href="”styles.css”" />
+              </div>
+              <p>
+                This <link /> element tell thw browser that we have a
+                stylesheet, using the rel attribute? and the location of that
+                stylesheet as the value of the href attribute.
+              </p>
+              <h2 id="section7" class="content__title">See also</h2>
+              <p class="text">
+                There are many variations of passages of Lorem Ipsum available,
+                but the majority have suffered alteration in some form, by
+                injected humour, or randomised words which don't look even
+                slightly believable. If you are going to use a passage of Lorem
+                Ipsum, you need to be sure there isn't anything embarrassing
+                hidden in the middle of text. All the Lorem Ipsum generators on
+                the Internet tend to repeat predefined
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   </body>
 </html>
