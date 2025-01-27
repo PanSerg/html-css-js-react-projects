@@ -10,9 +10,9 @@
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style/style.css" />
+    <link rel="stylesheet" href="./style/styles.css" />
+    <script src="index.js"></script>
   </head>
-  <script src="index.js"></script>
   <body>
     <div class="wrapper">
       <header class="header">
@@ -24,7 +24,7 @@
             <div class="header__top">
               <h1 class="header__title">CSS Documentation</h1>
               <div class="header__burger">
-                <span></span>
+                <span class="burger-span"></span>
               </div>
             </div>
             <nav class="header__menu">
@@ -117,15 +117,15 @@
                 handful of model sentence structures, to generate Lorem Ipsum
                 which looks reasonable. The generated Lorem Ipsum is therefore
                 always free from repetition, injected humour, etc.
-                <li>
-                  <p class="text">font-family</p>
-                  <p class="text">color</p>
-                  <p class="text">border-bottom</p>
-                  <p class="text">font-weight</p>
-                  <p class="text">font-size</p>
-                  <p class="text">text-decoration</p>
-                </li>
               </p>
+              <ul class="list">
+                <li class="text">font-family</li>
+                <li class="text">color</li>
+                <li class="text">border-bottom</li>
+                <li class="text">font-weight</li>
+                <li class="text">font-size</li>
+                <li class="text">text-decoration</li>
+              </ul>
               <h2 id="section6" class="content__title">Adding CSS</h2>
               <p class="text">
                 There are many variations of passages of Lorem Ipsum available,
@@ -134,12 +134,14 @@
               </p>
 
               <div class="content__block">
-                <link rel="”stylesheet”" href="”styles.css”" />
+                <p class="text-link">
+                  &lt;link rel="stylesheet" href="styles.css" /&gt;
+                </p>
               </div>
-              <p>
-                This <link /> element tell thw browser that we have a
-                stylesheet, using the rel attribute? and the location of that
-                stylesheet as the value of the href attribute.
+              <p class="text">
+                This <code>&lt;link&gt;</code> element tell thw browser that we
+                have a stylesheet, using the rel attribute? and the location of
+                that stylesheet as the value of the <code>href</code> attribute.
               </p>
               <h2 id="section7" class="content__title">See also</h2>
               <p class="text">
