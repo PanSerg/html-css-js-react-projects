@@ -1,0 +1,105 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body,
+html {
+  margin: 0;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.slides {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  height: 100vh;
+  text-align: center;
+}
+
+.slides li[data-active] {
+  display: block;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  object-position: center;
+}
+
+.controls {
+  position: absolute;
+  bottom: 170px;
+  left: 50%;
+  display: flex;
+  gap: 40px;
+  transform: translateX(-50%);
+}
+
+.dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin: 0 5px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.3s ease opacity 0.3s ease;
+  border: 1px solid #ffffff;
+  background-color: #ffffff;
+}
+
+.dot.active {
+  border: 1px solid #ffffff;
+  background-color: transparent;
+}
+
+.carousel-button {
+  position: absolute;
+  z-index: 1;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  font-size: 4rem;
+  color: rgba(255, 255, 255, 0.5);
+  border: none;
+  background: none;
+  top: 50%;
+  cursor: pointer;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.carousel-button.next {
+  right: 0;
+  margin-right: 5.625rem;
+}
+
+.carousel-button.prev {
+  left: 0;
+  margin-left: 5.625rem;
+}
+
+.carousel-button:hover,
+.carousel-button:focus {
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.2);
+}

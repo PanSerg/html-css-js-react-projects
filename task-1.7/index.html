@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carousel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <div class="carousel-container">
+        <button
+          class="carousel-button prev"
+          onclick="onPrev();"
+          aria-label="View previous slide"
+        >
+          &lt;
+        </button>
+        <button
+          class="carousel-button next"
+          onclick="onNext();"
+          aria-label="View next slide"
+        >
+          &gt;
+        </button>
+        <ul class="slides">
+          <li class="slide" data-active>
+            <img src="./img/autumn.jpg" alt="autumn" class="picture" />
+          </li>
+          <li class="slide">
+            <img src="./img/spring.jpg" alt="spring" class="picture" />
+          </li>
+          <li class="slide">
+            <img src="./img/summer.jpg" alt="summer" class="picture" />
+          </li>
+          <li class="slide">
+            <img src="./img/winter.jpg" alt="winter" class="picture" />
+          </li>
+        </ul>
+        <div class="controls" aria-label="Slide controls">
+          <button class="dot" data-index="0"></button>
+          <button class="dot" data-index="1"></button>
+          <button class="dot" data-index="2"></button>
+          <button class="dot" data-index="3"></button>
+        </div>
+      </div>
+    </main>
+  </body>
+  <script src="./index.js"></script>
+</html>
