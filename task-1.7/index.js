@@ -81,6 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const slides = document.querySelectorAll(".slide");
   const dots = document.querySelectorAll(".dot");
   let currentIndex = 0;
+  let autoSlideInterval = 0;
 
   function updateCarousel(index) {
     slides.forEach((slide, i) => {
@@ -92,12 +93,31 @@ document.addEventListener("DOMContentLoaded", function () {
     currentIndex = index;
   }
 
+  function startAutoSlide() {
+    stopAutoSlide();
+    autoSlideInterval = setInterval(() => {
+      let newIndex = currentIndex + 1;
+      if (newIndex >= slides.length) newIndex = 0;
+      updateCarousel(newIndex);
+    }, 3000);
+  }
+
+  function stopAutoSlide() {
+    clearInterval(autoSlideInterval);
+  }
+
+  function resetAutoSlide() {
+    stopAutoSlide();
+    startAutoSlide();
+  }
+
   document
     .querySelector(".carousel-button.next")
     .addEventListener("click", () => {
       let newIndex = currentIndex + 1;
       if (newIndex >= slides.length) newIndex = 0;
       updateCarousel(newIndex);
+      resetAutoSlide();
     });
 
   document
@@ -106,13 +126,16 @@ document.addEventListener("DOMContentLoaded", function () {
       let newIndex = currentIndex - 1;
       if (newIndex < 0) newIndex = slides.length - 1;
       updateCarousel(newIndex);
+      resetAutoSlide();
     });
 
   dots.forEach((dot) => {
     dot.addEventListener("click", function () {
       updateCarousel(parseInt(this.dataset.index, 10));
+      resetAutoSlide();
     });
   });
 
   updateCarousel(currentIndex);
+  startAutoSlide();
 });
