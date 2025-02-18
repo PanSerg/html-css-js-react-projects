@@ -29,7 +29,6 @@ img {
   padding: 0 22px;
   width: 375px;
   width: 100%;
-  /* max-width: 1200px; */
 }
 
 .header-container {
@@ -39,9 +38,10 @@ img {
 
 .menu {
   margin: 0;
+  padding: 0;
 }
 
-.header-menu {
+.header__menu {
   display: flex;
   justify-content: space-around;
 }
@@ -57,7 +57,6 @@ img {
   font-weight: 400;
   font-size: 36px;
   line-height: 1.33;
-  letter-spacing: 2%;
   display: flex;
   justify-content: center;
   text-align: center;
@@ -85,75 +84,189 @@ img {
   align-items: center;
 }
 
-.header__link {
-  font-family: Roboto, sans-serif;
-  font-weight: 400;
-  font-size: 31px;
-  line-height: 1.17;
-  text-decoration: none;
-}
-
-.header-burger {
-  display: none;
-}
-
-.header__burger {
-  display: block;
-  position: relative;
-  width: 30px;
-  height: 21px;
-  cursor: pointer;
-  z-index: 10;
-  margin-left: auto;
-}
-
 .header__list {
   display: flex;
   justify-content: flex-end;
-  gap: 55px;
-  padding-right: 15%;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.header__list:hover {
-  color: #cc5520;
+  gap: 57px;
+  padding-top: 10px;
 }
 
 .header__link {
-  font-family: Roboto;
+  font-family: Roboto, sans-serif;
+  font-weight: 400;
+  text-decoration: none;
+  color: #0f001a;
+}
+
+.header__link:hover {
+  color: #cc5520;
+}
+
+.header__item {
+  font-family: Roboto, sans-serif;
   font-weight: 400;
   font-size: 18px;
   line-height: 1.17;
-
+  color: #0f001a;
   list-style: none;
 }
 
 @media screen and (max-width: 767px) {
+  .menu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .close-menu {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    z-index: 10;
+  }
+
   .header__list {
-    display: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+    gap: 59px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .header__item {
+    font-weight: 400;
+    font-size: 31px;
+    line-height: 1.17;
+    transition: all 0.3s ease;
+  }
+
+  .header__item:last-child {
+    margin-bottom: 58px;
+  }
+
+  /* Style for the active (selected) menu item */
+  .header__item.active {
+    width: 100vh;
+    height: 94px;
+    background-color: #cc5520;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .header__item.active .header__link {
+    color: #ffffff;
   }
 
   .logo-text {
-    padding: 50px 0 60px;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
+    padding: 50px 0 60px;
+    font-family: Roboto, sans-serif;
+    cursor: pointer;
+  }
+
+  /* Hiding the default menu */
+  .header__menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(180deg, #ffe4d7 0%, #ffffff 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    box-shadow: none;
+    visibility: hidden;
+    z-index: 9;
+    min-height: 600px;
+    height: 600px;
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  .header__menu.active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .container .logo-text {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 30;
+    background: #ffe4d7;
+    padding: 20px 0;
+    text-align: center;
+  }
+
+  .container {
+    padding-top: 80px;
+  }
+
+  body.menu-open .container .logo-text {
+    display: none;
+  }
+
+  .menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000cc;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    z-index: 8; /* Under menu */
+  }
+
+  .menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
   }
 }
 
 @media screen and (min-width: 767px) {
-  .header-menu {
+  .header__menu {
+    padding-top: 60px;
     margin-bottom: 78px;
+  }
+
+  .logo-text {
+    display: none; /* hide it in the desktop version, it will be in the menu */
+  }
+
+  .header__menu .logo-text {
+    display: flex; /* shown inside the menu */
+  }
+
+  .close-menu {
+    visibility: hidden;
   }
 }
 
 /* main */
 
 .functional {
-  padding-top: 65px;
   background: linear-gradient(0deg, #ffe4d7 0%, #ffffff 100%);
   display: flex;
   flex-direction: column;
@@ -277,7 +390,7 @@ img {
 }
 
 .text-foxy {
-  font-family: Roboto;
+  font-family: Roboto, sans-serif;
   font-weight: 400;
   font-size: 26px;
   line-height: 1.17;
@@ -309,7 +422,7 @@ img {
 }
 
 .text {
-  font-family: Roboto;
+  font-family: Roboto, sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 1.5;
@@ -331,13 +444,13 @@ img {
   justify-content: center;
   align-items: center;
   width: 100%;
-  max-width: 375px; /* Или другой размер, если нужен */
-  margin: 0 auto; /* Центрирование */
-  padding-top: 20px; /* Если нужно отступ сверху */
+  max-width: 375px;
+  margin: 0 auto;
+  padding-top: 20px;
 }
 
 .download {
-  font-family: Roboto;
+  font-family: Roboto, sans-serif;
   font-weight: 400;
   font-size: 25px;
   line-height: 1.17;
@@ -396,7 +509,7 @@ img {
   cursor: pointer;
   border: none;
   color: #cc5520;
-  font-family: Roboto;
+  font-family: Roboto, sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 1.17;

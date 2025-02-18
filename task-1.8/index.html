@@ -21,29 +21,31 @@
   </head>
   <body>
     <header class="header-container">
-      <div class="header__burger">
-        <span></span>
-      </div>
-      <nav class="header-menu">
-          <div class="logo-text">
+      <nav class="header__menu">
+        <div class="logo-text">
           <img src="./img/title-company.svg" alt="title of company" />
         </div>
         <div class="menu">
-        <ul class="header__list">
-          <li class="header__link">
-            <a href="" class="header__link">Home</a>
-          </li>
-           <li class="header__link">
-            <a href="" class="header__link">About</a>
-          </li>
-           <li class="header__link">
-            <a href="" class="header__link">Contact Us</a>
-          </li>
-        </ul>
+          <ul class="header__list">
+            <li class="header__item">
+              <a href="" class="header__link">Home</a>
+            </li>
+            <li class="header__item">
+              <a href="" class="header__link">About</a>
+            </li>
+            <li class="header__item">
+              <a href="" class="header__link">Contact Us</a>
+            </li>
+          </ul>
+          <div class="close-menu">
+            <img src="./img/close.svg" alt="close menu" />
+          </div>
         </div>
       </nav>
       <div class="container">
-      
+        <div class="logo-text">
+          <img src="./img/title-company.svg" alt="title of company" />
+        </div>
         <h1 class="title">New E-commerce App best for You</h1>
         <p class="title-text">
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus
@@ -59,6 +61,7 @@
         </div>
       </div>
     </header>
+    <div class="menu-overlay"></div>
     <main>
       <section class="functional">
         <div class="container">
@@ -69,7 +72,8 @@
             <img src="./img/fox-send.svg" alt="fox" />
             <h3 class="item-title">Send</h3>
             <p class="item-text">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
             </p>
             <div class="link">
               <img src="./img/learn_more.svg" alt="link" />
@@ -77,76 +81,94 @@
           </div>
         </div>
         <div class="receive-card">
-            <img src="./img/receive-fox.svg" alt="fox" />
-            <h3 class="item-title">Receive</h3>
-            <p class="item-text">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-            </p>
-            <div class="link">
-              <img src="./img/learn_more.svg" alt="link" />
-            </div>
-          </div>
-           <div class="buy-card">
-            <img src="./img/buy-fox.svg" alt="fox" />
-            <h3 class="item-title">Buy</h3>
-            <p class="item-text">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-            </p>
-            <div class="link">
-              <img src="./img/learn_more.svg" alt="link" />
-            </div>
+          <img src="./img/receive-fox.svg" alt="fox" />
+          <h3 class="item-title">Receive</h3>
+          <p class="item-text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </p>
+          <div class="link">
+            <img src="./img/learn_more.svg" alt="link" />
           </div>
         </div>
-        </section>
-        <section class="call-to-action">
+        <div class="buy-card">
+          <img src="./img/buy-fox.svg" alt="fox" />
+          <h3 class="item-title">Buy</h3>
+          <p class="item-text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </p>
+          <div class="link">
+            <img src="./img/learn_more.svg" alt="link" />
+          </div>
+        </div>
+      </section>
+      <section class="call-to-action">
         <div class="instructions">
           <h3 class="instructions-item">How it works</h3>
           <div class="instructions__svg">
             <img src="./img/instuction-create.svg" alt="create account" />
-            </div>
-             <p class="instructions-action">Create account</p>
-             <p class="instructions-text">Lorem ipsum dolor sit amet, consecteteu.</p>
-              <div class="instructions__svg">
-                <img src="./img/instruction-authorization.svg" alt="authorization account" />
-                </div>
-                 <p class="instructions-action">Get authorization</p>
-                 <p class="instructions-text">Lorem ipsum dolor sit amet, consecteteu.</p>
-                 <div class="instructions__svg">
-                  <img src="./img/instruction-emoji.svg" alt="enjoy account" />
-                 </div>
-                 <p class="instructions-action">Enjoy the app</p>
-                 <p class="instructions-text">Lorem ipsum dolor sit amet, consecteteu.</p>
-              </div>
-              <div class="last-section">
-              <h2 class="text-foxy">What the fox say</h2>
-             <div class="bg-logo">
-             <img src="./img/bg-logo.svg" alt="bg logo" />
-           </div>
-        <div class="logo">
-          <img src="./img/logo.svg" alt="logo of company" />
+          </div>
+          <p class="instructions-action">Create account</p>
+          <p class="instructions-text">
+            Lorem ipsum dolor sit amet, consecteteu.
+          </p>
+          <div class="instructions__svg">
+            <img
+              src="./img/instruction-authorization.svg"
+              alt="authorization account"
+            />
+          </div>
+          <p class="instructions-action">Get authorization</p>
+          <p class="instructions-text">
+            Lorem ipsum dolor sit amet, consecteteu.
+          </p>
+          <div class="instructions__svg">
+            <img src="./img/instruction-emoji.svg" alt="enjoy account" />
+          </div>
+          <p class="instructions-action">Enjoy the app</p>
+          <p class="instructions-text">
+            Lorem ipsum dolor sit amet, consecteteu.
+          </p>
         </div>
-        <div class="symbol-svg">
-          <img src="./img/symbol.svg" alt="symbol" />
+        <div class="last-section">
+          <h2 class="text-foxy">What the fox say</h2>
+          <div class="bg-logo">
+            <img src="./img/bg-logo.svg" alt="bg logo" />
+          </div>
+          <div class="logo">
+            <img src="./img/logo.svg" alt="logo of company" />
+          </div>
+          <div class="symbol-svg">
+            <img src="./img/symbol.svg" alt="symbol" />
+          </div>
+          <p class="text">
+            Amet in elementum nulla scelerisque dui, egestas at. Elit
+            consectetur turpis elementum amet vitae et etiam nec. Varius
+            volutpat hac adipiscing tincidunt pretium.
+          </p>
+          <h3 class="name-logo">Foxy</h3>
+          <div class="carousel">
+            <ul class="slides">
+              <li>
+                <img src="" alt="" />
+              </li>
+              <li>
+                <img src="" alt="" />
+              </li>
+            </ul>
+          </div>
+          <div class="mobile-svg">
+            <img src="./img/mobil.jpg" alt="mobile" />
+          </div>
+          <h2 class="download">Download app to enjoy more!</h2>
+          <p class="text">
+            Amet in elementum nulla scelerisque dui, egestas at. Elit
+            consectetur turpis elementum amet vitae et etiam nec. Varius
+            volutpat hac adipiscing tincidunt pretium.
+          </p>
         </div>
-        <p class="text">Amet in elementum nulla scelerisque dui, egestas at. Elit consectetur turpis elementum amet vitae et etiam nec. Varius volutpat hac adipiscing tincidunt pretium.</p>
-        <h3 class="name-logo">Foxy</h3>
-        <div class="carousel">
-          <ul class="slides">
-            <li>
-              <img src="" alt="" />
-            </li>
-             <li>
-              <img src="" alt="" />
-            </li>
-          </ul>
-        </div>
-        <div class="mobile-svg">
-          <img src="./img/mobil.jpg" alt="mobile" />
-        </div>
-        <h2 class="download">Download app to enjoy more!</h2>
-        <p class="text">Amet in elementum nulla scelerisque dui, egestas at. Elit consectetur turpis elementum amet vitae et etiam nec. Varius volutpat hac adipiscing tincidunt pretium.</p>
-         </div>
-       <div class="app-install">
+        <div class="app-install">
           <img src="./img/app-install-black.svg" alt="app installation" />
         </div>
       </section>
@@ -183,7 +205,7 @@
               type="submit"
               name="subscribe"
               value="Subscribe"
-              placeholder="Subscribe"
+              placeholder="text"
               class="input-style submit-btn"
             />
           </div>
