@@ -42,18 +42,43 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", () => {
   const slides = document.querySelectorAll(".slide");
   let currentIndex = 0;
+  let isAnimating = false;
 
-  const updateSlide = (newIndex) => {
-    slides[currentIndex].removeAttribute("data-active");
-    slides[newIndex].setAttribute("data-active", "");
-    currentIndex = newIndex;
+  const updateSlide = (newIndex, direction) => {
+    if (isAnimating) return; // Blocking repeated clicks during animation
+    isAnimating = true;
+
+    const currentSlide = slides[currentIndex];
+    const nextSlide = slides[newIndex];
+
+    // Move the active slide with animation to direction
+    currentSlide.classList.add(
+      direction === "next" ? "exit-left" : "exit-right"
+    );
+
+    setTimeout(() => {
+      currentSlide.removeAttribute("data-active");
+      currentSlide.classList.remove("exit-left", "exit-right"); // Cleaning up old classes
+
+      // New slides
+      nextSlide.setAttribute("data-active", "");
+      nextSlide.classList.add(
+        direction === "next" ? "enter-right" : "enter-left"
+      );
+
+      setTimeout(() => {
+        nextSlide.classList.remove("enter-right", "enter-left");
+        currentIndex = newIndex;
+        isAnimating = false; // Разрешаем следующую анимацию
+      }, 600);
+    }, 600);
   };
 
   const handleTextChange = (offset) => {
     let newIndex = currentIndex + offset;
     if (newIndex < 0) newIndex = slides.length - 1;
     if (newIndex >= slides.length) newIndex = 0;
-    updateSlide(newIndex);
+    updateSlide(newIndex, offset > 0 ? "next" : "prev");
   };
 
   document
