@@ -235,6 +235,11 @@ img {
   display: flex;
   justify-content: center;
   align-items: center;
+  background: linear-gradient(to top, #ffe9d0 50%, transparent 50%);
+}
+
+.content-block {
+  padding-bottom: 78px;
 }
 
 @media screen and (max-width: 767px) {
@@ -364,14 +369,23 @@ img {
     visibility: visible;
   }
 
-  .last-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .logo-block {
+    background: linear-gradient(to top, #ffe9d0 50%, transparent 50%);
   }
 
-  .text-foxy {
-    order: 1;
+  .logo-block::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    background-color: #ffe9d0;
+    top: 0;
+    left: 0;
+    z-index: -1;
+  }
+
+  .content-block {
+    padding-top: 100px;
   }
 }
 
@@ -404,6 +418,10 @@ img {
 
   .close-menu {
     visibility: hidden;
+  }
+
+  .content-block {
+    padding-top: 100px;
   }
 }
 
@@ -528,7 +546,6 @@ img {
 
 .last-section {
   width: 375px;
-  min-height: 100vh;
   background-color: #ffffff;
   position: relative;
 }
@@ -539,6 +556,7 @@ img {
   font-size: 26px;
   line-height: 1.17;
   text-align: center;
+  padding-top: 49px;
 }
 
 .logo {
@@ -824,16 +842,6 @@ img {
     min-height: 800px;
   }
 
-  .logo-block {
-    width: 40%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    background-color: #ffe9d0;
-  }
-
   .logo {
     width: 100%;
     max-width: 382px;
@@ -841,7 +849,7 @@ img {
     position: absolute;
     bottom: 10%;
     left: 50%;
-    transform: translate(-50%, -30%);
+    transform: translate(-120%, -30%);
   }
 
   .content-block {
@@ -861,6 +869,46 @@ img {
     padding-bottom: 250px;
   }
 
+  .last-section {
+    display: grid;
+    grid-template-areas: "fox title" "fox content";
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 400px 400px;
+  }
+
+  .logo-block {
+    grid-area: fox;
+    align-self: end;
+    margin-bottom: 60px;
+    width: 677px;
+    height: 400px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    background-color: #ffe9d0;
+    width: 100%;
+    .logo {
+      margin: 25% 50px 0 auto;
+      width: 382px;
+      height: 438px;
+    }
+  }
+  .text-foxy {
+    font-family: Roboto, sans-serif;
+    font-weight: 400;
+    font-size: 50px;
+    line-height: 1.17;
+    width: 100%;
+    text-align: initial;
+    grid-area: title;
+    padding-left: 100px;
+  }
+
+  .content-block {
+    grid-area: content;
+    align-self: end;
+    width: 100%;
+  }
+
   .block-points-4 {
     transform: translate(330%, -20%);
   }
@@ -871,7 +919,7 @@ img {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-60%, -150%);
+    transform: translate(300%, 80px);
     z-index: 10;
   }
 
@@ -972,6 +1020,7 @@ img {
   .social-media__footer {
     order: 2;
     padding-top: 20px;
+    border: none;
   }
 
   .social-media__block {

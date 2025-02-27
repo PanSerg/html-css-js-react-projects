@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         nextSlide.classList.remove("enter-right", "enter-left");
         currentIndex = newIndex;
-        isAnimating = false; // Разрешаем следующую анимацию
+        isAnimating = false;
       }, 600);
     }, 600);
   };
