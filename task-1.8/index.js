@@ -38,6 +38,20 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+// Automatic closing of the menu when the screen is reduced
+
+window.addEventListener("resize", function () {
+  const menu = document.querySelector(".header__menu");
+  const body = document.querySelector("body");
+  const overlay = document.querySelector(".menu-overlay");
+
+  if (window.innerWidth >= 767 && menu.classList.contains("active")) {
+    menu.classList.remove("active");
+    overlay.classList.remove("active");
+    body.classList.remove("menu-open");
+  }
+});
+
 // Carousel
 document.addEventListener("DOMContentLoaded", () => {
   const slides = document.querySelectorAll(".slide");
@@ -88,3 +102,5 @@ document.addEventListener("DOMContentLoaded", () => {
     .querySelector(".carousel-btn.prev")
     .addEventListener("click", () => handleTextChange(-1));
 });
+
+document.querySelector(".logo-text").getBoundingClientRect();
