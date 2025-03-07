@@ -39,7 +39,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // Automatic closing of the menu when the screen is reduced
-
 window.addEventListener("resize", function () {
   const menu = document.querySelector(".header__menu");
   const body = document.querySelector("body");
@@ -102,5 +101,3 @@ document.addEventListener("DOMContentLoaded", () => {
     .querySelector(".carousel-btn.prev")
     .addEventListener("click", () => handleTextChange(-1));
 });
-
-document.querySelector(".logo-text").getBoundingClientRect();
