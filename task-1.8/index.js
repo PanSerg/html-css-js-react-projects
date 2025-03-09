@@ -4,37 +4,44 @@ document.addEventListener("DOMContentLoaded", function () {
   const body = document.querySelector("body");
   const menuItems = document.querySelectorAll(".header__item");
   const closeMenuBtn = document.querySelector(".close-menu");
+  const logoText = document.querySelector(".container .logo-text");
 
-  // Open menu
-  document
-    .querySelector(".container .logo-text")
-    .addEventListener("click", function () {
-      menu.classList.add("active");
-      overlay.classList.add("active");
-      body.classList.add("menu-open");
-    });
-
-  // Close menu
-  closeMenuBtn.addEventListener("click", closeMenu);
-  overlay.addEventListener("click", closeMenu);
+  function openMenu() {
+    menu.classList.add("active");
+    overlay.classList.add("active");
+    body.classList.add("menu-open");
+  }
 
   function closeMenu() {
     menu.classList.remove("active");
     overlay.classList.remove("active");
     body.classList.remove("menu-open");
 
-    // remove the active style from all menu items
     menuItems.forEach((item) => item.classList.remove("active"));
   }
 
-  menuItems.forEach((item) => {
-    item.addEventListener("click", function (event) {
-      event.preventDefault();
+  function handleMenuItemClick(event) {
+    event.preventDefault();
+    menuItems.forEach((el) => el.classList.remove("active"));
+    this.classList.add("active");
+  }
 
-      menuItems.forEach((el) => el.classList.remove("active"));
+  // Add event handler
+  logoText.addEventListener("click", openMenu);
+  closeMenuBtn.addEventListener("click", closeMenu);
+  overlay.addEventListener("click", closeMenu);
+  menuItems.forEach((item) =>
+    item.addEventListener("click", handleMenuItemClick)
+  );
 
-      this.classList.add("active");
-    });
+  // Remove event handler
+  window.addEventListener("beforeunload", function () {
+    logoText.removeEventListener("click", openMenu);
+    closeMenuBtn.removeEventListener("click", closeMenu);
+    overlay.removeEventListener("click", closeMenu);
+    menuItems.forEach((item) =>
+      item.removeEventListener("click", handleMenuItemClick)
+    );
   });
 });
 
@@ -43,8 +50,9 @@ window.addEventListener("resize", function () {
   const menu = document.querySelector(".header__menu");
   const body = document.querySelector("body");
   const overlay = document.querySelector(".menu-overlay");
+  const viewportSize = 767;
 
-  if (window.innerWidth >= 767 && menu.classList.contains("active")) {
+  if (window.innerWidth >= viewportSize && menu.classList.contains("active")) {
     menu.classList.remove("active");
     overlay.classList.remove("active");
     body.classList.remove("menu-open");
