@@ -9,6 +9,7 @@
   padding: 0;
 }
 
+html,
 body {
   box-sizing: border-box;
   width: 100%;
@@ -30,7 +31,7 @@ ul {
 
 .header-container {
   margin: 0 auto;
-  padding: 0 22px;
+  padding: 0;
   min-width: 375px;
 }
 
@@ -234,12 +235,13 @@ ul {
     max-width: 1200px;
     gap: 30px;
     margin: 0 auto;
+    flex-wrap: wrap;
   }
 
   .section {
     width: 100%;
     margin: 0 auto;
-    margin: 174px 174px;
+    padding: 0 174px;
     margin-top: 96px;
   }
 
