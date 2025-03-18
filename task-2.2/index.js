@@ -6,15 +6,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
-      const buttonText = button.textContent.trim().toLowerCase();
-
-      if (activeButton === button) {
-        cards.forEach((card) => (card.style.display = "flex"));
-        activeButton = null;
-        return;
+      if (activeButton) {
+        activeButton.classList.remove("active");
       }
 
       activeButton = button;
+      activeButton.classList.add("active");
+
+      const buttonText = button.textContent.trim().toLowerCase();
 
       let found = false;
 
