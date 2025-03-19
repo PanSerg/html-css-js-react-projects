@@ -6,34 +6,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
+      const isActive = button === activeButton;
+
       if (activeButton) {
         activeButton.classList.remove("active");
       }
 
-      activeButton = button;
-      activeButton.classList.add("active");
+      if (isActive) {
+        activeButton = null;
+        resetCards();
+      } else {
+        activeButton = button;
+        activeButton.classList.add("active");
 
-      const buttonText = button.textContent.trim().toLowerCase();
+        const buttonText = button.textContent.trim().toLowerCase();
 
-      let found = false;
+        cards.forEach((card) => {
+          const cardTitle = card
+            .querySelector(".about__fox")
+            .textContent.trim()
+            .toLowerCase();
 
-      cards.forEach((card) => {
-        const cardTitle = card
-          .querySelector(".about__fox")
-          .textContent.trim()
-          .toLowerCase();
-
-        if (cardTitle.startsWith(buttonText)) {
-          card.style.display = "flex";
-          found = true;
-        } else {
-          card.style.display = "none";
-        }
-      });
-
-      if (!found) {
-        cards.forEach((card) => (card.style.display = "flex"));
+          card.style.display = cardTitle.startsWith(buttonText)
+            ? "flex"
+            : "none";
+        });
       }
     });
   });
+
+  function resetCards() {
+    cards.forEach((card) => {
+      card.style.display = window.innerWidth >= 1200 ? "flex" : "flex";
+    });
+  }
+
+  window.addEventListener("resize", resetCards);
 });
