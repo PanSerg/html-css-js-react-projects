@@ -31,7 +31,8 @@ ul {
 .header-container {
   margin: 0 auto;
   padding: 0;
-  min-width: 375px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .title {
@@ -61,6 +62,7 @@ ul {
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
 }
 
 .navigation__list {
@@ -160,7 +162,6 @@ ul {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
 }
 
 .text {
@@ -202,14 +203,15 @@ ul {
   .item-1,
   .item-3,
   .item-4 {
-    width: 150px;
-    max-width: 150px;
+    width: 140px;
+    max-width: 140px;
   }
 
   .fox-example {
     display: flex;
     align-items: center;
     gap: 17px;
+    width: 365px;
   }
 
   .fox-example__picture {

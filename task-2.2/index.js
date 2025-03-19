@@ -36,8 +36,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function resetCards() {
+    if (activeButton) return;
+
     cards.forEach((card) => {
-      card.style.display = window.innerWidth >= 1200 ? "flex" : "flex";
+      card.style.display = "flex";
     });
   }
 
