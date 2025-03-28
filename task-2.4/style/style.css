@@ -4,8 +4,10 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  width: 100%;
 }
 
 p,
@@ -33,7 +35,7 @@ img {
 .container {
   margin: 0 auto;
   padding: 0 22px;
-  width: 375px;
+  width: 100%;
 
   @media screen and (min-width: 48em) {
     max-width: 768px;
@@ -224,7 +226,7 @@ img {
 .name-input {
   margin: 0;
   padding: 0;
-  width: 331px;
+  width: 100%;
   height: 44px;
   border-radius: 10px;
   padding-left: 36px;
@@ -344,7 +346,7 @@ img {
 .input-select {
   margin: 0;
   padding: 0;
-  width: 331px;
+  width: 100%;
   height: 44px;
   border-radius: 10px;
   padding-left: 36px;
@@ -499,7 +501,7 @@ select.input-color {
 .age-input {
   margin: 0;
   padding: 0;
-  width: 331px;
+  width: 100%;
   height: 44px;
   border-radius: 10px;
   padding-left: 36px;
@@ -518,7 +520,7 @@ select.input-color {
 }
 
 .textarea-field {
-  width: 331px;
+  width: 100%;
   height: 157px;
   border-radius: 10px;
   border-color: #b8b6bf;
