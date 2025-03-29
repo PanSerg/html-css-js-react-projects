@@ -609,6 +609,7 @@ textarea::placeholder {
 
 .input-color:focus {
   border-color: #009745;
+  cursor: pointer;
 }
 
 .button-laptop {

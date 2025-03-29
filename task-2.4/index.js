@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const firstName = document.getElementById("firstName").value;
     const lastName = document.getElementById("lastName").value;
     const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+    const password = document.getElementById("password").value.trim();
     const confirmPassword = document.getElementById("confirmPassword").value;
     const age = document.getElementById("age").value;
     const gender = document.querySelector("input[name='gender']:checked");
@@ -67,7 +67,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (!Validator.isValidPassword(password)) {
-      alert("Password must be at least 8 characters long");
+      alert(
+        "Password must be at least 8 characters long, contain one uppercase letter, one digit, and one special character."
+      );
       return;
     }
     if (!Validator.isPasswordMatch(password, confirmPassword)) {

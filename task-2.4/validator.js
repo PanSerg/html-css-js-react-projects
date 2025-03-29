@@ -21,7 +21,9 @@ class Validator {
   }
 
   static isValidPassword(password) {
-    return password.length >= 8;
+    const passwordPattern =
+      /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+=\-[\]{};:'",.<>?/\\|`~]).{8,}$/;
+    return passwordPattern.test(password);
   }
 
   static isGenderSelect(gender) {
