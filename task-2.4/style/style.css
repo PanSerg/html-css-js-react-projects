@@ -24,6 +24,7 @@ h6 {
   --primaryColor: #d64200;
   --secondColor: #ffffff;
   --thirdColor: #000000;
+  --fourthColor: #b8b6bf;
 }
 
 img {
@@ -34,7 +35,7 @@ img {
 
 .container {
   margin: 0 auto;
-  padding: 0 22px;
+  padding: 0;
   width: 100%;
 
   @media screen and (min-width: 48em) {
@@ -42,7 +43,7 @@ img {
   }
 
   @media screen and (min-width: 86em) {
-    min-width: 1376px;
+    max-width: 1376px;
     .form-field-laptop {
       display: flex;
       justify-content: space-between;
@@ -204,7 +205,7 @@ img {
 
 .input-color {
   outline: none;
-  border: 1px solid #b8b6bf;
+  border: 1px solid var(--fourthColor);
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -219,7 +220,7 @@ img {
 
 @media screen and (min-width: 86em) {
   #email {
-    width: 1332px;
+    max-width: 1332px;
   }
 }
 
@@ -243,7 +244,7 @@ img {
   line-height: 1.82;
   letter-spacing: -0.02em;
   text-align: left;
-  color: #b8b6bf;
+  color: var(--fourthColor);
 }
 
 #password {
@@ -310,7 +311,7 @@ img {
   margin-right: 10px;
   width: 38px;
   height: 38px;
-  border: 2px solid #b8b6bf;
+  border: 2px solid var(--fourthColor);
   border-radius: 50%;
 }
 
@@ -412,7 +413,7 @@ select.input-color {
   width: 20px;
   height: 20px;
   background: var(--secondColor);
-  border: 2px solid #b8b6bf;
+  border: 2px solid var(--fourthColor);
   border-radius: 50%;
   cursor: pointer;
 }
@@ -421,7 +422,7 @@ select.input-color {
   width: 20px;
   height: 20px;
   background: var(--secondColor);
-  border: 2px solid #b8b6bf;
+  border: 2px solid var(--fourthColor);
   border-radius: 50%;
   cursor: pointer;
 }
@@ -523,11 +524,11 @@ select.input-color {
   width: 100%;
   height: 157px;
   border-radius: 10px;
-  border-color: #b8b6bf;
+  border-color: var(--fourthColor);
   resize: vertical;
 
   @media screen and (min-width: 86em) {
-    width: 1332px;
+    max-width: 1332px;
   }
 }
 
