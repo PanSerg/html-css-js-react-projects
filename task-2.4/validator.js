@@ -37,6 +37,8 @@ class Validator {
 
     if (!match) {
       alert("Invalid date format. Expected 'DD-MM-YYYY'");
+
+      return;
     }
 
     let [_, day, month, year] = match;
@@ -53,9 +55,9 @@ class Validator {
     ) {
       alert("A non-existent date was selected.");
     }
+
     return true;
   }
 }
-// console.log(Validator.isDate("31-03-2025"));
 
 export default Validator;

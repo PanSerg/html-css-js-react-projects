@@ -25,6 +25,7 @@ h6 {
   --secondColor: #ffffff;
   --thirdColor: #000000;
   --fourthColor: #b8b6bf;
+  --fifthColor: #ffcbba;
 }
 
 img {
@@ -35,7 +36,7 @@ img {
 
 .container {
   margin: 0 auto;
-  padding: 0;
+  padding: 0 22px;
   width: 100%;
 
   @media screen and (min-width: 48em) {
@@ -98,15 +99,13 @@ img {
 
     .slider-controls {
       display: flex;
-
       justify-content: flex-start;
       gap: 10px;
     }
 
     #slider {
       order: 1;
-      margin-left: 35px;
-      margin-right: 22px;
+      margin-inline: 35px 22px;
       margin-top: 20px;
       flex-grow: 1;
     }
@@ -147,8 +146,7 @@ img {
 }
 
 .feedback {
-  padding-top: 21px;
-  padding-bottom: 66px;
+  padding-block: 21px 66px;
 
   @media screen and (min-width: 48em) {
     padding-top: 46px;
@@ -206,7 +204,7 @@ img {
 .input-color {
   outline: none;
   border: 1px solid var(--fourthColor);
-  appearance: none;
+  appearance: textfield;
   -webkit-appearance: none;
   -moz-appearance: none;
   width: 331px;
@@ -226,7 +224,6 @@ img {
 
 .name-input {
   margin: 0;
-  padding: 0;
   width: 100%;
   height: 44px;
   border-radius: 10px;
@@ -255,6 +252,11 @@ img {
   text-shadow: 0 0 0 #009745;
 }
 
+#password:focus {
+  color: var(--thirdColor);
+  text-shadow: none;
+}
+
 .item {
   margin-bottom: 11px;
   margin-left: 36px;
@@ -269,7 +271,6 @@ img {
 
 .radio-gender {
   padding: 0;
-  margin: 0;
   margin-top: 14px;
   margin-bottom: 28px;
   list-style: none;
@@ -317,20 +318,19 @@ img {
 
 .radio:checked + .icon {
   background-color: var(--primaryColor);
-  border: 6px solid #ffcbba;
+  border: 6px solid var(--fifthColor);
   background-origin: border-box;
 }
 
 .checkbox:checked + .icon {
-  border-color: #ffcbba;
+  border-color: var(--fifthColor);
   background-image: url(../img/Vector.svg);
   background-size: contain;
-  border: 8px solid #ffcbba;
+  border: 8px solid var(--fifthColor);
 }
 
 .checkbox-hobbies {
   padding: 0;
-  margin: 0;
   list-style: none;
   margin-bottom: 35px;
   display: flex;
@@ -346,7 +346,6 @@ img {
 
 .input-select {
   margin: 0;
-  padding: 0;
   width: 100%;
   height: 44px;
   border-radius: 10px;
@@ -615,6 +614,7 @@ textarea::placeholder {
 
 .button-laptop {
   display: flex;
+  justify-content: center;
 
   @media screen and (min-width: 86em) {
     justify-content: flex-end;
