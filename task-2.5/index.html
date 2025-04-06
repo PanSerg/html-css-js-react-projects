@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css"
+      integrity="sha512-q6WgHqiHlKyOqslT/lgBgodhd03Wp4BEqKeW6nNtlOY4quzyG3VoQKFrieaCeSnuVseNKRGpGeDU3qPmabCANg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="logo">
+        <h1 class="logo-text">foxmind<span class="highlight">ed</span></h1>
+      </div>
+      <div class="search-field">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            class="input-block"
+            placeholder="Enter you location"
+          />
+          <button type="button" class="clear-btn">&times;</button>
+        </div>
+      </div>
+      <p class="collected">Collected: Kyiv, Ukraine</p>
+      <div class="weather">
+        <div class="first-part">
+          <h2 class="temperature">-5&deg;C</h2>
+          <div class="state-temperature">
+            <h2 class="details">Rain</h2>
+            <h2 class="temperature-of">+8&deg;C</h2>
+          </div>
+        </div>
+        <div class="second-part">
+          <p class="location-item">Clouds</p>
+          <p class="location">Kyiv, Ukraine</p>
+        </div>
+        <div class="third-part">
+          <img src="./img/clouds-rain.svg" alt="icon rain" />
+        </div>
+      </div>
+      <div class="days-of-the-week">
+        <div class="day">
+          <div class="item">
+            <h2 class="name-day">THU</h2>
+            <img src="./img/rain.svg" alt="icon rain" class="icons" />
+            <h3 class="weather-now">Rain</h3>
+            <div class="all-day">
+              <h4 class="time-day">Day</h4>
+              <h4 class="temp-day">+5 &deg;C</h4>
+              <h4 class="temp-night">+1 &deg;C</h4>
+              <h4 class="time-night">Night</h4>
+            </div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="item">
+            <h2 class="name-day">THU</h2>
+            <img src="./img/strong-snow.svg" alt="icon-snow" class="icons" />
+            <h3 class="weather-now">Strong snow</h3>
+            <div class="all-day">
+              <h4 class="time-day">Day</h4>
+              <h4 class="temp-day">1 &deg;C</h4>
+              <h4 class="temp-night">4 &deg;C</h4>
+              <h4 class="time-night">Night</h4>
+            </div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="item">
+            <h2 class="name-day">THU</h2>
+            <img
+              src="./img/light-rain.svg"
+              alt="icon light rain"
+              class="icons"
+            />
+            <h3 class="weather-now">Light rain</h3>
+            <div class="all-day">
+              <h4 class="time-day">Day</h4>
+              <h4 class="temp-day">+8 &deg;C</h4>
+              <h4 class="temp-night">+12 &deg;C</h4>
+              <h4 class="time-night">Night</h4>
+            </div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="item">
+            <h2 class="name-day">THU</h2>
+            <div class="icons">
+              <img src="./img/sunny.svg" alt="sun2" class="icon" />
+              <img src="./img/the sun.svg" alt="sun1" class="icon-sun" />
+            </div>
+            <h3 class="weather-now">Sunny</h3>
+            <div class="all-day">
+              <h4 class="time-day">Day</h4>
+              <h4 class="temp-day">+18 &deg;C</h4>
+              <h4 class="temp-night">+22 &deg;C</h4>
+              <h4 class="time-night">Night</h4>
+            </div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="item">
+            <h2 class="name-day">THU</h2>
+            <img src="./img/cloudy.svg" alt="icon cloudy" class="icons" />
+            <h3 class="weather-now">Cloudy</h3>
+            <div class="all-day">
+              <h4 class="time-day">Day</h4>
+              <h4 class="temp-day">+2 &deg;C</h4>
+              <h4 class="temp-night">+1 &deg;C</h4>
+              <h4 class="time-night">Night</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./js/index.js"></script>
+  </body>
+</html>
