@@ -1,6 +1,6 @@
 function getLocalIcon(condition) {
   const icons = {
-    Clear: ["sunny.svg"],
+    Clear: "sunny.png",
     Clouds: "cloudy.svg",
     Rain: "light-rain.svg",
     Snow: "strong-snow.svg",
@@ -11,3 +11,22 @@ function getLocalIcon(condition) {
 }
 
 export default getLocalIcon;
+
+export function getLocalIcons(condition) {
+  const icons = [];
+
+  if (condition.includes("cloud")) {
+    icons.push("img/cloudy.svg");
+  }
+  if (condition.includes("clear")) {
+    icons.push("img/sunny.png");
+  }
+  if (condition.includes("rain")) {
+    icons.push("img/clouds-rain.svg");
+  }
+  if (condition.includes("snow")) {
+    icons.push("img/snowy.svg");
+  }
+
+  return icons;
+}

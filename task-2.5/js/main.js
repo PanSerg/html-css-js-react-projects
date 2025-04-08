@@ -1,4 +1,9 @@
-// import { getLocalIcon } from "./funcCondition.js";
+import getLocalIcon from "./funcCondition.js";
+import { loadForecast } from "./forecast.js";
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelector(".weather").classList.add("hidden");
+});
 
 const input = document.querySelector(".input-block");
 const clearBtn = document.querySelector(".clear-btn");
@@ -11,18 +16,6 @@ clearBtn.addEventListener("click", () => {
 });
 
 const apiKey = "348ad9da28a5f14fe44afb435e59825e";
-
-function getLocalIcon(condition) {
-  const icons = {
-    Clear: ["sunny.svg"],
-    Clouds: "cloudy.svg",
-    Rain: "light-rain.svg",
-    Snow: "strong-snow.svg",
-    Thunderstorm: "storm.svg",
-    CloudsRain: "clouds-rain.svg",
-  };
-  return `./img/${icons[condition] || "cloudy.svg"}`;
-}
 
 async function checkWeather(city) {
   const apiUrl = `https://api.openweathermap.org/data/2.5/weather?units=metric&q=${city}&appid=${apiKey}`;
@@ -37,8 +30,10 @@ async function checkWeather(city) {
 
     document.querySelector(".location").innerHTML =
       data.name + ", " + data.sys.country;
-    document.querySelector(".temp").innerHTML =
+    document.querySelector(".temperature").innerHTML =
       Math.round(data.main.temp) + "&deg;C";
+    document.querySelector(".temp-like").innerHTML =
+      Math.round(data.main.feels_like) + "&deg;C";
     document.querySelector(".location-item").innerHTML = data.weather[0].main;
     document.querySelector(".humidity").innerHTML = data.weather[0].description;
 
@@ -48,10 +43,13 @@ async function checkWeather(city) {
     weatherIcon.alt = condition;
 
     collected.innerHTML = `Collected: ${data.name}, ${data.sys.country}`;
+    document.querySelector(".weather").classList.remove("hidden");
   } catch (err) {
     console.error(err);
     collected.innerHTML = "City not found. Please check the spelling.";
   }
+
+  loadForecast(city, apiKey);
 }
 
 // listening Enter
