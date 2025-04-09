@@ -1,0 +1,228 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+}
+
+:root {
+  --primaryColor: #ff4f00;
+  --secondaryColor: #ffffff;
+  --thirdColor: #ccc;
+  --fourthColor: #ababab;
+  --fifthColor: #494949;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 22px;
+  min-width: 375px;
+  height: 100%;
+}
+
+.logo {
+  padding-block: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-text {
+  color: var(--primaryColor);
+}
+
+.highlight {
+  display: inline-block;
+  color: var(--secondaryColor);
+  background-color: var(--primaryColor);
+  line-height: 0.8;
+  vertical-align: baseline;
+}
+
+.input-block {
+  width: 100%;
+  height: 49px;
+  border-radius: 10px;
+  border: 1px solid var(--thirdColor);
+  outline: none;
+  font-size: 16px;
+  font-family: "Roboto", sans-serif;
+  padding-left: 30px;
+  cursor: pointer;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0;
+  color: var(--thirdColor);
+  line-height: 1;
+}
+
+.collected {
+  font-family: Roboto;
+  font-weight: 300;
+  font-size: 10px;
+  padding-block: 15px;
+  padding-left: 38px;
+}
+
+.weather {
+  width: 100%;
+  height: 108px;
+  background-color: var(--primaryColor);
+  border-radius: 10px;
+  display: flex;
+}
+
+.temperature,
+.humidity,
+.location,
+.location-item {
+  color: var(--secondaryColor);
+}
+
+.temperature {
+  font-family: Roboto;
+  font-weight: 700;
+  font-size: 54px;
+  margin-left: 10px;
+}
+
+.location-item,
+.location {
+  font-family: Roboto;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.location-item {
+  margin-left: 25px;
+}
+
+.first-part {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.temp-like {
+  font-family: Roboto;
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--secondaryColor);
+  margin-left: 5px;
+}
+
+.state-temperature {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.second-part {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-left: 30px;
+  line-height: 25px;
+}
+
+.humidity {
+  font-family: Roboto;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.third-part {
+  margin-top: 20px;
+  margin-inline: 15px 15px;
+}
+
+.days-of-the-week {
+  padding-top: 40px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--thirdColor);
+}
+
+.day:first-child .item {
+  border-top: 1px solid var(--thirdColor);
+}
+
+.name-day {
+  font-family: Roboto;
+  font-weight: 400;
+  font-size: 17px;
+}
+
+.weather-now {
+  font-family: Roboto;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.time-day,
+.time-night {
+  font-family: Roboto;
+  font-weight: 300;
+  font-size: 9px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icons {
+  display: flex;
+  padding-block: 2px;
+}
+
+.time-night {
+  margin-top: 5px;
+}
+
+.collected {
+  transition: color 0.3s ease;
+}
+
+.hidden {
+  display: none;
+}
