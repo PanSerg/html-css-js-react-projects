@@ -38,7 +38,9 @@ export async function loadForecast(city, apiKey) {
       const tempDay = Math.round(item.main.temp_max);
       const tempNight = Math.round(item.main.temp_min);
       const condition = item.weather[0].main.toLowerCase();
-      const description = item.weather[0].description;
+
+      const desc = item.weather[0].description;
+      const capitalizedDesc = desc.charAt(0).toUpperCase() + desc.slice(1);
 
       const icons = getLocalIcons(condition);
 
@@ -51,7 +53,7 @@ export async function loadForecast(city, apiKey) {
           <div class="item">
             <h2 class="name-day">${dayName}</h2>
             <div class="icons">${iconHTML}</div>
-            <h3 class="weather-now">${description}</h3>
+            <h3 class="weather-now">${capitalizedDesc}</h3>
             <div class="all-day">
               <h4 class="time-day">Day</h4>
               <h4 class="temp-day">${tempDay} &deg;C</h4>

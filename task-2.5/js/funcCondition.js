@@ -25,7 +25,10 @@ export function getLocalIcons(condition) {
     icons.push("img/clouds-rain.svg");
   }
   if (condition.includes("snow")) {
-    icons.push("img/snowy.svg");
+    icons.push("img/strong-snow.svg");
+  }
+  if (condition.includes("storm")) {
+    icons.push("img/storm.svg");
   }
 
   return icons;

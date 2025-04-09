@@ -39,7 +39,6 @@ img {
   padding: 0 22px;
   min-width: 375px;
   height: 100%;
-  border: 1px solid var(--primaryColor);
 }
 
 .logo {
@@ -169,12 +168,6 @@ img {
   font-size: 14px;
 }
 
-.location {
-  font-family: Roboto;
-  font-weight: 400;
-  font-size: 14px;
-}
-
 .third-part {
   margin-top: 20px;
   margin-inline: 15px 15px;
@@ -187,6 +180,7 @@ img {
 .item {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   border-bottom: 1px solid var(--thirdColor);
 }
 
@@ -198,14 +192,12 @@ img {
   font-family: Roboto;
   font-weight: 400;
   font-size: 17px;
-  padding-top: 40px;
 }
 
 .weather-now {
   font-family: Roboto;
   font-weight: 400;
   font-size: 14px;
-  padding-top: 40px;
 }
 
 .time-day,
@@ -220,16 +212,7 @@ img {
 
 .icons {
   display: flex;
-  padding-block: 12px;
-}
-
-.icon-sun {
-  width: 35px;
-  transform: translateX(-30%) translateY(20%);
-}
-
-.all-day {
-  margin-top: 20px;
+  padding-block: 2px;
 }
 
 .time-night {

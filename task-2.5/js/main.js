@@ -1,14 +1,12 @@
 import getLocalIcon from "./funcCondition.js";
 import { loadForecast } from "./forecast.js";
 
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelector(".weather").classList.add("hidden");
-});
-
 const input = document.querySelector(".input-block");
 const clearBtn = document.querySelector(".clear-btn");
 const collected = document.querySelector(".collected");
 const weatherIcon = document.querySelector(".third-part img");
+const weatherBlock = document.querySelector(".weather");
+console.log("weatherBlock:", weatherBlock);
 
 clearBtn.addEventListener("click", () => {
   input.value = "";
@@ -28,6 +26,8 @@ async function checkWeather(city) {
     const data = await response.json();
     console.log(data, "data");
 
+    weatherBlock.classList.remove("hidden");
+
     document.querySelector(".location").innerHTML =
       data.name + ", " + data.sys.country;
     document.querySelector(".temperature").innerHTML =
@@ -35,7 +35,11 @@ async function checkWeather(city) {
     document.querySelector(".temp-like").innerHTML =
       Math.round(data.main.feels_like) + "&deg;C";
     document.querySelector(".location-item").innerHTML = data.weather[0].main;
-    document.querySelector(".humidity").innerHTML = data.weather[0].description;
+
+    const description = data.weather[0].description;
+    const capitalizedDescription =
+      description.charAt(0).toUpperCase() + description.slice(1);
+    document.querySelector(".humidity").innerHTML = capitalizedDescription;
 
     // Dynamically changing the icon
     const condition = data.weather[0].main;
@@ -47,6 +51,7 @@ async function checkWeather(city) {
   } catch (err) {
     console.error(err);
     collected.innerHTML = "City not found. Please check the spelling.";
+    weatherBlock.classList.add("hidden");
   }
 
   loadForecast(city, apiKey);
