@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="tasks-container">
+        <form class="form">
+          <input
+            class="input"
+            type="text"
+            name="message"
+            id="enter-task"
+            placeholder="Type here to add a task..."
+          />
+          <button type="submit" class="add-btn">+ Add</button>
+        </form>
+
+        <div class="body">
+          <div class="task-number">
+            <div class="checkbox">
+              <label class="custom-checkbox">
+                <input type="checkbox" />
+                <span class="check-item"></span>
+              </label>
+            </div>
+            <div class="divider">
+              <img src="./img/Divider.svg" alt="divider" />
+            </div>
+            <ul class="list">
+              <li class="item" data-id="12345">
+                <p class="text">Task 1</p>
+              </li>
+            </ul>
+          </div>
+          <div class="methods">
+            <div class="task-change">
+              <img src="./img/Icon-change.svg" alt="change" />
+            </div>
+            <div class="task-delete">
+              <img src="./img/Icon-delete.svg" alt="delete" />
+            </div>
+            <div class="task-made">
+              <img src="./img/Icon-made.svg" alt="made" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="clear-btn">
+        <div class="task-delete">
+          <img src="./img/Icon-delete.svg" alt="delete" />
+        </div>
+        Clear all tasks
+      </button>
+    </div>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
