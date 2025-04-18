@@ -1,7 +1,10 @@
 const form = document.querySelector(".form");
-const listEl = document.querySelector(".list");
+const container = document.querySelector(".tasks-container");
+const clearBtn = document.querySelector(".clear-btn");
 
 form.addEventListener("submit", onSubmit);
+// container.addEventListener("click", deleteMarkup);
+container.addEventListener("click", handleContainerClick);
 
 function onSubmit(e) {
   e.preventDefault();
@@ -13,6 +16,8 @@ function onSubmit(e) {
 
   const obj = createDataTask(inputValue);
   saveData(obj);
+  const newMarkup = makeListMarkup([obj]);
+  addListMarkupToHTML(newMarkup);
 
   e.target.reset();
 }
@@ -39,15 +44,95 @@ function init() {
 }
 
 function addListMarkupToHTML(markup) {
-  listEl.insertAdjacentHTML("beforeend", markup);
+  container.insertAdjacentHTML("beforeend", markup);
 }
 
 function makeListMarkup(arr = []) {
   return arr
-    .map((id, value, checked) => {
-      return ` <li class="item ${checked ? "checked" : ""}" data-id=${id}>
+    .map(({ id, value, checked }) => {
+      return `
+        <div class="body" data-id="${id}">
+          <div class="task-number">
+            <div class="checkbox">
+              <label class="custom-checkbox">
+                <input type="checkbox" ${checked ? "checked" : ""}/>
+                <span class="check-item"></span>
+              </label>
+            </div>
+            <div class="divider">
+              <img src="./img/Divider.svg" alt="divider" />
+            </div>
+            <ul class="list">
+              <li class="item">
                 <p class="text">${value}</p>
-              </li>`;
+              </li>
+            </ul>
+          </div>
+          <div class="methods">
+            <div class="task-change">
+              <img src="./img/Icon-change.svg" alt="change" />
+            </div>
+            <div class="task-delete">
+              <img src="./img/Icon-delete.svg" alt="delete" />
+            </div>
+            <div class="task-made">
+              <img src="./img/Icon-made.svg" alt="made" />
+            </div>
+          </div>
+        </div>
+      `;
     })
     .join("");
 }
+
+init();
+
+function handleContainerClick(e) {
+  const deleteBtn = e.target.closest(".task-delete");
+  const checkbox = e.target.closest("input[type='checkbox']");
+
+  if (deleteBtn) {
+    const taskEl = deleteBtn.closest(".body");
+    const taskId = Number(taskEl.dataset.id);
+    taskEl.remove();
+
+    const allTasks = getData();
+    const updateTasks = allTasks.filter((task) => task.id !== taskId);
+    localStorage.setItem("tasks", JSON.stringify(updateTasks));
+  }
+
+  if (checkbox) {
+    const taskEl = checkbox.closest(".body");
+    const taskId = Number(taskEl.dataset.id);
+    const allTasks = getData();
+
+    const updatedTasks = allTasks.map((task) => {
+      if (task.id === taskId) {
+        task.checked = checkbox.checked;
+      }
+      return task;
+    });
+    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
+
+    const textEl = taskEl.querySelector(".text");
+    const changeIcon = taskEl.querySelector(".task-change");
+
+    textEl.style.textDecoration = checkbox.checked ? "line-through" : "none";
+    changeIcon.style.display = checkbox.checked ? "none" : "block";
+  }
+}
+
+// function deleteMarkup(e) {
+//   const deleteBtn = e.target.closest(".task-delete");
+//   if (!deleteBtn) return;
+
+//   const taskEl = deleteBtn.closest(".body");
+//   const taskId = Number(taskEl.dataset.id);
+
+//   taskEl.remove();
+
+//   // Update localStorage
+//   const allTasks = getData();
+//   const updateTasks = allTasks.filter((task) => task.id !== taskId);
+//   localStorage.setItem("tasks", JSON.stringify(updateTasks));
+// }
