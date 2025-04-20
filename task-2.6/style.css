@@ -90,6 +90,19 @@ body {
   width: 100%;
 }
 
+.body .methods {
+  opacity: 0;
+  transition: opacity 0.2 ease;
+}
+
+.body:hover .methods {
+  opacity: 1;
+}
+
+.body.checked .task-change {
+  display: none;
+}
+
 .item {
   list-style: none;
 }
@@ -170,4 +183,17 @@ body {
   align-items: center;
   gap: 10px;
   cursor: pointer;
+}
+
+.task-delete {
+  display: none;
+  transition: opacity 0.2s ease;
+}
+
+.body.checked:hover .task-delete {
+  display: block;
+}
+
+.body.checked .task-change {
+  display: none;
 }

@@ -3,8 +3,8 @@ const container = document.querySelector(".tasks-container");
 const clearBtn = document.querySelector(".clear-btn");
 
 form.addEventListener("submit", onSubmit);
-// container.addEventListener("click", deleteMarkup);
 container.addEventListener("click", handleContainerClick);
+clearBtn.addEventListener("click", clearAllTasks);
 
 function onSubmit(e) {
   e.preventDefault();
@@ -116,23 +116,30 @@ function handleContainerClick(e) {
 
     const textEl = taskEl.querySelector(".text");
     const changeIcon = taskEl.querySelector(".task-change");
+    const deleteEl = taskEl.querySelector(".task-delete");
 
     textEl.style.textDecoration = checkbox.checked ? "line-through" : "none";
-    changeIcon.style.display = checkbox.checked ? "none" : "block";
+    // changeIcon.style.display = checkbox.checked ? "none" : "block";
+    // deleteEl.style.display = checkbox.checked ? "none" : "block";
+
+    if (checkbox.checked) {
+      taskEl.classList.add("checked");
+    } else {
+      taskEl.classList.remove("checked");
+    }
   }
 }
 
-// function deleteMarkup(e) {
-//   const deleteBtn = e.target.closest(".task-delete");
-//   if (!deleteBtn) return;
-
-//   const taskEl = deleteBtn.closest(".body");
-//   const taskId = Number(taskEl.dataset.id);
-
-//   taskEl.remove();
-
-//   // Update localStorage
-//   const allTasks = getData();
-//   const updateTasks = allTasks.filter((task) => task.id !== taskId);
-//   localStorage.setItem("tasks", JSON.stringify(updateTasks));
-// }
+function clearAllTasks() {
+  localStorage.removeItem("tasks");
+  container.innerHTML = `<form class="form">
+          <input
+            class="input"
+            type="text"
+            name="message"
+            id="enter-task"
+            placeholder="Type here to add a task..."
+          />
+          <button type="submit" class="add-btn">+ Add</button>
+        </form>`;
+}
