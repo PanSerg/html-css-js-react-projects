@@ -10,13 +10,14 @@
     <div class="container">
       <div class="tasks-container">
         <form class="form">
-          <input
+          <textarea
             class="input"
             type="text"
             name="message"
             id="enter-task"
             placeholder="Type here to add a task..."
-          />
+          ></textarea>
+
           <button type="submit" class="add-btn">+ Add</button>
         </form>
 
@@ -28,9 +29,7 @@
                 <span class="check-item"></span>
               </label>
             </div>
-            <div class="divider">
-              <img src="./img/Divider.svg" alt="divider" />
-            </div>
+            <div class="divider"></div>
             <ul class="list">
               <li class="item" data-id="12345">
                 <p class="text">Task 1</p>

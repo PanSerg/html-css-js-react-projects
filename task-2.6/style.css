@@ -47,7 +47,8 @@ body {
 }
 
 .form {
-  height: 60px;
+  min-height: 60px;
+  height: auto;
   border-bottom: 2px solid #dedfe5;
   box-shadow: 0px 4px 4px 0px #0000001a;
   display: flex;
@@ -60,11 +61,17 @@ body {
   border: none;
   outline: none;
   padding: 0;
-  margin: 0;
+  margin-right: 15px;
+  margin-top: 15px;
   width: 100%;
-  font-size: 16px;
   padding-left: 32px;
   cursor: pointer;
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -0.3px;
+  vertical-align: middle;
 }
 
 .add-btn {
@@ -84,7 +91,9 @@ body {
   margin-top: 16px;
   border: 1px solid #0000001a;
   border-radius: 10px;
-  height: 48px;
+  min-height: 48px;
+  height: auto;
+  padding: 8px 0;
   cursor: pointer;
   box-shadow: 0px 2px 2px 0px #0000001a;
   width: 100%;
@@ -103,16 +112,28 @@ body {
   display: none;
 }
 
+.body.active-task {
+  background-color: #efefef;
+}
+
+.body.active-task .task-delete {
+  display: block;
+}
+
 .item {
   list-style: none;
 }
 
 .divider {
+  width: 1px;
+  background-color: #dedfe5;
+  align-self: stretch;
   margin-inline: 16px;
 }
 
 .task-number {
   display: flex;
+  width: 100%;
 }
 
 .methods {
@@ -196,4 +217,9 @@ body {
 
 .body.checked .task-change {
   display: none;
+}
+
+.text {
+  word-break: break-word;
+  white-space: pre-wrap;
 }
