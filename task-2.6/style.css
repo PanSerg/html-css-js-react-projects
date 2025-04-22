@@ -1,11 +1,18 @@
 *,
 *::before,
 *::after {
-  margin: 0;
   -webkit-box-sizing: border-box;
   -moz-box-sizing: border-box;
   -o-box-sizing: border-box;
   box-sizing: border-box;
+}
+
+:root {
+  --primaryColor: #dedfe5;
+  --secondColor: #0000001a;
+  --thirdColor: #00ae1c;
+  --fourthColor: #ffffff;
+  --fifthColor: #efefef;
 }
 
 ul {
@@ -42,15 +49,15 @@ body {
 
 .tasks-container {
   width: 100%;
-  border: 1px solid #0000001a;
+  border: 1px solid var(--secondColor);
   border-radius: 10px;
 }
 
 .form {
   min-height: 60px;
   height: auto;
-  border-bottom: 2px solid #dedfe5;
-  box-shadow: 0px 4px 4px 0px #0000001a;
+  border-bottom: 2px solid var(--primaryColor);
+  box-shadow: 0px 4px 4px 0px var(--secondColor);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -78,9 +85,9 @@ body {
   width: 80px;
   height: 36px;
   border-radius: 10px;
-  background-color: #00ae1c;
+  background-color: var(--thirdColor);
   border: none;
-  color: #ffffff;
+  color: var(--fourthColor);
   cursor: pointer;
 }
 
@@ -89,13 +96,13 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-top: 16px;
-  border: 1px solid #0000001a;
+  border: 1px solid var(--secondColor);
   border-radius: 10px;
   min-height: 48px;
   height: auto;
   padding: 8px 0;
   cursor: pointer;
-  box-shadow: 0px 2px 2px 0px #0000001a;
+  box-shadow: 0px 2px 2px 0px var(--secondColor);
   width: 100%;
 }
 
@@ -113,7 +120,7 @@ body {
 }
 
 .body.active-task {
-  background-color: #efefef;
+  background-color: var(--fifthColor);
 }
 
 .body.active-task .task-delete {
@@ -126,7 +133,7 @@ body {
 
 .divider {
   width: 1px;
-  background-color: #dedfe5;
+  background-color: var(--primaryColor);
   align-self: stretch;
   margin-inline: 16px;
 }
@@ -153,7 +160,7 @@ body {
   display: inline-block;
   width: 16px;
   height: 16px;
-  border: 2px solid #ccc;
+  border: 2px solid var(--primaryColor);
   border-radius: 4px;
   position: relative;
   cursor: pointer;
@@ -161,8 +168,8 @@ body {
 }
 
 .custom-checkbox input[type="checkbox"]:checked + .check-item {
-  background-color: #00ae1c;
-  border-color: #00ae1c;
+  background-color: var(--thirdColor);
+  border-color: var(--thirdColor);
 }
 
 .custom-checkbox .check-item::after {
@@ -173,7 +180,7 @@ body {
   left: 4px;
   width: 5px;
   height: 10px;
-  border: solid white;
+  border: solid var(--fourthColor);
   border-width: 0 2px 2px 0;
   transform: rotate(50deg);
 }
@@ -197,8 +204,8 @@ body {
   border-radius: 10px;
   background-color: transparent;
   border: none;
-  border: 1px solid #dedfe5;
-  border-bottom: 2px solid #dedfe5;
+  border: 1px solid var(--primaryColor);
+  border-bottom: 2px solid var(--primaryColor);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -222,4 +229,9 @@ body {
 .text {
   word-break: break-word;
   white-space: pre-wrap;
+}
+
+.text[contenteditable="true"] {
+  outline: none;
+  border: none;
 }

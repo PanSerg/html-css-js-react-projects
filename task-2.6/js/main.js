@@ -78,10 +78,10 @@ function handleContainerClick(e) {
       }
       return task;
     });
+
     localStorage.setItem("tasks", JSON.stringify(updatedTasks));
 
     const textEl = taskEl.querySelector(".text");
-
     textEl.style.textDecoration = checkbox.checked ? "line-through" : "none";
 
     if (checkbox.checked) {
@@ -99,9 +99,16 @@ function handleContainerClick(e) {
 
   if (editBtn) {
     const textEl = taskEl.querySelector(".text");
+    const madeIcon = taskEl.querySelector(".task-made");
+    const changeIcon = taskEl.querySelector(".task-change");
+    const deleteIcon = taskEl.querySelector(".task-delete");
 
     textEl.setAttribute("contenteditable", "true");
     textEl.focus();
+
+    madeIcon.style.display = "block";
+    changeIcon.style.display = "none";
+    deleteIcon.style.display = "none";
 
     const save = () => {
       textEl.removeAttribute("contenteditable");
@@ -115,8 +122,14 @@ function handleContainerClick(e) {
         }
         return task;
       });
+
       localStorage.setItem("tasks", JSON.stringify(updateTasks));
+
+      madeIcon.style.display = "none";
+      changeIcon.style.display = "";
+      deleteIcon.style.display = "";
     };
+
     textEl.addEventListener("blur", save, { once: true });
 
     textEl.addEventListener(
