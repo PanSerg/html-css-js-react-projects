@@ -1,6 +1,10 @@
 function makeListMarkup(arr = []) {
   return arr
-    .map(({ id, value, checked }) => {
+    .map(({ id, value, checked, isActive }) => {
+      const classes = ["body"];
+      if (checked) classes.push("checked");
+      if (isActive) classes.push("active-task");
+
       return `
         <div class="body" data-id="${id}">
           <div class="task-number">

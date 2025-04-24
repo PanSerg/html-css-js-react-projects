@@ -4,6 +4,7 @@ import makeListMarkup from "./render.js";
 const form = document.querySelector(".form");
 const container = document.querySelector(".tasks-container");
 const clearBtn = document.querySelector(".clear-btn");
+const tasksList = document.querySelector(".tasks-list");
 
 form.addEventListener("submit", onSubmit);
 container.addEventListener("click", handleContainerClick);
@@ -44,10 +45,24 @@ function init() {
   const currentData = getData();
   const markup = makeListMarkup(currentData);
   addListMarkupToHTML(markup);
+
+  currentData.forEach((task) => {
+    if (task.checked) {
+      const taskEl = document.querySelector(`.body[data-id="${task.id}"]`);
+      if (!taskEl) return;
+
+      const textEl = document.querySelector(".text");
+      const changeIcon = taskEl.querySelector(".task-change");
+
+      taskEl.classList.add("checked");
+      textEl.style.textDecoration = "inline-through";
+      if (changeIcon) changeIcon.style.display = "none";
+    }
+  });
 }
 
 function addListMarkupToHTML(markup) {
-  container.insertAdjacentHTML("beforeend", markup);
+  tasksList.insertAdjacentHTML("afterbegin", markup);
 }
 
 init();
