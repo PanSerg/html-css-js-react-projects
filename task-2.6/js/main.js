@@ -108,10 +108,6 @@ function handleContainerClick(e) {
     return;
   }
 
-  if (taskEl && !checkbox && !deleteBtn) {
-    taskEl.classList.toggle("active-task");
-  }
-
   if (editBtn) {
     const textEl = taskEl.querySelector(".text");
     const madeIcon = taskEl.querySelector(".task-made");
@@ -120,6 +116,7 @@ function handleContainerClick(e) {
 
     textEl.setAttribute("contenteditable", "true");
     textEl.focus();
+    taskEl.classList.add("editing");
 
     madeIcon.style.display = "block";
     changeIcon.style.display = "none";
@@ -127,6 +124,7 @@ function handleContainerClick(e) {
 
     const save = () => {
       textEl.removeAttribute("contenteditable");
+      taskEl.classList.remove("editing");
 
       const newText = textEl.textContent.trim();
       const taskId = Number(taskEl.dataset.id);
