@@ -52,6 +52,8 @@ body {
   width: 100%;
   border: 1px solid var(--secondColor);
   border-radius: 10px;
+  padding: 0 0 16px 0;
+  box-sizing: border-box;
 }
 
 .form {
@@ -70,7 +72,6 @@ body {
   outline: none;
   padding: 0 0 0 32px;
   margin-right: 15px;
-  margin-top: 15px;
   width: 100%;
   cursor: pointer;
   font-family: Inter;
@@ -78,6 +79,14 @@ body {
   font-size: 15px;
   line-height: 1.33;
   letter-spacing: -0.3px;
+}
+
+.tasks-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin: 0 8px;
+  box-sizing: border-box;
 }
 
 .add-btn {
@@ -94,15 +103,14 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 16px;
-  border: 1px solid var(--secondColor);
+  margin: 16px 16px 16px 16px;
+  border: 1px solid var(--primaryColor);
   border-radius: 10px;
   min-height: 48px;
   height: auto;
   padding: 8px 0;
   cursor: pointer;
   box-shadow: 0px 2px 2px 0px var(--secondColor);
-  width: 100%;
 }
 
 .body:hover .methods {
@@ -272,4 +280,20 @@ body {
 .body.editing:hover,
 .body.editing.checked {
   background-color: transparent !important;
+}
+
+.tasks-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.tasks-list::-webkit-scrollbar-thumb {
+  background-color: var(--primaryColor);
+  border-radius: 4px;
+  background-clip: content-box;
+  padding: 100px;
+  min-height: 50px;
+}
+
+.tasks-list::-webkit-scrollbar-track {
+  background-color: transparent;
 }

@@ -1,5 +1,6 @@
 import clearAllTasks from "./clearAllTasks.js";
 import makeListMarkup from "./render.js";
+import setCursorToEnd from "./setCursorToEnd.js";
 
 const form = document.querySelector(".form");
 const container = document.querySelector(".tasks-container");
@@ -28,7 +29,7 @@ function onSubmit(e) {
 
 function saveData(value) {
   const allTasks = getData();
-  allTasks.push(value);
+  allTasks.unshift(value);
   localStorage.setItem("tasks", JSON.stringify(allTasks));
 }
 
@@ -97,12 +98,18 @@ function handleContainerClick(e) {
     localStorage.setItem("tasks", JSON.stringify(updatedTasks));
 
     const textEl = taskEl.querySelector(".text");
+    const changeIcon = taskEl.querySelector(".task-change");
+    const deleteIcon = taskEl.querySelector(".task-delete");
+
     textEl.style.textDecoration = checkbox.checked ? "line-through" : "none";
 
     if (checkbox.checked) {
       taskEl.classList.add("checked");
+      if (changeIcon) changeIcon.style.display = "none";
     } else {
       taskEl.classList.remove("checked");
+      if (changeIcon) changeIcon.style.display = "";
+      if (deleteIcon) deleteIcon.style.display = "";
     }
 
     return;
@@ -116,6 +123,7 @@ function handleContainerClick(e) {
 
     textEl.setAttribute("contenteditable", "true");
     textEl.focus();
+    setCursorToEnd(textEl);
     taskEl.classList.add("editing");
 
     madeIcon.style.display = "block";
