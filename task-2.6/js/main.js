@@ -52,7 +52,7 @@ function init() {
       const taskEl = document.querySelector(`.body[data-id="${task.id}"]`);
       if (!taskEl) return;
 
-      const textEl = document.querySelector(".text");
+      const textEl = textEl.querySelector(".text");
       const changeIcon = taskEl.querySelector(".task-change");
 
       taskEl.classList.add("checked");
