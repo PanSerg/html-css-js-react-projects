@@ -220,6 +220,7 @@ body {
   align-items: center;
   gap: 10px;
   cursor: pointer;
+  padding: 0;
 }
 
 .task-delete {
@@ -248,7 +249,7 @@ body {
 }
 
 .body.checked {
-  background-color: var(--fifthColor);
+  background-color: transparent;
 }
 
 .body.checked .active-task {
@@ -265,6 +266,10 @@ body {
 
 .icon-delete {
   margin-top: 5px;
+  display: block;
+  margin: 0;
+  padding: 0;
+  height: 20px;
 }
 
 .clear-text {
@@ -273,7 +278,7 @@ body {
   font-size: 15px;
   line-height: 1.33;
   letter-spacing: -0.3px;
-  text-align: right;
+  text-align: center;
 }
 
 .body.editing,
