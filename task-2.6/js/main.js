@@ -52,7 +52,7 @@ function init() {
       const taskEl = document.querySelector(`.body[data-id="${task.id}"]`);
       if (!taskEl) return;
 
-      const textEl = textEl.querySelector(".text");
+      const textEl = taskEl.querySelector(".text");
       const changeIcon = taskEl.querySelector(".task-change");
 
       taskEl.classList.add("checked");
@@ -100,8 +100,6 @@ function handleContainerClick(e) {
     const textEl = taskEl.querySelector(".text");
     const changeIcon = taskEl.querySelector(".task-change");
     const deleteIcon = taskEl.querySelector(".task-delete");
-
-    textEl.style.textDecoration = checkbox.checked ? "line-through" : "none";
 
     if (checkbox.checked) {
       taskEl.classList.add("checked");
