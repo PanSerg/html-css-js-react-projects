@@ -1,0 +1,141 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  font-family: Roboto, sans-serif;
+}
+
+p,
+h1,
+h2 {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 15px;
+  min-width: 375px;
+  height: 100%;
+  border: 1px solid red;
+}
+
+.times-of-day {
+  margin-top: 38px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 29px;
+  line-height: 182%;
+  text-align: center;
+  vertical-align: middle;
+  margin-block: 10px;
+}
+
+.input {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #b8b6bf;
+  box-shadow: 0px 4px 8px 0px #00000014;
+  padding-left: 36px;
+  cursor: pointer;
+  margin-bottom: 13px;
+}
+
+.search-country {
+  position: relative;
+}
+
+.search-btn {
+  position: absolute;
+  right: 8px;
+  top: 26%;
+  transform: translateY(-15%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.input-region {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid #b8b6bf;
+  box-shadow: 0px 4px 8px 0px #00000014;
+  outline: none;
+  padding-left: 36px;
+  cursor: pointer;
+  margin-bottom: 21px;
+}
+
+.search-region {
+  position: relative;
+}
+
+.search-region-btn {
+  position: absolute;
+  right: 8px;
+  top: 26%;
+  transform: translateY(-15%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.country-block {
+  display: flex;
+  gap: 11px;
+  margin-bottom: 88px;
+}
+
+.country__name {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 182%;
+  text-align: left;
+  vertical-align: middle;
+  margin-left: 10px;
+  margin-bottom: 11px;
+}
+
+.country__population,
+.country__region,
+.country__capital {
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 182%;
+  vertical-align: middle;
+  margin-left: 10px;
+}
+
+.population__item,
+.region-item,
+.capital-item {
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 182%;
+  vertical-align: middle;
+}
+
+.country__region {
+  margin-block: 4px;
+}
