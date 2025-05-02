@@ -1,0 +1,306 @@
+*,
+*::before,
+*::after {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -o-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+:root {
+  --primaryColor: #dedfe5;
+  --secondColor: #0000001a;
+  --thirdColor: #00ae1c;
+  --fourthColor: #ffffff;
+  --fifthColor: #efefef;
+  --checkboxColor: #323749;
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+}
+
+p,
+h1 {
+  margin: 0;
+}
+
+html,
+body {
+  width: 100%;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 16px;
+  margin-top: 78px;
+  min-width: 375px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.tasks-container {
+  width: 100%;
+  border: 1px solid var(--secondColor);
+  border-radius: 10px;
+  padding-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.form {
+  min-height: 60px;
+  height: auto;
+  border-bottom: 2px solid var(--primaryColor);
+  box-shadow: 0px 4px 4px 0px var(--secondColor);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.input {
+  border: none;
+  outline: none;
+  padding: 0 0 0 32px;
+  margin-right: 15px;
+  width: 100%;
+  cursor: pointer;
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.33;
+  letter-spacing: -0.3px;
+}
+
+.tasks-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin: 0 8px;
+  box-sizing: border-box;
+}
+
+.add-btn {
+  width: 80px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--thirdColor);
+  border: none;
+  color: var(--fourthColor);
+  cursor: pointer;
+}
+
+.body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px;
+  border: 1px solid var(--primaryColor);
+  border-radius: 10px;
+  min-height: 48px;
+  height: auto;
+  padding: 8px 0;
+  cursor: pointer;
+  box-shadow: 0px 2px 2px 0px var(--secondColor);
+}
+
+.body:hover .methods {
+  opacity: 1;
+}
+
+.body.checked .task-change {
+  display: none;
+}
+
+.body .task-delete {
+  display: block;
+}
+
+.item {
+  list-style: none;
+}
+
+.divider {
+  width: 1px;
+  background-color: var(--primaryColor);
+  align-self: stretch;
+  margin-inline: 16px;
+}
+
+.task-number {
+  display: flex;
+  width: 100%;
+}
+
+.methods {
+  display: flex;
+  align-self: flex-start;
+  margin-inline: 16px;
+  margin-top: 5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.body:hover .methods {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.checkbox {
+  margin-left: 16px;
+}
+
+.custom-checkbox input[type="checkbox"] {
+  display: none;
+}
+
+.custom-checkbox .check-item {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--checkboxColor);
+  border-radius: 2px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 5px;
+}
+
+.custom-checkbox input[type="checkbox"]:checked + .check-item {
+  background-color: var(--thirdColor);
+  border-color: var(--thirdColor);
+}
+
+.custom-checkbox .check-item::after {
+  content: "";
+  position: absolute;
+  display: none;
+  top: 0px;
+  left: 4px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--fourthColor);
+  border-width: 0 2px 2px 0;
+  transform: rotate(50deg);
+}
+
+.custom-checkbox input[type="checkbox"]:checked + .check-item::after {
+  display: block;
+}
+
+.task-change {
+  margin-inline: 16px;
+}
+
+.task-made {
+  display: none;
+}
+
+.clear-btn {
+  width: 300px;
+  height: 36px;
+  margin-top: 32px;
+  border-radius: 10px;
+  background-color: transparent;
+  border: 1px solid var(--primaryColor);
+  border-bottom: 2px solid var(--primaryColor);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.task-delete {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.body:hover .task-delete {
+  opacity: 1;
+}
+
+.text {
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.text.crossed {
+  text-decoration: line-through;
+}
+
+.text[contenteditable="true"] {
+  outline: none;
+  border: none;
+  background-color: transparent;
+}
+
+.text[contenteditable]:focus {
+  background-color: transparent;
+  outline: none;
+}
+
+.body.checked {
+  background-color: transparent;
+}
+
+.task-list .body.checked .active-task {
+  background-color: transparent;
+}
+
+.body:hover {
+  background-color: var(--fifthColor);
+}
+
+.body.checked .text {
+  text-decoration: line-through;
+}
+
+.icon-delete {
+  display: block;
+  margin: 0;
+  padding: 0;
+  height: 20px;
+}
+
+.clear-text {
+  font-family: Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.33;
+  letter-spacing: -0.3px;
+  text-align: center;
+}
+
+.body.editing,
+.body.editing:hover,
+.body.editing.checked {
+  background-color: transparent !important;
+}
+
+.tasks-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.tasks-list::-webkit-scrollbar-thumb {
+  background-color: var(--primaryColor);
+  border-radius: 4px;
+  background-clip: content-box;
+  padding: 100px;
+  min-height: 50px;
+}
+
+.tasks-list::-webkit-scrollbar-track {
+  background-color: transparent;
+}

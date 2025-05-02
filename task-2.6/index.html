@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css"
+      integrity="sha512-q6WgHqiHlKyOqslT/lgBgodhd03Wp4BEqKeW6nNtlOY4quzyG3VoQKFrieaCeSnuVseNKRGpGeDU3qPmabCANg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="tasks-container">
+        <form class="form">
+          <input
+            class="input"
+            type="text"
+            name="message"
+            id="enter-task"
+            placeholder="Type here to add a task..."
+          />
+
+          <button type="submit" class="add-btn">+ Add</button>
+        </form>
+
+        <div class="tasks-list"></div>
+      </div>
+      <button type="button" class="clear-btn">
+        <div class="icon">
+          <img src="./img/Icon-delete.svg" alt="delete" class="icon-delete" />
+        </div>
+        <span class="clear-text">Clear all tasks</span>
+      </button>
+    </div>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
