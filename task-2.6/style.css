@@ -52,7 +52,7 @@ body {
   width: 100%;
   border: 1px solid var(--secondColor);
   border-radius: 10px;
-  padding: 0 0 16px 0;
+  padding-bottom: 16px;
   box-sizing: border-box;
 }
 
@@ -103,7 +103,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 16px 16px 16px 16px;
+  margin: 16px;
   border: 1px solid var(--primaryColor);
   border-radius: 10px;
   min-height: 48px;
@@ -212,7 +212,6 @@ body {
   margin-top: 32px;
   border-radius: 10px;
   background-color: transparent;
-  border: none;
   border: 1px solid var(--primaryColor);
   border-bottom: 2px solid var(--primaryColor);
   display: flex;
@@ -237,6 +236,10 @@ body {
   white-space: pre-wrap;
 }
 
+.text.crossed {
+  text-decoration: line-through;
+}
+
 .text[contenteditable="true"] {
   outline: none;
   border: none;
@@ -252,8 +255,8 @@ body {
   background-color: transparent;
 }
 
-.body.checked .active-task {
-  background-color: transparent !important;
+.task-list .body.checked .active-task {
+  background-color: transparent;
 }
 
 .body:hover {
@@ -265,7 +268,6 @@ body {
 }
 
 .icon-delete {
-  margin-top: 5px;
   display: block;
   margin: 0;
   padding: 0;

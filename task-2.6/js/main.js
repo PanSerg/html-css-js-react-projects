@@ -52,11 +52,9 @@ function init() {
       const taskEl = document.querySelector(`.body[data-id="${task.id}"]`);
       if (!taskEl) return;
 
-      const textEl = taskEl.querySelector(".text");
       const changeIcon = taskEl.querySelector(".task-change");
 
       taskEl.classList.add("checked");
-      textEl.style.textDecoration = "inline-through";
       if (changeIcon) changeIcon.style.display = "none";
     }
   });
@@ -81,6 +79,7 @@ function handleContainerClick(e) {
 
     const allTasks = getData();
     const updateTasks = allTasks.filter((task) => task.id !== taskId);
+
     localStorage.setItem("tasks", JSON.stringify(updateTasks));
   }
 
@@ -88,12 +87,9 @@ function handleContainerClick(e) {
     const taskId = Number(taskEl.dataset.id);
     const allTasks = getData();
 
-    const updatedTasks = allTasks.map((task) => {
-      if (task.id === taskId) {
-        task.checked = checkbox.checked;
-      }
-      return task;
-    });
+    const updatedTasks = allTasks.map((task) =>
+      task.id === taskId ? { ...task, checked: checkbox.checked } : task
+    );
 
     localStorage.setItem("tasks", JSON.stringify(updatedTasks));
 
@@ -103,9 +99,11 @@ function handleContainerClick(e) {
 
     if (checkbox.checked) {
       taskEl.classList.add("checked");
+      textEl.classList.add("crossed");
       if (changeIcon) changeIcon.style.display = "none";
     } else {
       taskEl.classList.remove("checked");
+      textEl.classList.remove("crossed");
       if (changeIcon) changeIcon.style.display = "";
       if (deleteIcon) deleteIcon.style.display = "";
     }
@@ -123,10 +121,6 @@ function handleContainerClick(e) {
     textEl.focus();
     setCursorToEnd(textEl);
     taskEl.classList.add("editing");
-
-    madeIcon.style.display = "block";
-    changeIcon.style.display = "none";
-    deleteIcon.style.display = "none";
 
     const save = () => {
       textEl.removeAttribute("contenteditable");
