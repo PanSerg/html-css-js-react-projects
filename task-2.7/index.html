@@ -26,7 +26,7 @@
   <body>
     <div class="container">
       <div class="times-of-day">
-        <img class="theme-icon" src="./img/icon-day.svg" alt="times of day" />
+        <img class="theme-icon" src="./img/icon-day.svg" alt="day mode" />
       </div>
 
       <h1 class="title">Where in the world?</h1>
@@ -44,16 +44,30 @@
             </button>
           </div>
           <div class="search-region">
-            <input type="text" class="input-region" placeholder="Region" />
-            <button type="button" class="search-region-btn">
-              <img src="./img/chevron-down.svg" alt="chevron-down" />
-            </button>
+            <div class="custom-select-wrapper">
+              <div class="custom-select">
+                <div class="custom-select__trigger">
+                  <span class="custom-select__value">Region</span>
+                  <span class="select-arrow"></span>
+                </div>
+                <div class="custom-options">
+                  <div class="custom-option" data-value="Africa">Africa</div>
+                  <div class="custom-option" data-value="America">America</div>
+                  <div class="custom-option" data-value="Asia">Asia</div>
+                  <div class="custom-option" data-value="Europe">Europe</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
       <div class="country-block">
-        <div class="country">
-          <img src="./img/portugal.svg" alt="" class="portugal flag" />
+        <div class="country-card">
+          <img
+            src="./img/portugal.svg"
+            alt="portugal flag"
+            class="country__flag"
+          />
           <p class="country__name">Portugal</p>
           <p class="country__population">
             Population: <span class="population__item">11 000 000</span>
@@ -66,7 +80,7 @@
             <span class="capital-item">Lisbon</span>
           </p>
         </div>
-        <div class="country">
+        <div class="country-card">
           <img
             src="./img/British.svg"
             alt="british flag"
