@@ -170,6 +170,7 @@ body.dark {
 .custom-select {
   position: relative;
   user-select: none;
+  overflow: visible;
 }
 
 .custom-select__trigger {
@@ -177,7 +178,6 @@ body.dark {
   border: 1px solid #b8b6bf;
   border-radius: 10px;
   height: 44px;
-
   box-shadow: 0px 4px 8px 0px #00000014;
   display: flex;
   align-items: center;
@@ -213,6 +213,7 @@ body.dark {
   background: white;
   z-index: 10;
   display: none;
+  transform: translateY(-5%);
 }
 
 .custom-select.open .custom-options {

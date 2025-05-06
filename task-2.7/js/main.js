@@ -102,14 +102,6 @@ function loadCountriesFromLocalStorage() {
   return saved ? JSON.parse(saved) : [];
 }
 
-// Loading countries from localStorage at startup
-window.addEventListener("DOMContentLoaded", () => {
-  const savedCountries = loadCountriesFromLocalStorage();
-  if (savedCountries.length > 0) {
-    renderCountries(savedCountries);
-  }
-});
-
 // Search region
 async function fetchByRegion(region) {
   const apiUrl = `https://restcountries.com/v3.1/region/${region}?fields=name,flags,population,capital,region`;
