@@ -5,7 +5,7 @@ const searchBtn = document.querySelector(".search-btn");
 const countryBlock = document.querySelector(".country-block");
 const customSelect = document.querySelector(".custom-select");
 const trigger = document.querySelector(".custom-select__trigger");
-const options = customSelect.querySelectorAll(".custom-option");
+const options = customSelect.querySelectorAll(".custom-options li");
 const valueSpan = customSelect.querySelector(".custom-select__value");
 
 // Themes
