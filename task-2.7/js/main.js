@@ -134,3 +134,8 @@ options.forEach((option) => {
 trigger.addEventListener("click", () => {
   customSelect.classList.toggle("open");
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const savedCountries = loadCountriesFromLocalStorage();
+  renderCountries(savedCountries);
+});
