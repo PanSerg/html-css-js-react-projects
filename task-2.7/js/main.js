@@ -26,18 +26,8 @@ async function checkCountry(country) {
     if (!response.ok) throw new Error("Country is not found");
 
     const data = await response.json();
-    const countryData = data[0];
 
-    const existing = loadCountriesFromLocalStorage();
-
-    const alreadyExist = existing.some(
-      (item) => item.name.common === countryData.name.common
-    );
-    if (alreadyExist) return;
-
-    const update = [...existing, countryData];
-    saveCountriesToLocalStorage(update);
-    renderCountries(update);
+    renderCountries(data);
 
     countrySearch.value = "";
   } catch (err) {
@@ -92,16 +82,6 @@ searchBtn.addEventListener("click", () => {
   }
 });
 
-// Saving countries in localStorage
-function saveCountriesToLocalStorage(countries) {
-  localStorage.setItem("countries", JSON.stringify(countries));
-}
-
-function loadCountriesFromLocalStorage() {
-  const saved = localStorage.getItem("countries");
-  return saved ? JSON.parse(saved) : [];
-}
-
 // Search region
 async function fetchByRegion(region) {
   const apiUrl = `https://restcountries.com/v3.1/region/${region}?fields=name,flags,population,capital,region`;
@@ -133,9 +113,4 @@ options.forEach((option) => {
 
 trigger.addEventListener("click", () => {
   customSelect.classList.toggle("open");
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  const savedCountries = loadCountriesFromLocalStorage();
-  renderCountries(savedCountries);
 });

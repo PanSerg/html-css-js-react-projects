@@ -4,12 +4,11 @@
   box-sizing: border-box;
 }
 
-body {
+body,
+html {
   margin: 0;
-  width: 100%;
+  padding: 0;
   height: 100%;
-  display: flex;
-  justify-content: center;
   font-family: Roboto, Arial, sans-serif;
 }
 
@@ -42,17 +41,70 @@ body.dark {
   --sixthColor: #242424;
 }
 
+body.dark .country-card {
+  position: relative;
+  border: none;
+  overflow: hidden;
+}
+
+body.dark .country-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(100% - 90px);
+  border-left: 1px solid var(--cardBorderColor);
+  border-right: 1px solid var(--cardBorderColor);
+  border-bottom: 1px solid var(--cardBorderColor);
+  border-radius: 0 0 10px 10px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.dark .country-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+body.dark .input,
+body.dark .custom-select__trigger,
+body.dark .custom-options {
+  background-color: var(--fifthColor);
+}
+
+body.dark .input::placeholder,
+body.dark .custom-select__value {
+  color: var(--thirdColor);
+}
+
+body.dark .select-arrow {
+  background-image: url("./img/chevron-white-down.svg");
+}
+
 .container {
   margin: 0 auto;
   padding: 0 15px;
-  height: 100%;
+  max-width: 1600px;
+  width: 100%;
+  min-height: 100vh;
   background-color: var(--sixthColor);
+  display: flex;
+  justify-content: center;
+}
+
+.content-wrapper {
+  max-width: 1600px;
+  width: 100%;
 }
 
 .times-of-day {
   margin-top: 38px;
   display: flex;
   justify-content: flex-end;
+  width: fit-content;
+  margin-left: auto;
+  cursor: pointer;
 }
 
 .title {
@@ -106,6 +158,11 @@ body.dark {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
+
+  max-width: 1200px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .country__name {
@@ -142,8 +199,10 @@ body.dark {
   box-shadow: 0px 4px 29px 0px var(--seventhColor);
   border-radius: 10px;
   width: 167px;
-  min-height: 209px;
-  border: 1px solid var(--cardBorderColor);
+  height: 209px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .country__flag {
@@ -205,7 +264,7 @@ body.dark {
   border-radius: 0 0 10px 10px;
   box-shadow: 0px 4px 8px 0px var(--secondaryColor);
   background-color: var(--thirdColor);
-  z-index: 1;
+  z-index: 10;
   display: none;
   transform: translateY(-5%);
   list-style: none;
@@ -318,4 +377,23 @@ body.dark {
   .country__name {
     margin-top: 11px;
   }
+
+  .country__population,
+  .country__region,
+  .country__capital {
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .header {
+    margin-inline: 100px;
+  }
+}
+
+.country__name,
+.country__population,
+.country__region,
+.country__capital {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
