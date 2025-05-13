@@ -82,6 +82,11 @@ body.dark .select-arrow {
   background-image: url("./img/chevron-white-down.svg");
 }
 
+body.dark .custom-select.open .select-arrow {
+  background-image: url("./img/chevron-white-down.svg");
+  transform: translateY(-70%) rotate(180deg);
+}
+
 .container {
   margin: 0 auto;
   padding: 0 15px;
