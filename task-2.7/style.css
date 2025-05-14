@@ -99,7 +99,7 @@ body.dark .custom-select.open .select-arrow {
 }
 
 .content-wrapper {
-  max-width: 1600px;
+  max-width: 1280px;
   width: 100%;
 }
 
@@ -164,7 +164,7 @@ body.dark .custom-select.open .select-arrow {
   justify-content: center;
   align-items: center;
 
-  max-width: 1200px;
+  max-width: 1280px;
   width: 100%;
   margin-left: auto;
   margin-right: auto;
@@ -241,7 +241,7 @@ body.dark .custom-select.open .select-arrow {
   cursor: pointer;
   margin-bottom: 21px;
   position: relative;
-  z-index: 2;
+  z-index: 11;
 }
 
 .select-arrow {
@@ -311,9 +311,7 @@ body.dark .custom-select.open .select-arrow {
   .country-block {
     grid-template-columns: repeat(2, 1fr);
   }
-}
 
-@media screen and (min-width: 1600px) {
   .header-top {
     flex-direction: row;
     justify-content: space-between;
@@ -357,7 +355,9 @@ body.dark .custom-select.open .select-arrow {
     width: 144px;
     margin-bottom: 0;
   }
+}
 
+@media screen and (min-width: 1280px) {
   .country-card {
     width: 287px;
     height: 325px;
@@ -366,8 +366,10 @@ body.dark .custom-select.open .select-arrow {
   .country-block {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 35px 77px;
+    gap: 35px 45px;
     justify-content: center;
+    width: 100%;
+    max-width: 1280px;
   }
 
   .country__flag {
