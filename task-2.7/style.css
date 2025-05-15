@@ -74,6 +74,7 @@ body.dark .custom-options {
 }
 
 body.dark .input::placeholder,
+body.dark .input,
 body.dark .custom-select__value {
   color: var(--thirdColor);
 }
@@ -132,7 +133,7 @@ body.dark .custom-select.open .select-arrow {
   font-family: Arial;
   font-weight: 400;
   font-size: 17px;
-  line-height: 22px;
+  line-height: 1.29;
   letter-spacing: -0.41px;
 }
 
@@ -163,7 +164,6 @@ body.dark .custom-select.open .select-arrow {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-
   max-width: 1280px;
   width: 100%;
   margin-left: auto;
@@ -296,7 +296,7 @@ body.dark .custom-select.open .select-arrow {
   font-family: Arial;
   font-weight: 400;
   font-size: 17px;
-  line-height: 22px;
+  line-height: 1.29;
   letter-spacing: -0.41px;
   color: var(--fourthColor);
 }
@@ -365,8 +365,8 @@ body.dark .custom-select.open .select-arrow {
 
   .country-block {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 35px 45px;
+    grid-template-columns: repeat(auto-fit, minmax(287px, 1fr));
+    gap: 35px 40px;
     justify-content: center;
     width: 100%;
     max-width: 1280px;
@@ -390,9 +390,6 @@ body.dark .custom-select.open .select-arrow {
   .country__capital {
     font-weight: 500;
     font-size: 14px;
-  }
-  .header {
-    margin-inline: 100px;
   }
 }
 

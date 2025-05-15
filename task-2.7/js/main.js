@@ -28,8 +28,6 @@ async function checkCountry(country) {
     const data = await response.json();
 
     renderCountries(data);
-
-    countrySearch.value = "";
   } catch (err) {
     console.error(err);
     countryBlock.innerHTML = `<p style="color:red">Country is not found.</p>`;
@@ -38,12 +36,20 @@ async function checkCountry(country) {
 
 function renderCountries(countries) {
   countryBlock.innerHTML = "";
+
+  if (!countries.length) {
+    countryBlock.innerHTML = `<p style="color: gray;">No countries found</p>`;
+    return;
+  }
+
   countries.forEach((countryData) => {
-    const flagUrl = countryData.flags.svg;
-    const countryName = countryData.name.common;
-    const population = countryData.population.toLocaleString("en-US");
-    const capital = countryData.capital ? countryData.capital[0] : "N/A";
-    const region = countryData.region;
+    const flagUrl = countryData.flags?.svg || "";
+    const countryName = countryData.name?.common || "-";
+    const population = countryData.population
+      ? countryData.population.toLocaleString("en-US")
+      : "-";
+    const capital = countryData.capital?.[0] || "-";
+    const region = countryData.region || "-";
 
     const countryHTML = `
       <div class="country-card">
