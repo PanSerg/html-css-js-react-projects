@@ -27,6 +27,25 @@
   </head>
   <body>
     <header class="header">
+      <div class="burger-overlay hidden">
+        <nav class="burger-nav">
+          <ul class="burger-links">
+            <li class="burger-item">
+              <a class="burger-item__link" href="#">Shop</a>
+            </li>
+            <li class="burger-item">
+              <a class="burger-item__link" href="index.html">Mainpage</a>
+            </li>
+            <li class="burger-item">
+              <a class="burger-item__link" href="page2.html">Our History</a>
+            </li>
+            <li class="burger-item">
+              <a class="burger-item__link" href="page3.html">All Ites</a>
+            </li>
+          </ul>
+          <div class="burger-close">✕</div>
+        </nav>
+      </div>
       <div class="header-container">
         <div class="menu">
           <img src="./img/menu.svg" alt="menu" />
@@ -47,8 +66,10 @@
     <main>
       <div class="section">
         <ul class="navigation-block">
-          <li class="navigation-link">Home/</li>
-          <li class="navigation-link">All Ites</li>
+          <li class="navigation-link"><a href="index.html">Home</a> /</li>
+          <li class="navigation-link">
+            <a href="#">About us</a>
+          </li>
         </ul>
         <div class="title-block">
           <h1 class="main-title">All Ites</h1>

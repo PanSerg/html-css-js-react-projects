@@ -7,7 +7,9 @@
 html,
 body {
   margin: 0;
+  padding: 0;
   width: 100%;
+  height: 100%;
   font-family: "Montserrat", sans-serif, "Playfair Display", serif;
 }
 
@@ -39,7 +41,7 @@ img {
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 10;
+  z-index: 20;
 }
 
 .header-container {
@@ -49,6 +51,7 @@ img {
   background-color: #00000073;
   position: relative;
   background-color: rgba(0, 0, 0, 0.45);
+  z-index: 40;
 }
 
 .menu {
@@ -154,6 +157,7 @@ img {
   font-size: 20px;
   line-height: 1.7;
   margin-left: 19px;
+  position: absolute;
 }
 
 .food-picture {
@@ -173,6 +177,10 @@ img {
 
 .food:last-child {
   height: 299px;
+}
+
+.section-food .food:nth-child(1) .food-picture {
+  margin-right: 35px;
 }
 
 .section-food .food:nth-child(2) .food-picture {
@@ -267,6 +275,64 @@ img {
   line-height: 150%;
   text-align: center;
   vertical-align: middle;
+}
+
+/* burger-menu_____________ */
+.burger-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #00000073;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.burger-nav {
+  background-color: #000000bf;
+  width: 100%;
+  height: 371px;
+  text-align: center;
+  position: relative;
+  padding-top: 70px;
+}
+
+.burger-item {
+  margin-bottom: 18px;
+}
+
+.burger-item__link {
+  color: white;
+  text-decoration: none;
+  font-family: Montserrat;
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 100%;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.burger-item__link:hover {
+  color: #cc5520;
+}
+
+.burger-open .menu,
+.burger-open .basket-item {
+  display: none;
+}
+
+.burger-close {
+  color: white;
+  margin-top: 38px;
+}
+
+.hidden {
+  display: none;
 }
 
 .footer {
@@ -393,6 +459,8 @@ img {
   font-weight: 400;
   font-size: 20px;
   line-height: 150%;
+  padding-inline: 10px;
+  text-align: start;
 }
 
 .one-fox-picture {
@@ -497,7 +565,6 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-
   margin-inline: 10px;
 }
 

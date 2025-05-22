@@ -1,18 +1,15 @@
-const slider = document.getElementById("slider");
-const sliderValue = document.getElementById("slider-value");
+const burgerMenu = document.querySelector(".menu");
+const burgerOverlay = document.querySelector(".burger-overlay");
+const closeBtn = document.querySelector(".burger-close");
+const header = document.querySelector(".header");
 
-slider.addEventListener("input", updateSliderStyle);
+// burger-menu__________________________
+burgerMenu.addEventListener("click", () => {
+  burgerOverlay.classList.remove("hidden");
+  header.classList.add("burger-open");
+});
 
-function updateSliderStyle() {
-  const min = Number(slider.min);
-  const max = Number(slider.max);
-  const val = Number(slider.value);
-
-  sliderValue.textContent = `Value: $${val}`;
-
-  const percent = ((val - min) / (max - min)) * 100;
-
-  slider.style.background = `linear-gradient(to right, #D64200 ${percent}%, #e6e6e6 ${percent}%)`;
-}
-
-updateSliderStyle();
+closeBtn.addEventListener("click", () => {
+  burgerOverlay.classList.add("hidden");
+  header.classList.remove("burger-open");
+});
