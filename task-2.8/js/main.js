@@ -28,4 +28,73 @@ document.addEventListener("DOMContentLoaded", () => {
     cardOverlay.classList.add("hidden-bag");
     header.classList.remove("basket-open");
   });
+
+  // Loading cards
+  const container = document.querySelector(".fox-cards");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  let allItems = [];
+
+  fetch("items.json")
+    .then((res) => res.json())
+    .then((items) => {
+      allItems = items;
+      renderCards(allItems);
+
+      // Setting the slider values
+      const slider = document.getElementById("slider");
+      const sliderValue = document.getElementById("slider-value");
+
+      function filterByPrice(maxPrice) {
+        const filtered = allItems.filter((item) => item.price <= maxPrice);
+        renderCards(filtered);
+      }
+
+      slider.addEventListener("input", () => {
+        const value = parseInt(slider.value);
+        sliderValue.textContent = `Value: $${value}`;
+        filterByPrice(value);
+      });
+    })
+    .catch((err) => console.error("Ошибка загрузки:", err));
+
+  function createCard(item) {
+    const card = document.createElement("div");
+    card.classList.add("fox-card");
+    card.innerHTML = `
+      <div class="img-wrapper">
+        <img src="${item.image}" alt="${item.title}" />
+        <button type="button" class="fox-card-btn">
+          <div class="btn-content">
+            <p class="btn-plus">+</p>
+            <p class="btn-text">Add</p>
+          </div>
+        </button>
+      </div>
+      <div class="card-data">
+        <p class="fox-card-text">${item.title}</p>
+        <p class="card-prise">$${item.price.toFixed(2)}</p>
+        <img src="${item.ratingImage}" alt="level of star" />
+        <p class="card-type">${item.type}</p>
+      </div>`;
+    return card;
+  }
+
+  function renderCards(items) {
+    container.innerHTML = "";
+    items.forEach((item) => {
+      container.appendChild(createCard(item));
+    });
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const type = btn.dataset.type;
+      if (type === "All") {
+        renderCards(allItems);
+      } else {
+        const filtered = allItems.filter((item) => item.type === type);
+        renderCards(filtered);
+      }
+    });
+  });
 });

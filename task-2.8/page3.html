@@ -59,72 +59,76 @@
       </div>
 
       <div class="cart-overlay hidden-bag">
-        <div class="burger-close-bag">
-          <img src="./img/close-full.svg" alt="close" />
-        </div>
-        <p class="card-text">box</p>
-        <h2 class="card-title">Your Bag</h2>
-        <div class="card-item">
-          <div class="fox-card">
-            <div class="fox-item">
-              <div class="card-block">
-                <div class="card-img">
-                  <img src="./img/forest1.jpg" alt="fox in forest" />
-                </div>
-                <div class="count-part">
-                  <div class="card-count">
-                    <div class="remove-point">
-                      <img src="./img/-.svg" alt="minus" />
-                    </div>
-                    <div class="button-bag">1</div>
-                    <div class="add-point">
-                      <img src="./img/+.svg" alt="plus" />
-                    </div>
+        <div class="cart-backdrop">
+          <div class="burger-close-bag">
+            <img src="./img/close-full.svg" alt="close" />
+          </div>
+          <p class="card-text">box</p>
+          <h2 class="card-title">Your Bag</h2>
+          <div class="card-item">
+            <div class="fox-card">
+              <div class="fox-item">
+                <div class="card-block">
+                  <div class="card-img">
+                    <img src="./img/forest1.jpg" alt="fox in forest" />
                   </div>
-                  <div class="delete-good">
-                    <img src="./img/close-circle.svg" alt="close circle" />
-                    <p class="delete-btn-text">Remove</p>
+                  <div class="count-part">
+                    <div class="card-count">
+                      <div class="remove-point">
+                        <img src="./img/-.svg" alt="minus" />
+                      </div>
+                      <div class="button-bag">1</div>
+                      <div class="add-point">
+                        <img src="./img/+.svg" alt="plus" />
+                      </div>
+                    </div>
+                    <div class="delete-good">
+                      <img src="./img/close-circle.svg" alt="close circle" />
+                      <p class="delete-btn-text">Remove</p>
+                    </div>
                   </div>
                 </div>
               </div>
+              <div class="card-data">
+                <p class="fox-card-text">Stylish chair</p>
+                <p class="card-prise">$120.00</p>
+              </div>
             </div>
-            <div class="card-data">
-              <p class="fox-card-text">Stylish chair</p>
-              <p class="card-prise">$120.00</p>
-            </div>
-          </div>
-          <div class="fox-card">
-            <div class="fox-item">
-              <div class="card-block">
-                <div class="card-img">
-                  <img src="./img/forest1.jpg" alt="fox in forest" />
+            <div class="fox-card">
+              <div class="fox-item">
+                <div class="card-block">
+                  <div class="card-img">
+                    <img src="./img/forest1.jpg" alt="fox in forest" />
+                  </div>
+                  <div class="count-part">
+                    <div class="card-count">
+                      <div class="remove-point">
+                        <img src="./img/-.svg" alt="minus" />
+                      </div>
+                      <div class="button-bag">1</div>
+                      <div class="add-point">
+                        <img src="./img/+.svg" alt="plus" />
+                      </div>
+                    </div>
+                    <div class="delete-good">
+                      <img src="./img/close-circle.svg" alt="close circle" />
+                      <p class="delete-btn-text">Remove</p>
+                    </div>
+                  </div>
                 </div>
-                <div class="count-part">
-                  <div class="card-count">
-                    <div class="remove-point">
-                      <img src="./img/-.svg" alt="minus" />
-                    </div>
-                    <div class="button-bag">1</div>
-                    <div class="add-point">
-                      <img src="./img/+.svg" alt="plus" />
-                    </div>
-                  </div>
-                  <div class="delete-good">
-                    <img src="./img/close-circle.svg" alt="close circle" />
-                    <p class="delete-btn-text">Remove</p>
-                  </div>
+                <div class="card-data">
+                  <p class="fox-card-text">Stylish chair</p>
+                  <p class="card-prise">$120.00</p>
                 </div>
               </div>
             </div>
-            <div class="card-data">
-              <p class="fox-card-text">Stylish chair</p>
-              <p class="card-prise">$120.00</p>
+            <div class="total-text">Total:</div>
+            <div class="total-item">$190.80</div>
+            <div class="button-wrapper">
+              <button type="button" class="main-button-bag">Checkout</button>
             </div>
           </div>
         </div>
-        <div class="total-text">Total:</div>
-        <div class="total-item">$190.80</div>
-        <button type="button" class="main-button">Checkout</button>
       </div>
 
       <div class="header-container">
@@ -166,11 +170,17 @@
       </div>
       <div class="topic-section">
         <p class="topic-text">Topic</p>
-        <div class="topic-buttons">
-          <button type="button" class="topic-button">Forest</button>
-          <button type="button" class="topic-button">Fox kids</button>
-          <button type="button" class="topic-button">All</button>
-          <button type="button" class="topic-button">Other</button>
+        <div class="filter-buttons">
+          <button type="button" class="filter-btn" data-type="Forest">
+            Forest
+          </button>
+          <button type="button" class="filter-btn" data-type="Fox kids">
+            Fox kids
+          </button>
+          <button type="button" class="filter-btn" data-type="All">All</button>
+          <button type="button" class="filter-btn" data-type="Other">
+            Other
+          </button>
         </div>
       </div>
       <div class="price-section">
@@ -312,6 +322,7 @@
         <p class="copyright-text">Storelogo, 2025 All rights reserved</p>
       </div>
     </footer>
-    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/main.js" defer></script>
+    <script type="module" src="./js/page3.js" defer></script>
   </body>
 </html>

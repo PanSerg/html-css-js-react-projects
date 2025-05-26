@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "title": "Stylish chair",
+    "price": 120.0,
+    "image": "./img/forest1.jpg",
+    "ratingImage": "./img/stars.svg",
+    "type": "Forest"
+  },
+  {
+    "id": 2,
+    "title": "Stylish chair",
+    "price": 120.0,
+    "image": "./img/foxkids.jpg",
+    "ratingImage": "./img/stars.svg",
+    "type": "Fox kids"
+  },
+  {
+    "id": 3,
+    "title": "Stylish chair",
+    "price": 80.0,
+    "image": "./img/forest3.jpg",
+    "ratingImage": "./img/stars.svg",
+    "type": "Forest"
+  },
+  {
+    "id": 4,
+    "title": "Stylish chair",
+    "price": 100.0,
+    "image": "./img/office.jpg",
+    "ratingImage": "./img/stars.svg",
+    "type": "Office"
+  },
+  {
+    "id": 5,
+    "title": "Stylish chair",
+    "price": 80.0,
+    "image": "./img/foxkid2.jpg",
+    "ratingImage": "./img/stars.svg",
+    "type": "Fox kids"
+  },
+  {
+    "id": 6,
+    "title": "Stylish chair",
+    "price": 110.0,
+    "image": "./img/Other.jpg",
+    "ratingImage": "./img/stars.svg",
+    "type": "Other"
+  },
+  {
+    "id": 7,
+    "title": "Stylish chair",
+    "price": 110.0,
+    "image": "./img/foxkid3.jpg",
+    "ratingImage": "./img/stars.svg",
+    "type": "Fox kids"
+  }
+]
