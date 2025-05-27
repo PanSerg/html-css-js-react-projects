@@ -84,6 +84,25 @@ img {
   margin-right: 6px;
 }
 
+.basket-position {
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  color: white;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .main-picture {
   position: relative;
   min-width: 375px;

@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
         renderCards(filtered);
       }
 
-      slider.addEventListener("input", () => {
+      slider.addEventListener("change", () => {
         const value = parseInt(slider.value);
         sliderValue.textContent = `Value: $${value}`;
         filterByPrice(value);
@@ -84,6 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     items.forEach((item) => {
       container.appendChild(createCard(item));
     });
+    attachAddToCartListeners();
   }
 
   filterButtons.forEach((btn) => {
@@ -97,4 +98,87 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  // Adding an item to your cart
+  let cartItems = [];
+
+  function updateCartCount() {
+    const cartCount = document.querySelector(".cart-count");
+    cartCount.textContent = cartItems.length;
+  }
+
+  function handleAddToCard(item) {
+    cartItems.push(item);
+    updateCartCount();
+    renderCartItem(item);
+    saveCartToStorage();
+  }
+
+  function renderCartItem(item) {
+    const cartItemsContainer = document.querySelector(".card-item");
+
+    // Create DOM element of the product
+    const card = document.createElement("div");
+    card.classList.add("fox-card");
+
+    card.innerHTML = `
+    <div class="fox-item">
+      <div class="card-block">
+        <div class="card-img">
+          <img src="${item.image}" alt="${item.title}" />
+          <div class="card-data">
+            <p class="fox-card-text">${item.title}</p>
+            <p class="card-prise">$${item.price.toFixed(2)}</p>
+          </div>
+        </div>
+        <div class="count-part">
+          <div class="card-count">
+            <div class="remove-point">
+              <img src="./img/-.svg" alt="minus" />
+            </div>
+            <div class="button-bag">1</div>
+            <div class="add-point">
+              <img src="./img/+.svg" alt="plus" />
+            </div>
+          </div>
+          <div class="delete-good">
+            <img src="./img/close-circle.svg" alt="close circle" />
+            <p class="delete-btn-text">Remove</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    `;
+    cartItemsContainer.appendChild(card);
+  }
+
+  function attachAddToCartListeners() {
+    const addButtons = document.querySelectorAll(".fox-card-btn");
+    addButtons.forEach((btn, index) => {
+      btn.addEventListener("click", () => {
+        const item = allItems[index];
+        handleAddToCard(item);
+      });
+    });
+  }
+
+  // localStorage loading
+  function loadCartFromStorage() {
+    const storedCart = localStorage.getItem("cartItems");
+
+    if (storedCart) {
+      cartItems = JSON.parse(storedCart);
+      updateCartCount();
+      cartItems.forEach((item) => {
+        renderCartItem(item);
+      });
+    }
+  }
+
+  // localStorage save
+  function saveCartToStorage() {
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+  }
+
+  loadCartFromStorage();
 });
