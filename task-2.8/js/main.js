@@ -1,3 +1,5 @@
+// import { loadCartFromStorage, saveCartToStorage } from "./localStorage.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   const burgerMenu = document.querySelector(".menu");
   const burgerOverlay = document.querySelector(".burger-overlay");
@@ -38,22 +40,42 @@ document.addEventListener("DOMContentLoaded", () => {
     .then((res) => res.json())
     .then((items) => {
       allItems = items;
-      renderCards(allItems);
 
-      // Setting the slider values
-      const slider = document.getElementById("slider");
-      const sliderValue = document.getElementById("slider-value");
+      if (container) {
+        renderCards(allItems);
+        attachAddToCartListeners();
 
-      function filterByPrice(maxPrice) {
-        const filtered = allItems.filter((item) => item.price <= maxPrice);
-        renderCards(filtered);
+        // Setting the slider values
+        const slider = document.getElementById("slider");
+        const sliderValue = document.getElementById("slider-value");
+
+        function filterByPrice(maxPrice) {
+          const filtered = allItems.filter((item) => item.price <= maxPrice);
+          renderCards(filtered);
+        }
+
+        if (slider && sliderValue) {
+          slider.addEventListener("change", () => {
+            const value = parseInt(slider.value);
+            sliderValue.textContent = `Value: $${value}`;
+            filterByPrice(value);
+          });
+        }
+
+        filterButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const type = btn.dataset.type;
+            if (type === "All") {
+              renderCards(allItems);
+            } else {
+              const filtered = allItems.filter((item) => item.type === type);
+              renderCards(filtered);
+            }
+          });
+        });
       }
 
-      slider.addEventListener("change", () => {
-        const value = parseInt(slider.value);
-        sliderValue.textContent = `Value: $${value}`;
-        filterByPrice(value);
-      });
+      loadCartFromStorage();
     })
     .catch((err) => console.error("Ошибка загрузки:", err));
 
@@ -80,6 +102,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderCards(items) {
+    if (!container) return;
+
     container.innerHTML = "";
     items.forEach((item) => {
       container.appendChild(createCard(item));
@@ -121,12 +145,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     updateCartCount();
-    renderCart();
     saveCartToStorage();
+    renderCart();
   }
 
   function renderCart() {
     const cartItemsContainer = document.querySelector(".card-item");
+    if (!cartItemsContainer) return;
+
     cartItemsContainer.innerHTML = "";
 
     cartItems.forEach((item) => {
@@ -210,6 +236,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // localStorage loading
+  function loadCartFromStorage() {
+    const storedCart = localStorage.getItem("cartItems");
+
+    if (storedCart) {
+      cartItems = JSON.parse(storedCart);
+      updateCartCount();
+      renderCart();
+    }
+  }
+
+  // localStorage save
+  function saveCartToStorage() {
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+  }
+
+  loadCartFromStorage();
+
   // attach handlers to the "Add" buttons
   function attachAddToCartListeners() {
     const buttons = document.querySelectorAll(".fox-card-btn");
@@ -220,6 +264,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (selectedItem) {
           handleAddToCard(selectedItem);
         }
+
+        // Dynamic color switching
+        button.classList.toggle("active");
       });
     });
   }
