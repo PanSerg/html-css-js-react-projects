@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     card.innerHTML = `
       <div class="img-wrapper">
         <img src="${item.image}" alt="${item.title}" />
-        <button type="button" class="fox-card-btn">
+        <button type="button" class="fox-card-btn" data-id="${item.id}">
           <div class="btn-content">
             <p class="btn-plus">+</p>
             <p class="btn-text">Add</p>
@@ -104,81 +104,123 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateCartCount() {
     const cartCount = document.querySelector(".cart-count");
-    cartCount.textContent = cartItems.length;
+    const totalQuantity = cartItems.reduce(
+      (sum, item) => sum + item.quantity,
+      0
+    );
+    cartCount.textContent = totalQuantity;
   }
 
   function handleAddToCard(item) {
-    cartItems.push(item);
+    const existingItem = cartItems.find((cartItem) => cartItem.id === item.id);
+
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      cartItems.push({ ...item, quantity: 1 });
+    }
+
     updateCartCount();
-    renderCartItem(item);
+    renderCart();
     saveCartToStorage();
   }
 
-  function renderCartItem(item) {
+  function renderCart() {
     const cartItemsContainer = document.querySelector(".card-item");
+    cartItemsContainer.innerHTML = "";
 
-    // Create DOM element of the product
-    const card = document.createElement("div");
-    card.classList.add("fox-card");
+    cartItems.forEach((item) => {
+      const card = document.createElement("div");
+      card.classList.add("fox-card");
 
-    card.innerHTML = `
-    <div class="fox-item">
-      <div class="card-block">
-        <div class="card-img">
-          <img src="${item.image}" alt="${item.title}" />
-          <div class="card-data">
-            <p class="fox-card-text">${item.title}</p>
-            <p class="card-prise">$${item.price.toFixed(2)}</p>
-          </div>
-        </div>
-        <div class="count-part">
-          <div class="card-count">
-            <div class="remove-point">
-              <img src="./img/-.svg" alt="minus" />
-            </div>
-            <div class="button-bag">1</div>
-            <div class="add-point">
-              <img src="./img/+.svg" alt="plus" />
+      // Create DOM element of the product
+      card.innerHTML = `
+      <div class="fox-item">
+        <div class="card-block">
+          <div class="card-img">
+            <img src="${item.image}" alt="${item.title}" />
+            <div class="card-data">
+              <p class="fox-card-text">${item.title}</p>
+              <p class="card-prise">$${item.price.toFixed(2)}</p>
             </div>
           </div>
-          <div class="delete-good">
-            <img src="./img/close-circle.svg" alt="close circle" />
-            <p class="delete-btn-text">Remove</p>
+          <div class="count-part">
+            <div class="card-count">
+              <div class="remove-point" data-id="${item.id}">
+                <img src="./img/-.svg" alt="minus" />
+              </div>
+              <div class="button-bag">${item.quantity}</div>
+              <div class="add-point" data-id="${item.id}">
+                <img src="./img/+.svg" alt="plus" />
+              </div>
+            </div>
+            <div class="delete-good" data-id="${item.id}">
+              <img src="./img/close-circle.svg" alt="close circle" />
+              <p class="delete-btn-text">Remove</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    `;
-    cartItemsContainer.appendChild(card);
-  }
+      `;
 
-  function attachAddToCartListeners() {
-    const addButtons = document.querySelectorAll(".fox-card-btn");
-    addButtons.forEach((btn, index) => {
+      cartItemsContainer.appendChild(card);
+    });
+
+    // add and remove goods by btn
+    document.querySelectorAll(".add-point").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const item = allItems[index];
-        handleAddToCard(item);
+        const id = parseInt(btn.dataset.id);
+        const item = cartItems.find((i) => i.id === id);
+
+        if (item) {
+          item.quantity += 1;
+          updateCartCount();
+          saveCartToStorage();
+          renderCart();
+        }
+      });
+    });
+
+    document.querySelectorAll(".remove-point").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = parseInt(btn.dataset.id);
+        const itemIndex = cartItems.findIndex((i) => i.id === id);
+
+        if (itemIndex !== -1) {
+          if (cartItems[itemIndex].quantity > 1) {
+            cartItems[itemIndex].quantity -= 1;
+          } else {
+            cartItems.splice(itemIndex, 1);
+          }
+          updateCartCount();
+          saveCartToStorage();
+          renderCart();
+        }
+      });
+    });
+
+    document.querySelectorAll(".delete-good").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = parseInt(btn.dataset.id);
+        cartItems = cartItems.filter((i) => i.id !== id);
+        updateCartCount();
+        saveCartToStorage();
+        renderCart();
       });
     });
   }
 
-  // localStorage loading
-  function loadCartFromStorage() {
-    const storedCart = localStorage.getItem("cartItems");
-
-    if (storedCart) {
-      cartItems = JSON.parse(storedCart);
-      updateCartCount();
-      cartItems.forEach((item) => {
-        renderCartItem(item);
+  // attach handlers to the "Add" buttons
+  function attachAddToCartListeners() {
+    const buttons = document.querySelectorAll(".fox-card-btn");
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const id = parseInt(button.dataset.id);
+        const selectedItem = allItems.find((item) => item.id === id);
+        if (selectedItem) {
+          handleAddToCard(selectedItem);
+        }
       });
-    }
+    });
   }
-
-  // localStorage save
-  function saveCartToStorage() {
-    localStorage.setItem("cartItems", JSON.stringify(cartItems));
-  }
-
-  loadCartFromStorage();
 });
