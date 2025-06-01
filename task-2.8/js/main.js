@@ -45,39 +45,61 @@ document.addEventListener("DOMContentLoaded", () => {
         renderCards(allItems);
         attachAddToCartListeners();
 
-        // Setting the slider values
-        const slider = document.getElementById("slider");
-        const sliderValue = document.getElementById("slider-value");
-
-        function filterByPrice(maxPrice) {
-          const filtered = allItems.filter((item) => item.price <= maxPrice);
-          renderCards(filtered);
-        }
-
-        if (slider && sliderValue) {
-          slider.addEventListener("change", () => {
-            const value = parseInt(slider.value);
-            sliderValue.textContent = `Value: $${value}`;
-            filterByPrice(value);
-          });
-        }
-
         filterButtons.forEach((btn) => {
           btn.addEventListener("click", () => {
-            const type = btn.dataset.type;
-            if (type === "All") {
-              renderCards(allItems);
-            } else {
-              const filtered = allItems.filter((item) => item.type === type);
-              renderCards(filtered);
+            filterButtons.forEach((b) => b.classList.remove("active"));
+
+            btn.classList.add("active");
+
+            const searchInput = document.querySelector(".input-all-items");
+
+            if (searchInput) {
+              searchInput.value = "";
             }
+
+            const type = btn.dataset.type;
+            // the slider value
+            const slider = document.getElementById("slider");
+            const maxPrice = slider ? parseInt(slider.value) : Infinity;
+
+            let filteredItems = allItems.filter(
+              (item) => item.price <= maxPrice
+            );
+
+            if (type !== "All") {
+              filteredItems = filteredItems.filter(
+                (item) => item.type === type
+              );
+            }
+
+            renderCards(filteredItems);
           });
+        });
+      }
+
+      const searchInput = document.querySelector(".input-all-items");
+
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          filterButtons.forEach((b) => b.classList.remove("active"));
+
+          const searchValue = searchInput.value.trim().toLowerCase();
+          const slider = document.getElementById("slider");
+          const maxPrice = slider ? parseInt(slider.value) : Infinity;
+
+          const filteredItems = allItems.filter((item) => {
+            const matchesPrice = item.price <= maxPrice;
+            const matchesSearch = item.type.toLowerCase().includes(searchValue);
+            return matchesPrice && matchesSearch;
+          });
+
+          renderCards(filteredItems);
         });
       }
 
       loadCartFromStorage();
     })
-    .catch((err) => console.error("Ошибка загрузки:", err));
+    .catch((err) => console.error("Loading error:", err));
 
   function createCard(item) {
     const card = document.createElement("div");
@@ -110,18 +132,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     attachAddToCartListeners();
   }
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const type = btn.dataset.type;
-      if (type === "All") {
-        renderCards(allItems);
-      } else {
-        const filtered = allItems.filter((item) => item.type === type);
-        renderCards(filtered);
-      }
-    });
-  });
 
   // Adding an item to your cart
   let cartItems = [];
