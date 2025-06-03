@@ -8,6 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const basketIcon = document.querySelector(".basket");
   const cardOverlay = document.querySelector(".cart-overlay");
   const closeBasket = document.querySelector(".burger-close-bag");
+  const allFoxesBtn = document.querySelector(".main-button.with-margin");
+  const searchInput = document.querySelector(".input-all-items");
+  const sliderValue = document.getElementById("slider-value");
 
   // burger-menu
   burgerMenu.addEventListener("click", () => {
@@ -278,6 +281,26 @@ document.addEventListener("DOMContentLoaded", () => {
         // Dynamic color switching
         button.classList.toggle("active");
       });
+    });
+  }
+
+  if (allFoxesBtn) {
+    allFoxesBtn.addEventListener("click", () => {
+      filterButtons.forEach((btn) => btn.classList.remove("active"));
+
+      if (searchInput) {
+        searchInput.value = "";
+      }
+
+      if (slider) {
+        slider.value = slider.max;
+
+        if (sliderValue) {
+          sliderValue.textContent = `Value: $${slider.max}`;
+        }
+      }
+
+      renderCards(allItems);
     });
   }
 });

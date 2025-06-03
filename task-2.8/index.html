@@ -71,6 +71,23 @@
         <div class="logo">
           <img src="./img/logo.svg" alt="logo" />
         </div>
+
+        <nav class="center-menu">
+          <ul class="center-menu-list burger-links">
+            <li class="burger-item">
+              <a class="burger-item__link" href="#">Shop</a>
+            </li>
+            <li class="burger-item">
+              <a class="burger-item__link" href="#">Mainpage</a>
+            </li>
+            <li class="burger-item">
+              <a class="burger-item__link" href="page2.html">Our History</a>
+            </li>
+            <li class="burger-item">
+              <a class="burger-item__link" href="page3.html">All Items</a>
+            </li>
+          </ul>
+        </nav>
         <div class="basket-item">
           <div class="basket">
             <img src="./img/basket.svg" alt="basket for goods" />
@@ -86,7 +103,13 @@
       <section class="hero">
         <div class="container">
           <div class="main-picture">
-            <img src="./img/main-fox.jpg" alt="main picture" />
+            <picture>
+              <source
+                srcset="./img/main-fox-big.jpg"
+                media="(min-width: 1200px)"
+              />
+              <img src="./img/main-fox.jpg" alt="main picture" />
+            </picture>
             <h1 class="title">Discover foxlife</h1>
             <p class="title-text">
               Lorem ipsum dolor sit amet consectetur. Phareget turpis sem
@@ -95,48 +118,64 @@
           </div>
         </div>
       </section>
-      <section class="section-food">
-        <div class="food">
-          <div class="food-part">
-            <div class="food-content">
-              <div class="food-text-wrap">
-                <p class="food-link">#Food</p>
-                <h2 class="food-text">Lorem ipsum<br />dolor sit amet ipsum</h2>
-              </div>
-              <div class="food-picture">
-                <img src="./img/pngwing-2.png" alt="rooster" />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="food">
-          <div class="food-part">
-            <div class="food-content">
-              <div class="food-text-wrap">
-                <p class="food-link">#Food</p>
-                <h2 class="food-text">Lorem ipsum<br />dolor sit amet ipsum</h2>
-              </div>
-              <div class="food-picture">
-                <img src="./img/pngwing-4.png" alt="rooster" />
+      <div class="food-wrapper">
+        <section class="section-food">
+          <div class="food">
+            <div class="food-part">
+              <div class="food-content">
+                <div class="food-text-wrap">
+                  <p class="food-link">#Food</p>
+                  <h2 class="food-text">
+                    Lorem ipsum<br />dolor sit amet ipsum
+                  </h2>
+                </div>
+                <div class="food-picture">
+                  <picture>
+                    <source
+                      srcset="./img/pngwing-laptop.png"
+                      media="(min-width: 1200px)"
+                    />
+                    <img src="./img/pngwing-2.png" alt="rooster" />
+                  </picture>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div class="food">
-          <div class="food-part">
-            <div class="food-content">
-              <div class="food-text-wrap">
-                <p class="food-link">#Food</p>
-                <h2 class="food-text">Lorem ipsum<br />dolor sit amet ipsum</h2>
-              </div>
-              <div class="food-picture">
-                <img src="./img/pngwing-1.png" alt="fox" />
+          <div class="food">
+            <div class="food-part">
+              <div class="food-content">
+                <div class="food-text-wrap">
+                  <p class="food-link">#Food</p>
+                  <h2 class="food-text">
+                    Lorem ipsum<br />dolor sit amet ipsum
+                  </h2>
+                </div>
+                <div class="food-picture">
+                  <img src="./img/pngwing-4.png" alt="rooster" />
+                </div>
               </div>
             </div>
           </div>
-        </div>
+          <div class="food">
+            <div class="food-part">
+              <div class="food-content">
+                <div class="food-text-wrap">
+                  <p class="food-link">#Food</p>
+                  <h2 class="food-text">
+                    Lorem ipsum<br />dolor sit amet ipsum
+                  </h2>
+                </div>
+                <div class="food-picture">
+                  <img src="./img/pngwing-1.png" alt="fox" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <button type="button" class="main-button">All foxes</button>
-      </section>
+      </div>
+
       <section class="connect-block">
         <h2 class="connect-title">Join our newsletter</h2>
         <p class="connect-text">
