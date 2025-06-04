@@ -103,13 +103,13 @@
       <section class="hero">
         <div class="container">
           <div class="main-picture">
-            <picture>
+            <!-- <picture>
               <source
                 srcset="./img/main-fox-big.jpg"
                 media="(min-width: 1200px)"
               />
               <img src="./img/main-fox.jpg" alt="main picture" />
-            </picture>
+            </picture> -->
             <h1 class="title">Discover foxlife</h1>
             <p class="title-text">
               Lorem ipsum dolor sit amet consectetur. Phareget turpis sem
@@ -151,7 +151,13 @@
                   </h2>
                 </div>
                 <div class="food-picture">
-                  <img src="./img/pngwing-4.png" alt="rooster" />
+                  <picture>
+                    <source
+                      srcset="./img/wing-4-laptop.png"
+                      media="(min-width: 1200px)"
+                    />
+                    <img src="./img/pngwing-4.png" alt="rooster" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -166,7 +172,13 @@
                   </h2>
                 </div>
                 <div class="food-picture">
-                  <img src="./img/pngwing-1.png" alt="fox" />
+                  <picture>
+                    <source
+                      srcset="./img/pngwing-1-laptop.png"
+                      media="(min-width: 1200px)"
+                    />
+                    <img src="./img/pngwing-1.png" alt="fox" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -189,52 +201,58 @@
       </section>
     </main>
     <footer class="footer">
-      <div class="footer-label">
-        <img src="./img/logo-footer.svg" alt="logo footer" />
-      </div>
-      <p class="footer-text">
-        Lorem ipsum dolor sit amet consectetur consectetur
-      </p>
-      <p class="footer-tel">Call us : 8956 3254 7887</p>
-      <div class="social-media">
-        <img src="./img/social-group.svg" alt="social group" />
-      </div>
-      <div class="footer-item-block">
-        <div class="footer-column-left">
-          <div class="footer-item">
-            <h2 class="footer-item-title">Shop</h2>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
+      <div class="footer-layout">
+        <div class="footer-part">
+          <div class="footer-label">
+            <img src="./img/logo-footer.svg" alt="logo footer" />
           </div>
-          <div class="footer-item">
-            <h2 class="footer-item-title">Collection</h2>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
+          <p class="footer-text">
+            Lorem ipsum dolor sit amet consectetur consectetur
+          </p>
+          <p class="footer-tel">Call us : 8956 3254 7887</p>
+          <div class="social-media">
+            <img src="./img/social-group.svg" alt="social group" />
           </div>
         </div>
-        <div class="footer-column-right">
-          <div class="footer-item">
-            <h2 class="footer-item-title">Products</h2>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
+
+        <div class="footer-item-block">
+          <div class="footer-column-left">
+            <div class="footer-item">
+              <h2 class="footer-item-title">Shop</h2>
+              <p class="footer-item-text">Lorem ipsum</p>
+              <p class="footer-item-text">Lorem ipsum</p>
+            </div>
+            <div class="footer-item">
+              <h2 class="footer-item-title">Collection</h2>
+              <p class="footer-item-text">Lorem ipsum</p>
+              <p class="footer-item-text">Lorem ipsum</p>
+              <p class="footer-item-text">Lorem ipsum</p>
+              <p class="footer-item-text">Lorem ipsum</p>
+              <p class="footer-item-text">Lorem ipsum</p>
+            </div>
           </div>
-          <div class="footer-item">
-            <h2 class="footer-item-title">Weekly updates</h2>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p>Lorem ipsum</p>
-          </div>
-          <div class="footer-item">
-            <h2 class="footer-item-title">About us</h2>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
+          <div class="footer-column-right">
+            <div class="footer-item">
+              <h2 class="footer-item-title">Products</h2>
+              <p class="footer-item-text">Lorem ipsum</p>
+              <p class="footer-item-text">Lorem ipsum</p>
+            </div>
+            <div class="footer-item">
+              <h2 class="footer-item-title">Weekly updates</h2>
+              <p class="footer-item-text">Lorem ipsum</p>
+              <p class="footer-item-text">Lorem ipsum</p>
+              <p>Lorem ipsum</p>
+            </div>
+            <div class="footer-item">
+              <h2 class="footer-item-title">About us</h2>
+              <p class="footer-item-text">Lorem ipsum</p>
+              <p class="footer-item-text">Lorem ipsum</p>
+              <p class="footer-item-text">Lorem ipsum</p>
+            </div>
           </div>
         </div>
       </div>
+
       <div class="copyright">
         <p class="copyright-text">Storelogo, 2025 All rights reserved</p>
       </div>
