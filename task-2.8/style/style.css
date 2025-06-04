@@ -105,15 +105,7 @@ img {
 .main-picture {
   position: relative;
   min-width: 375px;
-  height: 371px;
   overflow: hidden;
-}
-
-.hero .main-picture {
-  background-image: url("../img/main-fox.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 }
 
 .main-picture img,
@@ -999,14 +991,6 @@ img {
   .basket-item {
     margin-right: 100px;
     gap: 10px;
-  }
-
-  .main-picture {
-    height: 100vh;
-  }
-
-  .hero .main-picture {
-    background-image: url("../img/main-fox-big.jpg");
   }
 
   .main-picture picture,
