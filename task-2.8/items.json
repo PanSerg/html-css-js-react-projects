@@ -24,6 +24,14 @@
     "type": "Forest"
   },
   {
+    "id": 8,
+    "title": "Stylish chair",
+    "price": 90.0,
+    "image": "./img/forest2.jpg",
+    "ratingImage": "./img/stars.svg",
+    "type": "Forest"
+  },
+  {
     "id": 4,
     "title": "Stylish chair",
     "price": 100.0,

@@ -788,7 +788,7 @@ img {
   border-radius: 10px;
   background-color: white;
   color: #ff3d00;
-  font-family: Roboto;
+  font-family: "Roboto", sans-serif;
   font-weight: 400;
   font-size: 24px;
   line-height: 146%;
@@ -799,7 +799,7 @@ img {
 }
 
 .filter-btn.active {
-  background-color: #ff3d00;
+  background-color: #cc5520;
   color: white;
 }
 
@@ -916,7 +916,6 @@ img {
   font-family: "Montserrat", sans-serif;
   font-weight: 600;
   font-size: 33px;
-  line-height: -5;
   margin-top: 10px;
 }
 
@@ -1196,7 +1195,7 @@ img {
 
   /* page 2 laptop */
   .navigation-block {
-    padding-top: 80px;
+    padding-top: 100px;
   }
 
   .history-page .center-menu-list .burger-item__link {
@@ -1252,9 +1251,102 @@ img {
 
   .title-block {
     margin-bottom: 110px;
+    padding-block: 0;
+    padding-bottom: 30px;
   }
 
   .footer {
     margin-top: 100px;
+  }
+
+  /* page 3 */
+  .all-items .section {
+    background-color: #f9f9f9;
+  }
+
+  .all-items .header-container {
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .input-all-items {
+    width: 200px;
+  }
+
+  .topic-text {
+    margin-top: 50px;
+  }
+
+  .filter-btn {
+    width: 200px;
+    color: #000000;
+    border: none;
+    border-radius: 0;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 150%;
+  }
+
+  .slider-item {
+    min-width: 200px;
+  }
+
+  .filter-buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .fox-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 59px;
+  }
+
+  .fox-card {
+    margin-inline: 0;
+  }
+
+  .card-data {
+    max-width: 421px;
+  }
+
+  .catalog-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 69px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .all-foxes-wrapper {
+    grid-column: 2;
+    display: flex;
+    justify-content: center;
+  }
+
+  .main-button.with-margin {
+    width: 598px;
+  }
+
+  .filter-btn[data-type="All"] {
+    order: 1;
+  }
+
+  .filter-btn[data-type="Forest"] {
+    order: 2;
+  }
+
+  .filter-btn[data-type="Fox kids"] {
+    order: 3;
+  }
+
+  .filter-btn[data-type="Other"] {
+    order: 4;
   }
 }

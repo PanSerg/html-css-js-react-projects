@@ -25,7 +25,7 @@
 
     <link rel="stylesheet" href="./style/style.css" />
   </head>
-  <body>
+  <body class="all-items">
     <header class="header">
       <div class="burger-overlay hidden">
         <nav class="burger-nav">
@@ -76,21 +76,39 @@
       </div>
 
       <div class="header-container">
-        <div class="menu">
-          <img src="./img/menu.svg" alt="menu" />
-        </div>
-        <div class="logo">
-          <img src="./img/logo.svg" alt="logo" />
-        </div>
-        <div class="basket-item">
-          <div class="basket-position">
-            <div class="basket">
-              <img src="./img/basket.svg" alt="basket for goods" />
-              <div class="cart-count">0</div>
-            </div>
+        <div class="container">
+          <div class="menu">
+            <img src="./img/menu.svg" alt="menu" />
           </div>
-          <div class="for-login">
-            <img src="./img/for-login.svg" alt="for-login" />
+          <div class="logo">
+            <picture>
+              <source
+                srcset="./img/logo-page2.svg"
+                media="(min-width: 1200px)"
+              />
+              <img src="./img/logo.svg" alt="logo" />
+            </picture>
+          </div>
+          <div class="basket-item">
+            <div class="basket">
+              <picture>
+                <source
+                  srcset="./img/basket-black.svg"
+                  media="(min-width: 1200px)"
+                />
+                <img src="./img/basket.svg" alt="basket for goods" />
+                <div class="cart-count">0</div>
+              </picture>
+            </div>
+            <div class="for-login">
+              <picture>
+                <source
+                  srcset="./img/for-login-black.svg"
+                  media="(min-width: 1200px)"
+                />
+                <img src="./img/for-login.svg" alt="for-login" />
+              </picture>
+            </div>
           </div>
         </div>
       </div>
@@ -98,7 +116,7 @@
     <main>
       <div class="section">
         <ul class="navigation-block">
-          <li class="navigation-link"><a href="index.html">Home</a> /</li>
+          <li class="navigation-link"><a href="index.html">Home/</a></li>
           <li class="navigation-link">
             <a href="page2.html">About us</a>
           </li>
@@ -107,168 +125,214 @@
           <h1 class="main-title">All Items</h1>
         </div>
       </div>
-      <div class="section-item">
-        <div class="connect-input-all-items">
-          <div class="input-wrapper">
-            <input type="text" class="input-all-items" placeholder="Search" />
-            <img src="./img/search.svg" alt="search" class="search-icon" />
+      <div class="catalog-layout">
+        <div class="search-block">
+          <div class="section-item">
+            <div class="connect-input-all-items">
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  class="input-all-items"
+                  placeholder="Search"
+                />
+                <img src="./img/search.svg" alt="search" class="search-icon" />
+              </div>
+            </div>
+          </div>
+          <div class="topic-section">
+            <p class="topic-text">Topic</p>
+            <div class="filter-buttons">
+              <button type="button" class="filter-btn" data-type="Forest">
+                Forest
+              </button>
+              <button type="button" class="filter-btn" data-type="Fox kids">
+                Fox kids
+              </button>
+              <button type="button" class="filter-btn" data-type="All">
+                All
+              </button>
+              <button type="button" class="filter-btn" data-type="Other">
+                Other
+              </button>
+            </div>
+          </div>
+          <div class="price-section">
+            <p class="topic-prise">Prise</p>
+            <div class="column">
+              <div class="slider-container">
+                <input
+                  type="range"
+                  id="slider"
+                  min="0"
+                  max="200"
+                  value="80"
+                  class="slider-item"
+                />
+                <p id="slider-value" class="slider-value">Value: $80</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="topic-section">
-        <p class="topic-text">Topic</p>
-        <div class="filter-buttons">
-          <button type="button" class="filter-btn" data-type="Forest">
-            Forest
+
+        <div class="fox-cards">
+          <div class="fox-card">
+            <div class="img-wrapper">
+              <img src="./img/forest1.jpg" alt="fox in forest" />
+              <button type="button" class="fox-card-btn">
+                <div class="btn-content">
+                  <p class="btn-plus">+</p>
+                  <p class="btn-text">Add</p>
+                </div>
+              </button>
+            </div>
+            <div class="card-data">
+              <p class="fox-card-text">Stylish chair</p>
+              <p class="card-prise">$120.00</p>
+              <img src="./img/stars.svg" alt="level of star" />
+              <p class="card-type">Forest</p>
+            </div>
+          </div>
+          <div class="fox-card">
+            <div class="img-wrapper">
+              <img src="./img/forest2.jpg" alt="fox in forest" />
+              <button type="button" class="fox-card-btn">
+                <div class="btn-content">
+                  <p class="btn-plus">+</p>
+                  <p class="btn-text">Add</p>
+                </div>
+              </button>
+            </div>
+            <div class="card-data">
+              <p class="fox-card-text">Stylish chair</p>
+              <p class="card-prise">$90.00</p>
+              <img src="./img/stars.svg" alt="level of star" />
+              <p class="card-type">Forest</p>
+            </div>
+          </div>
+          <div class="fox-card">
+            <div class="img-wrapper">
+              <img src="./img/foxkids.jpg" alt="fox kids" />
+              <button type="button" class="fox-card-btn">
+                <div class="btn-content">
+                  <p class="btn-plus">+</p>
+                  <p class="btn-text">Add</p>
+                </div>
+              </button>
+            </div>
+            <div class="card-data">
+              <p class="fox-card-text">Stylish chair</p>
+              <p class="card-prise">$120.00</p>
+              <img src="./img/stars.svg" alt="level of star" />
+              <p class="card-type">Fox kids</p>
+            </div>
+          </div>
+          <div class="fox-card">
+            <div class="img-wrapper">
+              <img src="./img/forest2.jpg" alt="fox in forest" />
+              <button type="button" class="fox-card-btn">
+                <div class="btn-content">
+                  <p class="btn-plus">+</p>
+                  <p class="btn-text">Add</p>
+                </div>
+              </button>
+            </div>
+            <div class="card-data">
+              <p class="fox-card-text">Stylish chair</p>
+              <p class="card-prise">$120.00</p>
+              <img src="./img/stars.svg" alt="level of star" />
+              <p class="card-type">Forest</p>
+            </div>
+          </div>
+          <div class="fox-card">
+            <div class="img-wrapper">
+              <img src="./img/forest3.jpg" alt="fox in forest" />
+              <button type="button" class="fox-card-btn">
+                <div class="btn-content">
+                  <p class="btn-plus">+</p>
+                  <p class="btn-text">Add</p>
+                </div>
+              </button>
+            </div>
+            <div class="card-data">
+              <p class="fox-card-text">Stylish chair</p>
+              <p class="card-prise">$120.00</p>
+              <img src="./img/stars.svg" alt="level of star" />
+              <p class="card-type">Forest</p>
+            </div>
+          </div>
+        </div>
+        <div class="all-foxes-wrapper">
+          <button type="button" class="main-button with-margin">
+            All foxes
           </button>
-          <button type="button" class="filter-btn" data-type="Fox kids">
-            Fox kids
-          </button>
-          <button type="button" class="filter-btn" data-type="All">All</button>
-          <button type="button" class="filter-btn" data-type="Other">
-            Other
-          </button>
         </div>
-      </div>
-      <div class="price-section">
-        <p class="topic-prise">Prise</p>
-        <div class="column">
-          <div class="slider-container">
-            <input
-              type="range"
-              id="slider"
-              min="0"
-              max="200"
-              value="80"
-              class="slider-item"
-            />
-            <p id="slider-value" class="slider-value">Value: $80</p>
-          </div>
-        </div>
-      </div>
-      <div class="fox-cards">
-        <div class="fox-card">
-          <div class="img-wrapper">
-            <img src="./img/forest1.jpg" alt="fox in forest" />
-            <button type="button" class="fox-card-btn">
-              <div class="btn-content">
-                <p class="btn-plus">+</p>
-                <p class="btn-text">Add</p>
-              </div>
-            </button>
-          </div>
-          <div class="card-data">
-            <p class="fox-card-text">Stylish chair</p>
-            <p class="card-prise">$120.00</p>
-            <img src="./img/stars.svg" alt="level of star" />
-            <p class="card-type">Forest</p>
-          </div>
-        </div>
-        <div class="fox-card">
-          <div class="img-wrapper">
-            <img src="./img/foxkids.jpg" alt="fox kids" />
-            <button type="button" class="fox-card-btn">
-              <div class="btn-content">
-                <p class="btn-plus">+</p>
-                <p class="btn-text">Add</p>
-              </div>
-            </button>
-          </div>
-          <div class="card-data">
-            <p class="fox-card-text">Stylish chair</p>
-            <p class="card-prise">$120.00</p>
-            <img src="./img/stars.svg" alt="level of star" />
-            <p class="card-type">Fox kids</p>
-          </div>
-        </div>
-        <div class="fox-card">
-          <div class="img-wrapper">
-            <img src="./img/forest2.jpg" alt="fox in forest" />
-            <button type="button" class="fox-card-btn">
-              <div class="btn-content">
-                <p class="btn-plus">+</p>
-                <p class="btn-text">Add</p>
-              </div>
-            </button>
-          </div>
-          <div class="card-data">
-            <p class="fox-card-text">Stylish chair</p>
-            <p class="card-prise">$120.00</p>
-            <img src="./img/stars.svg" alt="level of star" />
-            <p class="card-type">Forest</p>
-          </div>
-        </div>
-        <div class="fox-card">
-          <div class="img-wrapper">
-            <img src="./img/forest3.jpg" alt="fox in forest" />
-            <button type="button" class="fox-card-btn">
-              <div class="btn-content">
-                <p class="btn-plus">+</p>
-                <p class="btn-text">Add</p>
-              </div>
-            </button>
-          </div>
-          <div class="card-data">
-            <p class="fox-card-text">Stylish chair</p>
-            <p class="card-prise">$120.00</p>
-            <img src="./img/stars.svg" alt="level of star" />
-            <p class="card-type">Forest</p>
-          </div>
-        </div>
-      </div>
-      <div class="all-foxes-wrapper">
-        <button type="button" class="main-button with-margin">All foxes</button>
       </div>
     </main>
     <footer class="footer">
-      <div class="footer-label">
-        <img src="./img/logo-footer.svg" alt="logo footer" />
-      </div>
-      <p class="footer-text">
-        Lorem ipsum dolor sit amet consectetur consectetur
-      </p>
-      <p class="footer-tel">Call us : 8956 3254 7887</p>
-      <div class="social-media">
-        <img src="./img/social-group.svg" alt="social group" />
-      </div>
-      <div class="footer-item-block">
-        <div class="footer-column-left">
-          <div class="footer-item">
-            <h2 class="footer-item-title">Shop</h2>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
+      <div class="container">
+        <div class="footer-layout">
+          <div class="footer-part">
+            <div class="footer-label">
+              <img src="./img/logo-footer.svg" alt="logo footer" />
+            </div>
+            <p class="footer-text">
+              Lorem ipsum dolor sit amet consectetur consectetur
+            </p>
+            <p class="footer-tel">Call us : 8956 3254 7887</p>
+            <div class="social-media">
+              <div class="social-media-item">
+                <img src="./img/instagram.svg" alt="icon instagram" />
+              </div>
+              <div class="social-media-item">
+                <img src="./img/telegram.svg" alt="icon telegram" />
+              </div>
+              <div class="social-media-item">
+                <img src="./img/twitter.svg" alt="icon twitter" />
+              </div>
+            </div>
           </div>
-          <div class="footer-item">
-            <h2 class="footer-item-title">Collection</h2>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
+
+          <div class="footer-item-block">
+            <div class="footer-column-left">
+              <div class="footer-item">
+                <h2 class="footer-item-title">Shop</h2>
+                <p class="footer-item-text">Lorem ipsum</p>
+                <p class="footer-item-text">Lorem ipsum</p>
+              </div>
+              <div class="footer-item">
+                <h2 class="footer-item-title">Collection</h2>
+                <p class="footer-item-text">Lorem ipsum</p>
+                <p class="footer-item-text">Lorem ipsum</p>
+                <p class="footer-item-text">Lorem ipsum</p>
+                <p class="footer-item-text">Lorem ipsum</p>
+                <p class="footer-item-text">Lorem ipsum</p>
+              </div>
+            </div>
+            <div class="footer-column-right">
+              <div class="footer-item">
+                <h2 class="footer-item-title">Products</h2>
+                <p class="footer-item-text">Lorem ipsum</p>
+                <p class="footer-item-text">Lorem ipsum</p>
+              </div>
+              <div class="footer-item">
+                <h2 class="footer-item-title">Weekly updates</h2>
+                <p class="footer-item-text">Lorem ipsum</p>
+                <p class="footer-item-text">Lorem ipsum</p>
+                <p>Lorem ipsum</p>
+              </div>
+              <div class="footer-item">
+                <h2 class="footer-item-title">About us</h2>
+                <p class="footer-item-text">Lorem ipsum</p>
+                <p class="footer-item-text">Lorem ipsum</p>
+                <p class="footer-item-text">Lorem ipsum</p>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="footer-column-right">
-          <div class="footer-item">
-            <h2 class="footer-item-title">Products</h2>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-          </div>
-          <div class="footer-item">
-            <h2 class="footer-item-title">Weekly updates</h2>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p>Lorem ipsum</p>
-          </div>
-          <div class="footer-item">
-            <h2 class="footer-item-title">About us</h2>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-            <p class="footer-item-text">Lorem ipsum</p>
-          </div>
+
+        <div class="copyright">
+          <p class="copyright-text">Storelogo, 2025 All rights reserved</p>
         </div>
-      </div>
-      <div class="copyright">
-        <p class="copyright-text">Storelogo, 2025 All rights reserved</p>
       </div>
     </footer>
     <script type="module" src="./js/main.js" defer></script>
