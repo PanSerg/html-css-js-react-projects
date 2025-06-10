@@ -60,6 +60,9 @@ img {
   top: 0;
   left: 0;
   z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .header-overlay {
@@ -637,6 +640,7 @@ img {
   font-weight: 700;
   font-size: 12px;
   line-height: 100%;
+  text-align: center;
 }
 
 /* Page 2______________________________ */
@@ -704,7 +708,7 @@ img {
 }
 
 .table-of-contents-text-hidden {
-  visibility: hidden;
+  display: none;
 }
 
 .one-fox-picture {
@@ -1020,6 +1024,10 @@ img {
     gap: 10px;
   }
 
+  .main-picture {
+    position: relative;
+  }
+
   .main-picture picture,
   .main-picture img {
     width: 100%;
@@ -1028,19 +1036,23 @@ img {
     object-position: center top;
   }
 
+  .hero-text {
+    position: absolute;
+    top: 20%;
+    left: 23%;
+  }
+
   .title {
     font-size: 80px;
     line-height: 1.13;
-    left: 30%;
-    top: 17%;
   }
 
   .title-text {
     width: 541px;
     height: 60px;
     font-size: 20px;
-    left: 37%;
-    top: 50%;
+    margin-top: 230px;
+    margin-left: 90px;
   }
 
   .food-content {
@@ -1188,6 +1200,26 @@ img {
     flex-direction: row;
   }
 
+  .footer-item-1 {
+    order: 1;
+  }
+
+  .footer-item-2 {
+    order: 3;
+  }
+
+  .footer-item-3 {
+    order: 2;
+  }
+
+  .footer-item-4 {
+    order: 4;
+  }
+
+  .footer-item-5 {
+    order: 5;
+  }
+
   .copyright {
     text-align: center;
     margin-bottom: 50px;
@@ -1200,6 +1232,10 @@ img {
 
   .history-page .center-menu-list .burger-item__link {
     color: #000000;
+  }
+
+  .history-page .center-menu-list .burger-item__link:hover {
+    color: #cc5520;
   }
 
   .table-item {
@@ -1232,7 +1268,7 @@ img {
   }
 
   .table-of-contents-text-hidden {
-    visibility: visible;
+    display: block;
     margin-bottom: 20px;
   }
 
@@ -1260,6 +1296,14 @@ img {
   }
 
   /* page 3 */
+  .all-items .center-menu-list .burger-item__link {
+    color: #000000;
+  }
+
+  .all-items .center-menu-list .burger-item__link:hover {
+    color: #cc5520;
+  }
+
   .all-items .section {
     background-color: #f9f9f9;
   }
