@@ -956,6 +956,22 @@ img {
   display: none;
 }
 
+.fox-card-btn.white-press {
+  background-color: white;
+  color: #cc5520;
+  transition: background-color 0.2s;
+}
+
+button.fox-card-btn.fox-card-btn.white-press {
+  background-color: white;
+  transition: background-color 0.2s;
+}
+
+button.fox-card-btn.fox-card-btn.white-press .btn-plus,
+button.fox-card-btn.white-press .btn-text {
+  color: #cc5520;
+}
+
 @media screen and (max-width: 767px) {
   .img-wrapper {
     width: 355px;
@@ -1321,6 +1337,11 @@ img {
 
   .topic-text {
     margin-top: 50px;
+    margin-left: 0;
+  }
+
+  .topic-prise {
+    margin-left: 0;
   }
 
   .filter-btn {
@@ -1332,6 +1353,8 @@ img {
     font-weight: 500;
     font-size: 16px;
     line-height: 150%;
+    text-align: start;
+    padding-left: 25px;
   }
 
   .slider-item {
