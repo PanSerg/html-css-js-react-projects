@@ -949,7 +949,22 @@ img {
 
 .all-foxes-wrapper {
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
+}
+
+.basket-total,
+.basket-total-price {
+  font-family: "Playfair Display", sans-serif;
+  font-weight: 800;
+  font-size: 37px;
+  line-height: 150%;
+  text-align: center;
+}
+
+.basket-total-price {
+  margin-bottom: 40px;
 }
 
 .center-menu {
@@ -1415,5 +1430,27 @@ button.fox-card-btn.white-press .btn-text {
 
   .filter-btn[data-type="Other"] {
     order: 4;
+  }
+
+  .cart-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: blur(36px);
+    align-items: flex-end;
+  }
+
+  .cart-backdrop {
+    background-color: white;
+    width: 445px;
+    height: 100vh;
+    padding: 20px;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .main-button.with-bottom {
+    width: 353px;
   }
 }
