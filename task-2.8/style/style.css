@@ -75,6 +75,7 @@ img {
   top: 50%;
   transform: translateY(-50%);
   margin-left: 20px;
+  cursor: pointer;
 }
 
 .basket-item {
@@ -96,6 +97,7 @@ img {
 
 .basket {
   margin-right: 6px;
+  cursor: pointer;
 }
 
 .cart-count {
@@ -400,6 +402,7 @@ img {
 
 .item-second {
   transform: translateX(-50%);
+  cursor: pointer;
 }
 
 .hidden {
@@ -494,10 +497,16 @@ img {
 
 .remove-point {
   margin-right: 10px;
+  cursor: pointer;
 }
 
 .add-point {
   margin-left: 10px;
+  cursor: pointer;
+}
+
+.delete-good {
+  cursor: pointer;
 }
 
 .delete-btn-text {
@@ -564,6 +573,7 @@ img {
 
 .main-button.with-bottom {
   margin-bottom: 56px;
+  cursor: pointer;
 }
 
 /* footer_________________________ */
@@ -608,10 +618,37 @@ img {
 }
 
 .footer-item-block {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 49px;
+  column-gap: 50px;
+  row-gap: 16px;
+  margin-bottom: 25px;
+}
+
+.footer-item-1 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.footer-item-2 {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.footer-item-3 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.footer-item-4 {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.footer-item-5 {
+  grid-column: 2;
+  grid-row: 3;
 }
 
 .footer-item-title {
@@ -628,10 +665,6 @@ img {
   font-size: 14px;
   line-height: 100%;
   margin-bottom: 15px;
-}
-
-.footer-item {
-  margin-bottom: 36px;
 }
 
 .copyright {
@@ -686,6 +719,7 @@ img {
   line-height: 1.7;
   vertical-align: middle;
   margin-bottom: 10px;
+  text-align: left;
 }
 
 .table-of-contents {
@@ -694,6 +728,7 @@ img {
   justify-content: center;
   text-align: center;
   margin-top: 26px;
+  padding-inline: 10px;
 }
 
 .table-of-contents-text,
@@ -702,7 +737,7 @@ img {
   font-weight: 400;
   font-size: 20px;
   line-height: 150%;
-  padding-inline: 10px;
+
   padding-bottom: 10px;
   text-align: start;
 }
@@ -721,6 +756,7 @@ img {
   justify-content: center;
   align-items: center;
 }
+
 .connect-input-all-items {
   margin-block: 27px 24px;
   display: flex;
@@ -945,6 +981,7 @@ img {
 
 .main-button.with-margin {
   margin-bottom: 17px;
+  cursor: pointer;
 }
 
 .all-foxes-wrapper {
@@ -1322,8 +1359,8 @@ button.fox-card-btn.white-press .btn-text {
     padding-bottom: 30px;
   }
 
-  .footer {
-    margin-top: 100px;
+  .all-items .footer {
+    margin-top: 194px;
   }
 
   /* page 3 */
@@ -1445,12 +1482,16 @@ button.fox-card-btn.white-press .btn-text {
   .cart-backdrop {
     background-color: white;
     width: 445px;
-    height: 100vh;
     padding: 20px;
     box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
   }
 
   .main-button.with-bottom {
     width: 353px;
+  }
+
+  .delete-part {
+    display: flex;
+    align-items: center;
   }
 }

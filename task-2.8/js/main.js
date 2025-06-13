@@ -161,8 +161,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     });
                   }
 
-                  // const searchInput = document.querySelector(".input-all-items");
-
                   if (searchInput) {
                     searchInput.addEventListener("input", () => {
                       filterButtons.forEach((b) =>
@@ -284,10 +282,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 <img src="./img/+.svg" alt="plus" />
               </div>
             </div>
+            <div class="delete-part">
             <div class="delete-good" data-id="${item.id}">
               <img src="./img/close-circle.svg" alt="close circle" />
+               </div>
+              <div class="delete-btn-text-item">
               <p class="delete-btn-text">Remove</p>
-            </div>
+              </div>
+           </div>
           </div>
         </div>
       </div>
