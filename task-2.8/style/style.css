@@ -1505,6 +1505,7 @@ button.fox-card-btn.white-press .btn-text {
   .cart-backdrop {
     background-color: var(--secondaryColor);
     width: 445px;
+    height: 100vh;
     padding: 20px;
     box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
   }
@@ -1518,5 +1519,14 @@ button.fox-card-btn.white-press .btn-text {
     flex-direction: row-reverse;
     align-items: center;
     gap: 7px;
+  }
+
+  .section-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .connect-input-all-items {
+    margin-top: 0;
   }
 }
