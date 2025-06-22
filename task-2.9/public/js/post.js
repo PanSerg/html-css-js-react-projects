@@ -11,12 +11,12 @@ document.getElementById("addBookBtn").addEventListener("click", () => {
   const options = {
     method: "POST",
     headers: {
-      "Content-type": "application/json",
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(newBook),
   };
 
-  fetch("http://localhost:3000/api/todos", options)
+  fetch(`${BASE_URL}/api/todos`, options)
     .then((res) => res.json())
     .then(console.log)
     .catch(console.error);

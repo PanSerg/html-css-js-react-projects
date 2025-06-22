@@ -43,3 +43,44 @@ app.post("/api/todos", (req, res) => {
     });
   });
 });
+
+// PATCH
+app.patch("/api/todos/:id", (req, res) => {
+  fs.readFile(BASE_URL, "utf8", (err, data) => {
+    if (err) return res.status(500).send("Error reading tasks");
+
+    let books = JSON.parse(data);
+    const bookId = Number(req.params.id);
+
+    const index = books.findIndex((book) => book.id === bookId);
+    if (index === -1) return res.status(404).send("Book not found");
+
+    books[index] = { ...books[index], ...req.body };
+
+    fs.writeFile(BASE_URL, JSON.stringify(books, null, 2), (err) => {
+      if (err) return res.status(500).send("Error writing data");
+      res.json(books[index]);
+    });
+  });
+});
+
+// DELETE
+app.delete("/api/todos/:id", (req, res) => {
+  fs.readFile(BASE_URL, "utf8", (err, data) => {
+    if (err) return res.status(500).send("Error reading data");
+
+    let books = JSON.parse(data);
+    const bookId = Number(req.params.id);
+
+    const filteredBooks = books.filter((book) => book.id !== bookId);
+
+    if (books.length === filteredBooks.length) {
+      return res.status(404).send("Book not found");
+    }
+
+    fs.writeFile(BASE_URL, JSON.stringify(filteredBooks, null, 2), (err) => {
+      if (err) return res.status(500).send("Error writing data");
+      res.json({ message: "Book deleted", id: bookId });
+    });
+  });
+});
