@@ -7,7 +7,12 @@ const PORT = 3000;
 const BASE_URL = path.join(__dirname, "todos.json");
 
 app.use(express.json());
-app.use(express.static("public"));
+// const cors = require("cors");
+// app.use(cors());
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 
 // GET
 app.get("/api/todos", (req, res) => {
