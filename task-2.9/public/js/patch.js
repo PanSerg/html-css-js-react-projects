@@ -9,7 +9,13 @@ function updateBookById(update, bookId) {
     body: JSON.stringify(update),
   };
 
-  fetch(`${BASE_URL}/api/todos/${bookId}`, options).then((res) => res.json());
+  fetch(`${BASE_URL}/api/todos/${bookId}`, options)
+    .then((res) => {
+      if (!res.ok) throw new Error(`Error: ${res.status}`);
+      return res.json();
+    })
+    .then((data) => console.log("Updated:", data))
+    .catch((err) => console.error("Update error:", err.message));
 }
 
 updateBookById(
