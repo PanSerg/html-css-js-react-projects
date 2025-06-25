@@ -1,5 +1,5 @@
 import express from "express";
-import todosRouter from "./todos.js";
+import todosRouter from "./api/todos.js";
 
 const app = express();
 app.use(express.json());

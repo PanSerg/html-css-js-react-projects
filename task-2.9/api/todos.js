@@ -16,6 +16,7 @@ router.get("/", async (req, res) => {
 
 // POST
 router.post("/", async (req, res) => {
+  console.log("POST request received");
   try {
     const data = await fs.readFile(filePath, "utf8");
     const books = JSON.parse(data);
@@ -77,6 +78,25 @@ router.delete("/:id", async (req, res) => {
   } catch (error) {
     console.error("Error in DELETE /api/todos/:id:", error);
     res.status(500).send("Failed to delete book");
+  }
+});
+
+// GET по ID
+router.get("/:id", async (req, res) => {
+  try {
+    const data = await fs.readFile(filePath, "utf8");
+    const books = JSON.parse(data);
+    const bookId = Number(req.params.id);
+
+    const book = books.find((book) => book.id === bookId);
+
+    if (!book) {
+      return res.status(404).send("Book not found");
+    }
+    res.json(book);
+  } catch (err) {
+    console.error("Error in GET /api/todos/:id:", err);
+    res.status(500).send("Failed to get book");
   }
 });
 

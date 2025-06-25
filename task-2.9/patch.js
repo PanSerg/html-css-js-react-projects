@@ -20,7 +20,7 @@ function updateBookById(update, bookId) {
 
 updateBookById(
   {
-    title: "Азазель",
+    title: "Утраченный символ",
   },
   1
 );
