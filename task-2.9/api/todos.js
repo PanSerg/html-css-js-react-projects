@@ -4,15 +4,6 @@ import path from "path";
 
 const router = Router();
 const filePath = path.resolve("data/todos.json");
-// GET
-router.get("/", async (req, res) => {
-  try {
-    const data = await fs.readFile(filePath, "utf8");
-    res.json(JSON.parse(data));
-  } catch (err) {
-    res.status(500).send("Error reading tasks");
-  }
-});
 
 // POST
 router.post("/", async (req, res) => {
