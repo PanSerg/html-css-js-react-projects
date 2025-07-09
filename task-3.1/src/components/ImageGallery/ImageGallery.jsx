@@ -15,12 +15,15 @@ const ImageGallery = () => {
     <div className="gallery-container">
       {images.map((image) => (
         <div className="gallery-item" key={image.id}>
-          <img
-            src={image.previewURL}
-            alt={image.tags}
-            title={image.tags}
-            className="gallery-style"
-          />
+          <div className="gallery-wrapper">
+            <img
+              src={image.previewURL}
+              alt={image.tags}
+              title={image.tags}
+              className="gallery-style"
+            />
+            <div className="gallery-caption">Text 1</div>
+          </div>
         </div>
       ))}
     </div>
