@@ -1,11 +1,7 @@
 import ImageGallery from "./components/ImageGallery/ImageGallery";
 
 function App() {
-  return (
-    <div>
-      <ImageGallery />
-    </div>
-  );
+  return <ImageGallery />;
 }
 
 export default App;
