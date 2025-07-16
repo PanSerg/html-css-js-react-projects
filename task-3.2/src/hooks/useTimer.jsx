@@ -23,14 +23,17 @@ const useTimer = () => {
     return `${mins}:${secs}`;
   };
 
-  const reset = () => setSeconds(0);
+  const reset = () => {
+    setSeconds(0);
+    renderCount.current = 0;
+  };
 
   return {
     time: formatTime(seconds),
     isRunning,
     setIsRunning,
     reset,
-    renderCount: renderCount.current,
+    renderCount,
   };
 };
 

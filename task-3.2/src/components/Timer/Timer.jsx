@@ -1,4 +1,4 @@
-import useTimer from "../../../hooks/useTimer";
+import useTimer from "../../hooks/useTimer";
 import styles from "./Timer.module.css";
 
 const Timer = () => {
