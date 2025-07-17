@@ -3,8 +3,12 @@ import { useState, useEffect, useRef } from "react";
 const useTimer = () => {
   const [seconds, setSeconds] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
+
   const renderCount = useRef(0);
-  renderCount.current++;
+
+  useEffect(() => {
+    renderCount.current++;
+  });
 
   useEffect(() => {
     let interval;
