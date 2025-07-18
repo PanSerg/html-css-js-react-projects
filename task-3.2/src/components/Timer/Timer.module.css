@@ -1,0 +1,63 @@
+.timerWrapper {
+  background: #f1f1f1;
+  padding: 20px;
+  margin: 20px auto;
+  height: 500px;
+  max-width: 300px;
+  box-shadow: 0 0 10px #ccc;
+  text-align: center;
+}
+
+.time {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.renders {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.separator {
+  margin: 20px 0;
+  border: 0;
+  height: 1px;
+  background: #ccc;
+}
+
+.btn {
+  width: 160px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  background-color: #00ae1c;
+  color: white;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 20px;
+  border-radius: 8px;
+}
+
+.pause {
+  background-color: #099ac8;
+  color: white;
+}
+
+.reset {
+  background-color: #ef9919;
+  color: white;
+}
+
+.runningBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
