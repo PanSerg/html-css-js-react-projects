@@ -1,8 +1,17 @@
+:root {
+  --firstColor: #ffffff;
+  --secondColor: #00ff84;
+  --thirdColor: #313131;
+  --fourthColor: #454545;
+  --btnColor: #00ae1c;
+  --inputColor: #737373;
+}
+
 .formWrapper {
   width: 400px;
   height: 500px;
-  background-color: #313131;
-  border: #454545;
+  background-color: var(--thirdColor);
+  border: var(--fourthColor);
   padding: 20px;
   margin: 20px;
   display: flex;
@@ -12,7 +21,7 @@
 }
 
 .title {
-  color: #ffffff;
+  color: var(--firstColor);
   display: flex;
   justify-content: left;
   font-weight: 400;
@@ -20,18 +29,54 @@
   margin-top: 15px;
 }
 
-.checkboxTitle {
+.checkboxWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 400;
   font-size: 12px;
-  color: #ffffff;
+  color: var(--firstColor);
+  position: relative;
+  cursor: pointer;
   align-self: flex-start;
+  margin-top: 32px;
+}
+
+.checkboxInput {
+  opacity: 0;
+  position: absolute;
+  width: 0;
+  height: 0;
+  cursor: pointer;
+}
+
+.customCheckbox {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--firstColor);
+  background-color: transparent;
+  border-radius: 2px;
+  display: inline-block;
+  position: relative;
+}
+
+.checkboxInput:checked + .customCheckbox::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 4px;
+  height: 8px;
+  border: solid var(--secondColor);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 .stylesBtn {
   width: 300px;
   height: 36px;
-  background-color: #00ae1c;
-  color: #ffffff;
+  background-color: var(--btnColor);
+  color: var(--firstColor);
   border-radius: 8px;
   cursor: pointer;
   align-self: center;
@@ -39,7 +84,7 @@
 }
 
 .requiredText {
-  color: #ffffff;
+  color: var(--firstColor);
   height: 400;
   font-size: 12;
   align-self: flex-start;
@@ -48,16 +93,16 @@
 .formInput {
   background-color: transparent;
   border: none;
-  border-bottom: 1px solid #737373;
+  border-bottom: 1px solid var(--inputColor);
   outline: none;
   padding: 6px 2px;
-  color: #ffffff;
+  color: var(--firstColor);
 }
 
 .formInput::placeholder {
-  color: #ffffff;
+  color: var(--firstColor);
 }
 
 .formInput:focus {
-  border-bottom: 1px solid #00ff84;
+  border-bottom: 1px solid var(--secondColor);
 }

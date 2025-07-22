@@ -1,8 +1,8 @@
-import UncontrolledForm from "./components/Forms/UncontrolledForm.jsx";
+import FormsPage from "./components/Forms/FormsPage/FormsPage";
 import "./App.css";
 
 function App() {
-  return <UncontrolledForm />;
+  return <FormsPage />;
 }
 
 export default App;

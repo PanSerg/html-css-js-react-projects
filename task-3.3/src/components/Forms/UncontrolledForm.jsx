@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import styles from "./Form.module.css";
+import SubmitButton from "./SubmitButton";
 
 const UncontrolledForm = () => {
   const usernameRef = useRef();
@@ -10,13 +11,33 @@ const UncontrolledForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log({
-      username: usernameRef.current.value,
-      email: emailREf.current.value,
+
+    const formData = {
+      username: usernameRef.current.value.trim(),
+      email: emailREf.current.value.trim(),
       password: passwordRef.current.value,
       confirmPassword: confirmPasswordRef.current.value,
-      agreed: agreeRef.current.value,
-    });
+      agreed: agreeRef.current.checked,
+    };
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(formData.email)) {
+      alert("Invalid email format.");
+      return;
+    }
+
+    if (formData.password !== formData.confirmPassword) {
+      alert("Passwords do not match.");
+      return;
+    }
+
+    if (!formData.agreed) {
+      alert("You must agree to the terms and conditions.");
+      return;
+    }
+
+    e.target.reset();
   };
 
   return (
@@ -60,13 +81,18 @@ const UncontrolledForm = () => {
         className={styles.formInput}
         required
       />
-      <label className={styles.checkboxTitle}>
-        <input ref={agreeRef} type="checkbox" />I agree to the terms and
+      <label className={styles.checkboxWrapper}>
+        <input
+          ref={agreeRef}
+          type="checkbox"
+          className={styles.checkboxInput}
+        />
+        <span className={styles.customCheckbox}></span>I agree to the terms and
         conditions
       </label>
-      <button type="submit" className={styles.stylesBtn}>
-        Register
-      </button>
+
+      <SubmitButton>Register</SubmitButton>
+
       <small className={styles.requiredText}>*Required the field</small>
     </form>
   );
