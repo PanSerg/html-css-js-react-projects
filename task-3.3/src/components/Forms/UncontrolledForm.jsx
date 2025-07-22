@@ -1,6 +1,7 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import styles from "./Form.module.css";
 import SubmitButton from "./SubmitButton";
+import CustomCheckbox from "../CustomCheckbox";
 
 const UncontrolledForm = () => {
   const usernameRef = useRef();
@@ -8,6 +9,8 @@ const UncontrolledForm = () => {
   const passwordRef = useRef();
   const confirmPasswordRef = useRef();
   const agreeRef = useRef();
+
+  const [agreed, setAgreed] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -38,6 +41,7 @@ const UncontrolledForm = () => {
     }
 
     e.target.reset();
+    setAgreed(false);
   };
 
   return (
@@ -81,15 +85,16 @@ const UncontrolledForm = () => {
         className={styles.formInput}
         required
       />
-      <label className={styles.checkboxWrapper}>
-        <input
-          ref={agreeRef}
-          type="checkbox"
-          className={styles.checkboxInput}
-        />
-        <span className={styles.customCheckbox}></span>I agree to the terms and
-        conditions
-      </label>
+      <CustomCheckbox
+        name="agree"
+        label="I agree to the terms and conditions"
+        checked={agreed}
+        onChange={(e) => {
+          setAgreed(e.target.checked);
+          agreeRef.current.checked = e.target.checked;
+        }}
+        inputRef={agreeRef}
+      />
 
       <SubmitButton>Register</SubmitButton>
 

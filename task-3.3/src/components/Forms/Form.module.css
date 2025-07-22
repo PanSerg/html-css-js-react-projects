@@ -7,16 +7,20 @@
   --inputColor: #737373;
 }
 
+.title,
+.formInput {
+  margin: 0;
+}
+
 .formWrapper {
   width: 400px;
   height: 500px;
   background-color: var(--thirdColor);
   border: var(--fourthColor);
-  padding: 20px;
-  margin: 20px;
+  padding: 38px 50px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+
   border-radius: 8px;
 }
 
@@ -24,9 +28,12 @@
   color: var(--firstColor);
   display: flex;
   justify-content: left;
-  font-weight: 400;
-  font-size: 14px;
-  margin-top: 15px;
+  font-family: Inter;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 12px;
+  letter-spacing: -0.2px;
+  vertical-align: middle;
 }
 
 .checkboxWrapper {
@@ -39,7 +46,6 @@
   position: relative;
   cursor: pointer;
   align-self: flex-start;
-  margin-top: 32px;
 }
 
 .checkboxInput {
@@ -50,28 +56,6 @@
   cursor: pointer;
 }
 
-.customCheckbox {
-  width: 12px;
-  height: 12px;
-  border: 1px solid var(--firstColor);
-  background-color: transparent;
-  border-radius: 2px;
-  display: inline-block;
-  position: relative;
-}
-
-.checkboxInput:checked + .customCheckbox::after {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 0;
-  width: 4px;
-  height: 8px;
-  border: solid var(--secondColor);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
 .stylesBtn {
   width: 300px;
   height: 36px;
@@ -80,7 +64,7 @@
   border-radius: 8px;
   cursor: pointer;
   align-self: center;
-  margin-block: 16px;
+  margin-block: 20px;
 }
 
 .requiredText {
@@ -95,14 +79,28 @@
   border: none;
   border-bottom: 1px solid var(--inputColor);
   outline: none;
-  padding: 6px 2px;
   color: var(--firstColor);
+  font-family: Inter, sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -0.3px;
+  vertical-align: middle;
+  padding-block: 7px 10px;
+  margin-bottom: 32px;
+}
+
+.formInput:last-of-type {
+  margin-bottom: 17px;
 }
 
 .formInput::placeholder {
   color: var(--firstColor);
 }
 
-.formInput:focus {
-  border-bottom: 1px solid var(--secondColor);
+.checkboxIcon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
