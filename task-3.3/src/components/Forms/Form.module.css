@@ -89,6 +89,7 @@
   vertical-align: middle;
   padding-block: 7px 10px;
   margin-bottom: 32px;
+  padding-right: 104px;
 }
 
 .formInput:last-of-type {
@@ -103,4 +104,28 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.passwordWrapper {
+  position: relative;
+}
+
+.eyeIcon {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  right: 5px;
+  top: 10px;
+}
+
+.inputError {
+  border-bottom: 1px solid #ff5620;
+}
+
+.errorText {
+  color: #ff5620;
+  font-size: 10px;
+  margin-top: -28px;
+  margin-bottom: 28px;
 }

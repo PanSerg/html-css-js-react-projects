@@ -2,6 +2,8 @@ import { useState } from "react";
 import styles from "../Forms/Form.module.css";
 import CustomCheckbox from "../CustomCheckbox";
 import SubmitButton from "./SubmitButton";
+import EyeOpenIcon from "../../assets/eye-open.svg";
+import EyeClosedIcon from "../../assets/eye-closed.svg";
 
 const initialFormState = {
   username: "",
@@ -14,6 +16,17 @@ const initialFormState = {
 const ControlledForm = () => {
   const [formData, setFormData] = useState(initialFormState);
   const [error, setError] = useState("");
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const togglePasswordVisibility = () => {
+    setShowPassword((prev) => !prev);
+  };
+
+  const toggleConfirmPasswordVisibility = () => {
+    setShowConfirmPassword((prev) => !prev);
+  };
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -53,6 +66,8 @@ const ControlledForm = () => {
 
     setFormData(initialFormState);
     setError("");
+    setShowPassword(false);
+    setShowConfirmPassword(false);
   };
 
   return (
@@ -80,26 +95,39 @@ const ControlledForm = () => {
       />
 
       <label className={styles.title}>Password*</label>
-      <input
-        name="password"
-        type="password"
-        placeholder="Enter your password"
-        className={styles.formInput}
-        required
-        value={formData.password}
-        onChange={handleChange}
-      />
+      <div className={styles.passwordWrapper}>
+        <input
+          name="password"
+          type={showPassword ? "text" : "password"}
+          placeholder="Enter your password"
+          className={styles.formInput}
+          required
+        />
+        <img
+          src={showPassword ? EyeOpenIcon : EyeClosedIcon}
+          alt="Toggle visibility"
+          onClick={togglePasswordVisibility}
+          className={styles.eyeIcon}
+        />
+      </div>
 
       <label className={styles.title}>Confirm password* </label>
-      <input
-        name="confirmPassword"
-        type="password"
-        placeholder="Enter your password"
-        className={styles.formInput}
-        required
-        value={formData.confirmPassword}
-        onChange={handleChange}
-      />
+      <div className={styles.passwordWrapper}>
+        <input
+          name="confirmPassword"
+          type={showConfirmPassword ? "text" : "password"}
+          placeholder="Enter your password"
+          className={styles.formInput}
+          required
+        />
+        <img
+          src={showConfirmPassword ? EyeOpenIcon : EyeClosedIcon}
+          alt="Toggle visibility"
+          onClick={toggleConfirmPasswordVisibility}
+          className={styles.eyeIcon}
+        />
+      </div>
+
       <CustomCheckbox
         name="agreed"
         checked={formData.agreed}
