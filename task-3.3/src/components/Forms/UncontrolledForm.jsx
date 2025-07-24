@@ -7,14 +7,20 @@ import EyeClosedIcon from "../../assets/eye-closed.svg";
 
 const UncontrolledForm = () => {
   const usernameRef = useRef();
-  const emailREf = useRef();
+  const emailRef = useRef();
   const passwordRef = useRef();
   const confirmPasswordRef = useRef();
 
   const [agreed, setAgreed] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [usernameError, setUsernameError] = useState("");
+
+  const [errors, setErrors] = useState({
+    username: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
 
   const togglePasswordVisibility = () => {
     setShowPassword((prev) => !prev);
@@ -24,86 +30,126 @@ const UncontrolledForm = () => {
     setShowConfirmPassword((prev) => !prev);
   };
 
+  const validateUsername = (value) => {
+    if (!/^[a-zA-Z0-9]+$/.test(value)) return "Alphabets and number only";
+    if (value.toLowerCase() === "admin")
+      return "An account using this username already exists.";
+    return "";
+  };
+
+  const validateEmail = (value) => {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+      return "Please enter a valid email address";
+    return "";
+  };
+
+  const validatePassword = (value) => {
+    if (value.length < 8) return "Password must contain at least 8 symbols";
+    return "";
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    let error = "";
+
+    switch (name) {
+      case "username":
+        error = validateUsername(value.trim());
+        break;
+      case "email":
+        error = validateEmail(value.trim());
+        break;
+      case "password":
+        error = validatePassword(value);
+        break;
+      case "confirmPassword":
+        error =
+          value !== passwordRef.current.value ? "Passwords do not match" : "";
+        break;
+      default:
+        break;
+    }
+
+    setErrors((prev) => ({ ...prev, [name]: error }));
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const formData = {
-      username: usernameRef.current.value.trim(),
-      email: emailREf.current.value.trim(),
-      password: passwordRef.current.value,
-      confirmPassword: confirmPasswordRef.current.value,
-      agreed: e.target.elements.agree.checked,
+    const username = usernameRef.current.value.trim();
+    const email = emailRef.current.value.trim();
+    const password = passwordRef.current.value;
+    const confirmPassword = confirmPasswordRef.current.value;
+
+    const newErrors = {
+      username: validateUsername(username),
+      email: validateEmail(email),
+      password: validatePassword(password),
+      confirmPassword:
+        password !== confirmPassword
+          ? "Password must contain at least 8 symbols"
+          : "",
     };
-    console.log(e.target.elements);
-    const usernameExamination = /^[a-zA-Z0-9]+$/;
 
-    if (!usernameExamination.test(formData.username)) {
-      setUsernameError("Alphabets and number only");
-      return;
-    }
+    setErrors(newErrors);
 
-    if (formData.username.toLowerCase() === "admin") {
-      setUsernameError("An account using this username already exists.");
-      return;
-    }
+    const hasErrors = Object.values(newErrors).some((error) => error);
 
-    setUsernameError("");
+    if (hasErrors || !agreed) return;
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(formData.email)) {
-      alert("Invalid email format.");
-      return;
-    }
-
-    if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match.");
-      return;
-    }
-
-    if (!formData.agreed) {
-      alert("You must agree to the terms and conditions.");
-      return;
-    }
+    alert("Registration successful!");
 
     e.target.reset();
     setAgreed(false);
     setShowPassword(false);
     setShowConfirmPassword(false);
+    setErrors({ username: "", email: "", password: "", confirmPassword: "" });
   };
 
   return (
-    <form onSubmit={handleSubmit} className={styles.formWrapper}>
+    <form
+      onSubmit={handleSubmit}
+      className={styles.formWrapper}
+      autoComplete="off"
+    >
       <label className={styles.title}>Username*</label>
       <input
         ref={usernameRef}
         name="username"
         type="text"
+        onChange={handleInputChange}
         placeholder="Enter your username"
         className={`${styles.formInput} ${
-          usernameError ? styles.inputError : ""
+          errors.username ? styles.inputError : ""
         }`}
         required
       />
-      {usernameError && <p className={styles.errorText}>{usernameError}</p>}
+      {errors.username && <p className={styles.errorText}>{errors.username}</p>}
 
       <label className={styles.title}>Email*</label>
       <input
-        ref={emailREf}
+        ref={emailRef}
         name="email"
         type="text"
+        onChange={handleInputChange}
         placeholder="Enter your email"
-        className={styles.formInput}
+        className={`${styles.formInput} ${
+          errors.email ? styles.inputError : ""
+        }`}
         required
       />
+      {errors.email && <p className={styles.errorText}>{errors.email}</p>}
       <label className={styles.title}>Password*</label>
       <div className={styles.passwordWrapper}>
         <input
           ref={passwordRef}
           name="password"
+          onChange={handleInputChange}
           type={showPassword ? "text" : "password"}
           placeholder="Enter your password"
-          className={styles.formInput}
+          className={`${styles.formInput} ${
+            errors.password ? styles.inputError : ""
+          }`}
           required
         />
         <img
@@ -112,6 +158,9 @@ const UncontrolledForm = () => {
           onClick={togglePasswordVisibility}
           className={styles.eyeIcon}
         />
+        {errors.password && (
+          <p className={styles.errorText}>{errors.password}</p>
+        )}
       </div>
 
       <label className={styles.title}>Confirm password* </label>
@@ -119,9 +168,12 @@ const UncontrolledForm = () => {
         <input
           ref={confirmPasswordRef}
           name="confirmPassword"
+          onChange={handleInputChange}
           type={showConfirmPassword ? "text" : "password"}
           placeholder="Enter your password"
-          className={styles.formInput}
+          className={`${styles.formInput} ${
+            errors.confirmPassword ? styles.inputError : ""
+          }`}
           required
         />
         <img
@@ -131,6 +183,7 @@ const UncontrolledForm = () => {
           className={styles.eyeIcon}
         />
       </div>
+      {errors.password && <p className={styles.errorText}>{errors.password}</p>}
 
       <CustomCheckbox
         name="agree"
