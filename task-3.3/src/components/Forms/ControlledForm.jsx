@@ -15,8 +15,6 @@ const initialFormState = {
 
 const ControlledForm = () => {
   const [formData, setFormData] = useState(initialFormState);
-  const [error, setError] = useState("");
-
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -34,38 +32,12 @@ const ControlledForm = () => {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
-    setError("");
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const { username, email, password, confirmPassword, agreed } = formData;
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(email)) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-
-    if (!username.trim()) {
-      setError("Username is required.");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      setError("Passwords do not match.");
-      return;
-    }
-
-    if (!agreed) {
-      setError("You must agree to the terms.");
-      return;
-    }
-
     setFormData(initialFormState);
-    setError("");
     setShowPassword(false);
     setShowConfirmPassword(false);
   };
@@ -102,6 +74,8 @@ const ControlledForm = () => {
           placeholder="Enter your password"
           className={styles.formInput}
           required
+          value={formData.password}
+          onChange={handleChange}
         />
         <img
           src={showPassword ? EyeOpenIcon : EyeClosedIcon}
@@ -119,6 +93,8 @@ const ControlledForm = () => {
           placeholder="Enter your password"
           className={styles.formInput}
           required
+          value={formData.confirmPassword}
+          onChange={handleChange}
         />
         <img
           src={showConfirmPassword ? EyeOpenIcon : EyeClosedIcon}
@@ -134,8 +110,6 @@ const ControlledForm = () => {
         onChange={handleChange}
         label="I agree to the terms and conditions"
       />
-
-      {error && <p style={{ color: "red" }}>{error}</p>}
 
       <SubmitButton>Register</SubmitButton>
 

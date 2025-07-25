@@ -31,6 +31,7 @@ const UncontrolledForm = () => {
   };
 
   const validateUsername = (value) => {
+    if (value.length < 3) return "Username must be at least 3 characters";
     if (!/^[a-zA-Z0-9]+$/.test(value)) return "Alphabets and number only";
     if (value.toLowerCase() === "admin")
       return "An account using this username already exists.";
@@ -61,6 +62,16 @@ const UncontrolledForm = () => {
         break;
       case "password":
         error = validatePassword(value);
+        if (confirmPasswordRef.current.value !== "") {
+          const confirmError =
+            value !== confirmPasswordRef.current.value
+              ? "Passwords do not match"
+              : "";
+          setErrors((prev) => ({
+            ...prev,
+            confirmPassword: confirmError,
+          }));
+        }
         break;
       case "confirmPassword":
         error =
@@ -86,9 +97,7 @@ const UncontrolledForm = () => {
       email: validateEmail(email),
       password: validatePassword(password),
       confirmPassword:
-        password !== confirmPassword
-          ? "Password must contain at least 8 symbols"
-          : "",
+        password !== confirmPassword ? "Passwords do not match" : "",
     };
 
     setErrors(newErrors);
@@ -105,6 +114,22 @@ const UncontrolledForm = () => {
     setShowConfirmPassword(false);
     setErrors({ username: "", email: "", password: "", confirmPassword: "" });
   };
+
+  const usernameErrorClass = `${styles.errorText} ${
+    errors.username ? "" : styles.hidden
+  }`;
+
+  const emailErrorClass = `${styles.errorText} ${
+    !errors.email ? styles.hidden : ""
+  }`;
+
+  const passwordErrorClass = `${styles.errorText} ${
+    errors.password ? "" : styles.hidden
+  }`;
+
+  const confirmPasswordErrorClass = `${styles.errorText} ${
+    errors.confirmPassword ? "" : styles.hidden
+  }`;
 
   return (
     <form
@@ -124,7 +149,7 @@ const UncontrolledForm = () => {
         }`}
         required
       />
-      {errors.username && <p className={styles.errorText}>{errors.username}</p>}
+      <p className={usernameErrorClass}>{errors.username || " "}</p>
 
       <label className={styles.title}>Email*</label>
       <input
@@ -138,7 +163,8 @@ const UncontrolledForm = () => {
         }`}
         required
       />
-      {errors.email && <p className={styles.errorText}>{errors.email}</p>}
+      <p className={emailErrorClass}>{errors.email || " "}</p>
+
       <label className={styles.title}>Password*</label>
       <div className={styles.passwordWrapper}>
         <input
@@ -158,11 +184,8 @@ const UncontrolledForm = () => {
           onClick={togglePasswordVisibility}
           className={styles.eyeIcon}
         />
-        {errors.password && (
-          <p className={styles.errorText}>{errors.password}</p>
-        )}
+        <p className={passwordErrorClass}>{errors.password || " "}</p>
       </div>
-
       <label className={styles.title}>Confirm password* </label>
       <div className={styles.passwordWrapper}>
         <input
@@ -183,15 +206,15 @@ const UncontrolledForm = () => {
           className={styles.eyeIcon}
         />
       </div>
-      {errors.password && <p className={styles.errorText}>{errors.password}</p>}
-
+      <p className={confirmPasswordErrorClass}>
+        {errors.confirmPassword || " "}
+      </p>
       <CustomCheckbox
         name="agree"
         label="I agree to the terms and conditions"
         checked={agreed}
         onChange={(e) => setAgreed(e.target.checked)}
       />
-
       <SubmitButton>Register</SubmitButton>
       <small className={styles.requiredText}>*Required the field</small>
     </form>
