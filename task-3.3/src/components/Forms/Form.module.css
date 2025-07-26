@@ -1,16 +1,3 @@
-:root {
-  --firstColor: #ffffff;
-  --secondColor: #00ae1c;
-  --thirdColor: #313131;
-  --fourthColor: #454545;
-  --inputColor: #737373;
-}
-
-.title,
-.formInput {
-  margin: 0;
-}
-
 .formWrapper {
   width: 400px;
   height: 500px;

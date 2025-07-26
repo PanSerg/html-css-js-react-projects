@@ -12,7 +12,7 @@ const CustomCheckbox = ({ name, checked, onChange, label }) => (
       checked={checked}
       onChange={onChange}
     />
-    <span className={styles.customCheckbox}>
+    <span>
       <img
         src={checked ? checkboxOn : checkboxOff}
         alt={checked ? "Checked" : "Unchecked"}
