@@ -1,0 +1,53 @@
+import React from "react";
+import type { RootState } from "../../redux/store";
+import { useSelector } from "react-redux";
+import GameBoard from "../gameBoard";
+import {
+  ScreenWrapper,
+  Header,
+  HeaderContent,
+  HorizontalDivider,
+  PlayersRow,
+  BoardsRow,
+  PlayersLabel,
+  Score,
+  ScoreField,
+  ScoreBtn,
+  VerticalDivider,
+  GameBoardWrapper,
+} from "./gameScreen.styled";
+
+const GameScreen: React.FC = () => {
+  const { score } = useSelector((state: RootState) => state.game);
+
+  return (
+    <ScreenWrapper>
+      <Header>
+        <HeaderContent>
+          <PlayersRow>
+            <PlayersLabel>Player 1</PlayersLabel>
+            <ScoreField>
+              <Score>
+                Score: {score.X} : {score[0]}
+              </Score>
+              <ScoreBtn type="button">Reset</ScoreBtn>
+            </ScoreField>
+            <PlayersLabel>Player 2</PlayersLabel>
+          </PlayersRow>
+          <HorizontalDivider />
+        </HeaderContent>
+      </Header>
+      <BoardsRow>
+        <GameBoardWrapper>
+          <GameBoard player="X" />
+        </GameBoardWrapper>
+        <VerticalDivider />
+        <GameBoardWrapper>
+          <GameBoard player="0" />
+        </GameBoardWrapper>
+      </BoardsRow>
+    </ScreenWrapper>
+  );
+};
+
+export default GameScreen;

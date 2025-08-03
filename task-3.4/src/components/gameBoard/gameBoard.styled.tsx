@@ -1,15 +1,16 @@
 import styled from "styled-components";
 
-export const BoardWrapper = styled.div`
+export const GameBoardWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
 `;
 
-export const Title = styled.div`
-  color: #ffffff;
+export const StatusText = styled.div`
+  color: #ef9919;
   font-size: 18px;
   margin-bottom: 18px;
+  font-family: "Inter", sans-serif;
 `;
 
 export const BoardGrid = styled.div`
