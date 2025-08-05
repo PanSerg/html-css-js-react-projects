@@ -41,7 +41,7 @@ export const BoardsRow = styled.div`
   justify-content: center;
   width: 100%;
   max-width: 1000px;
-  gap: 15%;
+  gap: 10%;
   flex-wrap: wrap;
 `;
 

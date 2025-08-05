@@ -16,7 +16,6 @@ export const StatusText = styled.div`
 export const BoardGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 60px);
-  gap: 10px;
 `;
 
 export const CellButton = styled.button`

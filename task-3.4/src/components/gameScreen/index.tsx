@@ -2,6 +2,7 @@ import React from "react";
 import type { RootState } from "../../redux/store";
 import { useSelector } from "react-redux";
 import GameBoard from "../gameBoard";
+import Chat from "../gameChat";
 import {
   ScreenWrapper,
   Header,
@@ -19,6 +20,7 @@ import {
 
 const GameScreen: React.FC = () => {
   const { score } = useSelector((state: RootState) => state.game);
+  const { messages } = useSelector((state: RootState) => state.chat);
 
   return (
     <ScreenWrapper>
@@ -40,10 +42,12 @@ const GameScreen: React.FC = () => {
       <BoardsRow>
         <GameBoardWrapper>
           <GameBoard player="X" />
+          <Chat messages={messages} player="X" />
         </GameBoardWrapper>
         <VerticalDivider />
         <GameBoardWrapper>
           <GameBoard player="0" />
+          <Chat messages={messages} player="0" />
         </GameBoardWrapper>
       </BoardsRow>
     </ScreenWrapper>
