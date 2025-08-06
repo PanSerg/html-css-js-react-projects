@@ -8,6 +8,8 @@ import {
   InputRow,
   Input,
   Button,
+  TimeMessage,
+  MessageText,
 } from "./gameChat.styled";
 
 interface ChatProps {
@@ -26,12 +28,17 @@ const Chat: React.FC<ChatProps> = ({ messages, player }) => {
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") handleSend();
+  };
+
   return (
     <ChatWrapper>
       <MessagesList>
         {messages.map((msg) => (
           <MessageItem key={msg.id} $isOwn={msg.sender === player}>
-            {msg.text}
+            <MessageText>{msg.text}</MessageText>
+            <TimeMessage>{msg.time}</TimeMessage>
           </MessageItem>
         ))}
       </MessagesList>
@@ -39,6 +46,7 @@ const Chat: React.FC<ChatProps> = ({ messages, player }) => {
         <Input
           value={text}
           onChange={(e) => setText(e.target.value)}
+          onKeyDown={handleKeyDown}
           placeholder="Message"
         />
         <Button onClick={handleSend}>Send</Button>

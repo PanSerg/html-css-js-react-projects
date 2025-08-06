@@ -35,18 +35,40 @@ interface MessageItemProps {
   $isOwn: boolean;
 }
 
-export const MessageItem = styled.div<MessageItemProps>`
-  background-color: ${({ $isOwn }) => ($isOwn ? "#00ae1c" : "#737373")};
-  align-self: ${({ $isOwn }) => ($isOwn ? "flex-end" : "flex-start")};
-  padding: 6px 10px;
-  border-radius: 6px;
-  color: #fff;
-  max-width: 60%;
-  margin-bottom: 4px;
-`;
-
 export const MessagesList = styled.div`
   flex: 1;
   overflow-y: auto;
   margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+export const MessageItem = styled.div<MessageItemProps>`
+  position: relative;
+  background-color: ${({ $isOwn }) => ($isOwn ? "#00ae1c" : "#737373")};
+  align-self: ${({ $isOwn }) => ($isOwn ? "flex-end" : "flex-start")};
+  padding: 0px 12px 18px 12px;
+  border-radius: 6px;
+  color: #fff;
+  max-width: 70%;
+  word-break: break-word;
+  margin-bottom: 4px;
+`;
+
+export const TimeMessage = styled.span`
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 0.75;
+`;
+
+export const MessageText = styled.span`
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 0.8;
 `;

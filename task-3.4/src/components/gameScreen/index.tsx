@@ -1,8 +1,10 @@
 import React from "react";
 import type { RootState } from "../../redux/store";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import GameBoard from "../gameBoard";
 import Chat from "../gameChat";
+import { resetGame } from "../../redux/slices/gameSlice";
+import { resetChat } from "../../redux/slices/chatSlice";
 import {
   ScreenWrapper,
   Header,
@@ -21,6 +23,12 @@ import {
 const GameScreen: React.FC = () => {
   const { score } = useSelector((state: RootState) => state.game);
   const { messages } = useSelector((state: RootState) => state.chat);
+  const dispatch = useDispatch();
+
+  const handleReset = () => {
+    dispatch(resetGame());
+    dispatch(resetChat());
+  };
 
   return (
     <ScreenWrapper>
@@ -32,7 +40,9 @@ const GameScreen: React.FC = () => {
               <Score>
                 Score: {score.X} : {score[0]}
               </Score>
-              <ScoreBtn type="button">Reset</ScoreBtn>
+              <ScoreBtn type="button" onClick={handleReset}>
+                Reset
+              </ScoreBtn>
             </ScoreField>
             <PlayersLabel>Player 2</PlayersLabel>
           </PlayersRow>

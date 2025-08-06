@@ -76,6 +76,7 @@ const gameSlice = createSlice({
       state.currentPlayer = "X";
       state.isGameOver = false;
       state.winner = null;
+      state.score = { X: 0, 0: 0 };
     },
     resetAll: () => initialState,
   },
