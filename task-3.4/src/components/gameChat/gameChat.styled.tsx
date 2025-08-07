@@ -1,8 +1,9 @@
 import styled from "styled-components";
 
 export const ChatWrapper = styled.div`
-  width: 300px;
-  height: 200px;
+  width: 380px;
+  height: 100%;
+  max-height: 100%;
   background-color: #222;
   border-radius: 8px;
   padding: 10px;
@@ -16,19 +17,22 @@ export const InputRow = styled.div`
 `;
 
 export const Input = styled.input`
+  width: 360px;
+  height: 30px;
+  background-color: #8b8b8b;
   flex: 1;
   padding: 6px 8px;
   border-radius: 4px;
-  border: none;
+  border: 1px solid #8b8b8b;
+
+  &::placeholder {
+    color: #ffffff;
+  }
 `;
 
-export const Button = styled.button`
-  padding: 6px 10px;
-  background-color: #00ae1c;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
+export const InputWrapper = styled.div`
+  position: relative;
+  flex: 1;
 `;
 
 interface MessageItemProps {
@@ -42,6 +46,22 @@ export const MessagesList = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-height: 300px;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
 `;
 
 export const MessageItem = styled.div<MessageItemProps>`
@@ -71,4 +91,25 @@ export const MessageText = styled.span`
   font-weight: 400;
   font-size: 16px;
   line-height: 0.8;
+  text-align: inherit;
+`;
+
+export const PlayerHeader = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  background-color: #222222;
+  border: 1px solid #454545;
+`;
+
+export const PlayerIcon = styled.img`
+  width: 16px;
+  height: 16px;
+`;
+
+export const PlayerName = styled.span`
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
 `;

@@ -1,15 +1,21 @@
-import React, { useState } from "react";
-import { sendMessage, type ChatMessage } from "../../redux/slices/chatSlice";
+import React, { useEffect, useState, useRef } from "react";
 import { useDispatch } from "react-redux";
+import sendIcon from "../../assets/SendIcon.svg";
+import { sendMessage, type ChatMessage } from "../../redux/slices/chatSlice";
+import circleIcon from "../../assets/circle.svg";
+import crossIcon from "../../assets/cross.svg";
 import {
   ChatWrapper,
   MessageItem,
   MessagesList,
   InputRow,
   Input,
-  Button,
+  InputWrapper,
   TimeMessage,
   MessageText,
+  PlayerHeader,
+  PlayerIcon,
+  PlayerName,
 } from "./gameChat.styled";
 
 interface ChatProps {
@@ -20,6 +26,11 @@ interface ChatProps {
 const Chat: React.FC<ChatProps> = ({ messages, player }) => {
   const [text, setText] = useState("");
   const dispatch = useDispatch();
+  const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   const handleSend = () => {
     if (text.trim()) {
@@ -34,6 +45,13 @@ const Chat: React.FC<ChatProps> = ({ messages, player }) => {
 
   return (
     <ChatWrapper>
+      <PlayerHeader>
+        <PlayerIcon
+          src={player === "0" ? circleIcon : crossIcon}
+          alt="Player icon"
+        />
+        <PlayerName>Player {player === "0" ? "2" : "1"}</PlayerName>
+      </PlayerHeader>
       <MessagesList>
         {messages.map((msg) => (
           <MessageItem key={msg.id} $isOwn={msg.sender === player}>
@@ -41,15 +59,31 @@ const Chat: React.FC<ChatProps> = ({ messages, player }) => {
             <TimeMessage>{msg.time}</TimeMessage>
           </MessageItem>
         ))}
+        <div ref={bottomRef} />
       </MessagesList>
       <InputRow>
-        <Input
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Message"
-        />
-        <Button onClick={handleSend}>Send</Button>
+        <InputWrapper>
+          <Input
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Message"
+          />
+          <img
+            src={sendIcon}
+            onClick={handleSend}
+            style={{
+              position: "absolute",
+              right: "10px",
+              top: "50%",
+              transform: "translateY(-50%)",
+              cursor: "pointer",
+              width: "20px",
+              height: "20px",
+            }}
+            alt="Send"
+          />
+        </InputWrapper>
       </InputRow>
     </ChatWrapper>
   );
