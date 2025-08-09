@@ -16,6 +16,7 @@ import {
   PlayerHeader,
   PlayerIcon,
   PlayerName,
+  PlayerIconWrapper,
 } from "./gameChat.styled";
 
 interface ChatProps {
@@ -46,10 +47,12 @@ const Chat: React.FC<ChatProps> = ({ messages, player }) => {
   return (
     <ChatWrapper>
       <PlayerHeader>
-        <PlayerIcon
-          src={player === "0" ? circleIcon : crossIcon}
-          alt="Player icon"
-        />
+        <PlayerIconWrapper>
+          <PlayerIcon
+            src={player === "0" ? circleIcon : crossIcon}
+            alt="Player icon"
+          />
+        </PlayerIconWrapper>
         <PlayerName>Player {player === "0" ? "2" : "1"}</PlayerName>
       </PlayerHeader>
       <MessagesList>
@@ -74,8 +77,8 @@ const Chat: React.FC<ChatProps> = ({ messages, player }) => {
             onClick={handleSend}
             style={{
               position: "absolute",
-              right: "10px",
-              top: "50%",
+              right: "30px",
+              top: "25%",
               transform: "translateY(-50%)",
               cursor: "pointer",
               width: "20px",

@@ -4,10 +4,9 @@ export const ChatWrapper = styled.div`
   width: 380px;
   height: 100%;
   max-height: 100%;
-  background-color: #222;
+  background-color: #454545;
   border-radius: 8px;
-  padding: 10px;
-  margin-top: 28px;
+  border: 1px solid #454545
   color: white;
 `;
 
@@ -17,13 +16,15 @@ export const InputRow = styled.div`
 `;
 
 export const Input = styled.input`
-  width: 360px;
+  width: 340px;
   height: 30px;
   background-color: #8b8b8b;
   flex: 1;
   padding: 6px 8px;
   border-radius: 4px;
   border: 1px solid #8b8b8b;
+  margin-inline: 20px;
+  margin-bottom: 29px;
 
   &::placeholder {
     color: #ffffff;
@@ -74,6 +75,7 @@ export const MessageItem = styled.div<MessageItemProps>`
   max-width: 70%;
   word-break: break-word;
   margin-bottom: 4px;
+  margin-inline: 20px;
 `;
 
 export const TimeMessage = styled.span`
@@ -100,7 +102,7 @@ export const PlayerHeader = styled.div`
   gap: 8px;
   margin-bottom: 40px;
   background-color: #222222;
-  border: 1px solid #454545;
+  padding: 9px;
 `;
 
 export const PlayerIcon = styled.img`
@@ -112,4 +114,15 @@ export const PlayerName = styled.span`
   font-size: 14px;
   font-weight: 600;
   color: #ffffff;
+`;
+
+export const PlayerIconWrapper = styled.div`
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #454545;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
 `;
