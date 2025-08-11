@@ -38,7 +38,7 @@ const GameBoard: React.FC<GameBoardProps> = ({ player }) => {
         : "Game started! Your turn:";
     }
 
-    return currentPlayer === player ? "You turn" : "Wait your opponent";
+    return currentPlayer === player ? "You turn:" : "Wait your opponent.";
   };
 
   return (

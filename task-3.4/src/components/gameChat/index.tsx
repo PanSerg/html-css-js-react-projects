@@ -78,11 +78,11 @@ const Chat: React.FC<ChatProps> = ({ messages, player }) => {
             style={{
               position: "absolute",
               right: "30px",
-              top: "25%",
+              top: "35%",
               transform: "translateY(-50%)",
               cursor: "pointer",
-              width: "20px",
-              height: "20px",
+              width: "24px",
+              height: "24px",
             }}
             alt="Send"
           />

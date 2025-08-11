@@ -10,7 +10,6 @@ export const ScreenWrapper = styled.div`
 `;
 
 export const Header = styled.div`
-  max-width: 800px;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -25,7 +24,6 @@ export const HeaderContent = styled.div`
 
 export const HorizontalDivider = styled.hr`
   width: 100%;
-  border: none;
   border: 1px solid #454545;
   margin-top: 10px;
 `;
@@ -33,7 +31,7 @@ export const HorizontalDivider = styled.hr`
 export const PlayersRow = styled.div`
   display: flex;
   justify-content: space-between;
-  width: 600px;
+  width: 800px;
 `;
 
 export const BoardsRow = styled.div`
@@ -41,8 +39,6 @@ export const BoardsRow = styled.div`
   justify-content: center;
   width: 100%;
   max-width: 1000px;
-  gap: 10%;
-  flex-wrap: wrap;
 `;
 
 export const PlayerLabel = styled.h3`
@@ -96,6 +92,7 @@ export const VerticalDivider = styled.div`
   width: 1px;
   background-color: #454545;
   height: auto;
+  margin-inline: 40px;
 `;
 
 export const GameBoardWrapper = styled.div`

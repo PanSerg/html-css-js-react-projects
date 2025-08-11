@@ -1,12 +1,12 @@
 import styled from "styled-components";
 
 export const ChatWrapper = styled.div`
-  width: 380px;
+  width: 640px;
   height: 100%;
   max-height: 100%;
   background-color: #454545;
   border-radius: 8px;
-  border: 1px solid #454545
+  border: 1px solid #454545;
   color: white;
 `;
 
@@ -16,18 +16,24 @@ export const InputRow = styled.div`
 `;
 
 export const Input = styled.input`
-  width: 340px;
-  height: 30px;
+  width: 600px;
+  height: 56px;
   background-color: #8b8b8b;
   flex: 1;
   padding: 6px 8px;
-  border-radius: 4px;
+  border-radius: 8px;
   border: 1px solid #8b8b8b;
   margin-inline: 20px;
   margin-bottom: 29px;
 
   &::placeholder {
-    color: #ffffff;
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 0%;
+    color: rgba(255, 255, 255, 0.6);
   }
 `;
 
