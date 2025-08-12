@@ -33,7 +33,6 @@ export const BoardGrid = styled.div`
   height: 300px;
   margin-top: 32px;
   border-radius: 10px;
-  // overflow: hidden;
   border-collapse: collapse;
   border: 1px solid black;
 `;

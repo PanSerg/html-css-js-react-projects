@@ -87,8 +87,10 @@ const gameSlice = createSlice({
       }
     },
     resetGame: (state) => {
+      const nextPlayer =
+        state.winner === "X" || state.winner === "0" ? state.winner : "X";
       state.board = Array(9).fill(null);
-      state.currentPlayer = "X";
+      state.currentPlayer = nextPlayer;
       state.isGameOver = false;
       state.winner = null;
       state.winnerLine = null;
