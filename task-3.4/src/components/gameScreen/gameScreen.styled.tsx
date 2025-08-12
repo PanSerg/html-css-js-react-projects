@@ -37,8 +37,6 @@ export const PlayersRow = styled.div`
 export const BoardsRow = styled.div`
   display: flex;
   justify-content: center;
-  width: 100%;
-  max-width: 1000px;
 `;
 
 export const PlayerLabel = styled.h3`

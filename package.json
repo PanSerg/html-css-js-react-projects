@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@svgr/webpack": "^8.1.0",
     "@vitejs/plugin-react": "^4.7.0",
     "styled-components": "^6.1.19"
   },

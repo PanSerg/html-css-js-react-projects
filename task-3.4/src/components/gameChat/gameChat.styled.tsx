@@ -25,6 +25,13 @@ export const Input = styled.input`
   border: 1px solid #8b8b8b;
   margin-inline: 20px;
   margin-bottom: 29px;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0%;
+  color: rgba(255, 255, 255, 0.6);
 
   &::placeholder {
     font-family: "Inter", sans-serif;

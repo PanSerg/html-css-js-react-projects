@@ -3,7 +3,7 @@ import type { RootState } from "../../redux/store";
 import { useDispatch, useSelector } from "react-redux";
 import GameBoard from "../gameBoard";
 import Chat from "../gameChat";
-import { resetGame } from "../../redux/slices/gameSlice";
+import { resetAll, resetGame } from "../../redux/slices/gameSlice";
 import { resetChat } from "../../redux/slices/chatSlice";
 import {
   ScreenWrapper,
@@ -28,6 +28,7 @@ const GameScreen: React.FC = () => {
   const handleReset = () => {
     dispatch(resetGame());
     dispatch(resetChat());
+    dispatch(resetAll());
   };
 
   return (
