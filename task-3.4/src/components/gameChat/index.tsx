@@ -1,7 +1,9 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useDispatch } from "react-redux";
 import sendIcon from "../../assets/SendIcon.svg";
-import { sendMessage, type ChatMessage } from "../../redux/slices/chatSlice";
+import { sendMessage } from "../../utils/createMessage";
+import { addMessage } from "../../redux/slices/chatSlice";
+import type { ChatMessage } from "../../redux/slices/chatSlice";
 import circleIcon from "../../assets/circle.svg";
 import crossIcon from "../../assets/cross.svg";
 import {
@@ -35,7 +37,8 @@ const Chat: React.FC<ChatProps> = ({ messages, player }) => {
 
   const handleSend = () => {
     if (text.trim()) {
-      dispatch(sendMessage({ sender: player, text }));
+      const message = sendMessage(player, text);
+      dispatch(addMessage(message));
       setText("");
     }
   };

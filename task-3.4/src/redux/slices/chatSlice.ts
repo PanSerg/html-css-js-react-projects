@@ -21,25 +21,8 @@ const chatSlice = createSlice({
   name: "chat",
   initialState,
   reducers: {
-    sendMessage: (
-      state,
-      action: PayloadAction<{ sender: "X" | "0"; text: string }>
-    ) => {
-      const now = new Date();
-      const formattedTime = now.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-
-      const newMessage: ChatMessage = {
-        sender: action.payload.sender,
-        text: action.payload.text,
-        timestamp: Date.now(),
-        time: formattedTime,
-        id: crypto.randomUUID(),
-      };
-
-      state.messages.push(newMessage);
+    addMessage: (state, action: PayloadAction<ChatMessage>) => {
+      state.messages.push(action.payload);
     },
     clearChat: (state) => {
       state.messages = [];
@@ -48,5 +31,5 @@ const chatSlice = createSlice({
   },
 });
 
-export const { sendMessage, clearChat, resetChat } = chatSlice.actions;
+export const { addMessage, clearChat, resetChat } = chatSlice.actions;
 export default chatSlice.reducer;

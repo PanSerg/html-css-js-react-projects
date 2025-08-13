@@ -116,6 +116,7 @@ export const PlayerHeader = styled.div`
   margin-bottom: 40px;
   background-color: #222222;
   padding: 9px;
+  border-radius: 8px 8px 0px 0px;
 `;
 
 export const PlayerIcon = styled.img`

@@ -3,8 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "../../redux/store";
 import { makeMove, resetGame } from "../../redux/slices/gameSlice";
 import { XIcon, OIcon } from "../../icons/GameIcons";
-// import { ReactComponent as XIcon } from "../../assets/XIcon.svg";
-// import { ReactComponent as OIcon } from "../../assets/0Icon.svg";
+
 import {
   GameBoardWrapper,
   StatusText,

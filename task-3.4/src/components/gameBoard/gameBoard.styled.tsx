@@ -29,12 +29,12 @@ export const BoardGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 100px);
   grid-template-rows: repeat(3, 100px);
-  width: 300px;
-  height: 300px;
   margin-top: 32px;
   border-radius: 10px;
   border-collapse: collapse;
   border: 1px solid black;
+  padding: 15px;
+  background: #222;
 `;
 
 export const WinLine = styled.div<{ type: string }>`
@@ -117,7 +117,7 @@ export const CellButton = styled.button`
   font-family: "Inter", sans-serif;
   font-weight: 700;
   font-size: 48px;
-  background-color: #333;
+  background-color: #313131;
   color: #ef9919;
   border: 1px solid #555;
   display: flex;
