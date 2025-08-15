@@ -1,5 +1,4 @@
 type Player = "X" | "0";
-type Cell = Player | null;
 
 const winningLines = [
   [0, 1, 2],
