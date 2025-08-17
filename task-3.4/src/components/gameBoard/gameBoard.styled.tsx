@@ -6,7 +6,7 @@ export const GameBoardWrapper = styled.div`
   align-items: center;
   margin-bottom: 28px;
   position: relative;
-  margin-top: 30px;
+  margin-top: 57px;
 `;
 
 export const StatusText = styled.div`
@@ -33,7 +33,6 @@ export const BoardGrid = styled.div`
   border-radius: 10px;
   border-collapse: collapse;
   border: 1px solid black;
-  padding: 15px;
   background: #222;
 `;
 
@@ -127,13 +126,4 @@ export const CellButton = styled.button`
   box-sizing: border-box;
   border-top: none;
   border-left: none;
-
-  &:hover:not(:disabled) {
-    background-color: #444;
-  }
-
-  &:disabled {
-    background-color: #222;
-    cursor: default;
-  }
 `;

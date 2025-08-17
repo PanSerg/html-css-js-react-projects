@@ -4,8 +4,7 @@ export const ScreenWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
-  padding: 20px;
+  padding: 20px 20px 0px 20px;
   background-color: black;
 `;
 
@@ -25,7 +24,8 @@ export const HeaderContent = styled.div`
 export const HorizontalDivider = styled.hr`
   width: 100%;
   border: 1px solid #454545;
-  margin-top: 10px;
+  margin: 0;
+  padding: 0;
 `;
 
 export const PlayersRow = styled.div`
