@@ -46,7 +46,7 @@ const GameBoard: React.FC<GameBoardProps> = ({ player }) => {
     }
 
     if (board.every((cell) => cell === null)) {
-      return player === "X"
+      return currentPlayer === player
         ? "Game started! Your turn:"
         : "Game started! Wait your opponent.";
     }

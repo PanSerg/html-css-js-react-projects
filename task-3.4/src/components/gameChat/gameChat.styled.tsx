@@ -4,8 +4,8 @@ export const ChatWrapper = styled.div`
   width: 640px;
   height: 100%;
   max-height: 100%;
-  background-color: #454545;
-  border-radius: 8px;
+  background-color: #313131;
+  border-radius: 8px 8px 0px 0px;
   border: 1px solid #454545;
   color: #ffffff;
 `;
@@ -18,7 +18,8 @@ export const InputRow = styled.div`
 export const Input = styled.input`
   width: 600px;
   height: 56px;
-  background-color: #8b8b8b;
+  outline: 0;
+  background-color: #424242;
   flex: 1;
   padding: 6px 8px;
   border-radius: 8px;
@@ -30,7 +31,6 @@ export const Input = styled.input`
   font-style: normal;
   font-size: 16px;
   line-height: 20px;
-  letter-spacing: 0%;
   color: #ffffff;
 
   &::placeholder {

@@ -30,10 +30,12 @@ export const BoardGrid = styled.div`
   grid-template-columns: repeat(3, 100px);
   grid-template-rows: repeat(3, 100px);
   margin-top: 32px;
-  border-radius: 10px;
+
   border-collapse: collapse;
   border: 1px solid black;
-  background: #222;
+  background-color: #313131;
+  border-radius: 10px;
+  padding: 15px;
 `;
 
 export const WinLine = styled.div<{ type: string }>`
@@ -126,4 +128,17 @@ export const CellButton = styled.button`
   box-sizing: border-box;
   border-top: none;
   border-left: none;
+
+  &:nth-child(-n + 3) {
+    border-top: none;
+  }
+  &:nth-child(3n + 1) {
+    border-left: none;
+  }
+  &:nth-child(3n) {
+    border-right: none;
+  }
+  &:nth-last-child(-n + 3) {
+    border-bottom: none;
+  }
 `;
